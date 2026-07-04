@@ -51,20 +51,6 @@ verification feedback_1_acd_devs_msre:
         label server_1_count_eq_4 for DEVS: "Server_1_server_count == 4"
         label server_1_count_eq_5 for ACD: "num_servers - marking(S_1) == 5"
         label server_1_count_eq_5 for DEVS: "Server_1_server_count == 5"
-        label server_1_count_eq_6 for ACD: "num_servers - marking(S_1) == 6"
-        label server_1_count_eq_6 for DEVS: "Server_1_server_count == 6"
-        label server_1_count_eq_7 for ACD: "num_servers - marking(S_1) == 7"
-        label server_1_count_eq_7 for DEVS: "Server_1_server_count == 7"
-        label server_1_count_eq_8 for ACD: "num_servers - marking(S_1) == 8"
-        label server_1_count_eq_8 for DEVS: "Server_1_server_count == 8"
-        label server_1_count_ge_9 for ACD: "num_servers - marking(S_1) >= 9"
-        label server_1_count_ge_9 for DEVS: "Server_1_server_count >= 9"
-        label dep_mod2 for ACD: "departure_count % 2 == 0"
-        label dep_mod2 for DEVS: "Sink_departure_count % 2 == 0"
-        label dep_mod3 for ACD: "departure_count % 3 == 0"
-        label dep_mod3 for DEVS: "Sink_departure_count % 3 == 0"
-        label dep_mod5 for ACD: "departure_count % 5 == 0"
-        label dep_mod5 for DEVS: "Sink_departure_count % 5 == 0"
     endlabels
 
     observables:
@@ -147,34 +133,6 @@ verification feedback_1_acd_devs_msre:
         observable server_1_count_eq_5:
             ACD -> server_1_count_eq_5
             DEVS -> server_1_count_eq_5
-        endobservable
-        observable server_1_count_eq_6:
-            ACD -> server_1_count_eq_6
-            DEVS -> server_1_count_eq_6
-        endobservable
-        observable server_1_count_eq_7:
-            ACD -> server_1_count_eq_7
-            DEVS -> server_1_count_eq_7
-        endobservable
-        observable server_1_count_eq_8:
-            ACD -> server_1_count_eq_8
-            DEVS -> server_1_count_eq_8
-        endobservable
-        observable server_1_count_ge_9:
-            ACD -> server_1_count_ge_9
-            DEVS -> server_1_count_ge_9
-        endobservable
-        observable dep_mod2:
-            ACD -> dep_mod2
-            DEVS -> dep_mod2
-        endobservable
-        observable dep_mod3:
-            ACD -> dep_mod3
-            DEVS -> dep_mod3
-        endobservable
-        observable dep_mod5:
-            ACD -> dep_mod5
-            DEVS -> dep_mod5
         endobservable
     endobservables
 

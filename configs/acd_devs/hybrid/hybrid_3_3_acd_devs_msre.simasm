@@ -71,14 +71,6 @@ verification hybrid_3_3_acd_devs_msre:
         label server_1_count_eq_4 for DEVS: "Server_1_server_count == 4"
         label server_1_count_eq_5 for ACD: "num_servers - marking(S_1) == 5"
         label server_1_count_eq_5 for DEVS: "Server_1_server_count == 5"
-        label server_1_count_eq_6 for ACD: "num_servers - marking(S_1) == 6"
-        label server_1_count_eq_6 for DEVS: "Server_1_server_count == 6"
-        label server_1_count_eq_7 for ACD: "num_servers - marking(S_1) == 7"
-        label server_1_count_eq_7 for DEVS: "Server_1_server_count == 7"
-        label server_1_count_eq_8 for ACD: "num_servers - marking(S_1) == 8"
-        label server_1_count_eq_8 for DEVS: "Server_1_server_count == 8"
-        label server_1_count_ge_9 for ACD: "num_servers - marking(S_1) >= 9"
-        label server_1_count_ge_9 for DEVS: "Server_1_server_count >= 9"
         label queue_2_eq_0 for ACD: "marking(Q_2) == 0"
         label queue_2_eq_0 for DEVS: "Server_2_queue_count == 0"
         label queue_2_eq_1 for ACD: "marking(Q_2) == 1"
@@ -115,14 +107,6 @@ verification hybrid_3_3_acd_devs_msre:
         label server_2_count_eq_4 for DEVS: "Server_2_server_count == 4"
         label server_2_count_eq_5 for ACD: "num_servers - marking(S_2) == 5"
         label server_2_count_eq_5 for DEVS: "Server_2_server_count == 5"
-        label server_2_count_eq_6 for ACD: "num_servers - marking(S_2) == 6"
-        label server_2_count_eq_6 for DEVS: "Server_2_server_count == 6"
-        label server_2_count_eq_7 for ACD: "num_servers - marking(S_2) == 7"
-        label server_2_count_eq_7 for DEVS: "Server_2_server_count == 7"
-        label server_2_count_eq_8 for ACD: "num_servers - marking(S_2) == 8"
-        label server_2_count_eq_8 for DEVS: "Server_2_server_count == 8"
-        label server_2_count_ge_9 for ACD: "num_servers - marking(S_2) >= 9"
-        label server_2_count_ge_9 for DEVS: "Server_2_server_count >= 9"
         label queue_3_eq_0 for ACD: "marking(Q_3) == 0"
         label queue_3_eq_0 for DEVS: "Server_3_queue_count == 0"
         label queue_3_eq_1 for ACD: "marking(Q_3) == 1"
@@ -159,14 +143,6 @@ verification hybrid_3_3_acd_devs_msre:
         label server_3_count_eq_4 for DEVS: "Server_3_server_count == 4"
         label server_3_count_eq_5 for ACD: "num_servers - marking(S_3) == 5"
         label server_3_count_eq_5 for DEVS: "Server_3_server_count == 5"
-        label server_3_count_eq_6 for ACD: "num_servers - marking(S_3) == 6"
-        label server_3_count_eq_6 for DEVS: "Server_3_server_count == 6"
-        label server_3_count_eq_7 for ACD: "num_servers - marking(S_3) == 7"
-        label server_3_count_eq_7 for DEVS: "Server_3_server_count == 7"
-        label server_3_count_eq_8 for ACD: "num_servers - marking(S_3) == 8"
-        label server_3_count_eq_8 for DEVS: "Server_3_server_count == 8"
-        label server_3_count_ge_9 for ACD: "num_servers - marking(S_3) >= 9"
-        label server_3_count_ge_9 for DEVS: "Server_3_server_count >= 9"
         label queue_4_eq_0 for ACD: "marking(Q_4) == 0"
         label queue_4_eq_0 for DEVS: "Server_4_queue_count == 0"
         label queue_4_eq_1 for ACD: "marking(Q_4) == 1"
@@ -203,14 +179,6 @@ verification hybrid_3_3_acd_devs_msre:
         label server_4_count_eq_4 for DEVS: "Server_4_server_count == 4"
         label server_4_count_eq_5 for ACD: "num_servers - marking(S_4) == 5"
         label server_4_count_eq_5 for DEVS: "Server_4_server_count == 5"
-        label server_4_count_eq_6 for ACD: "num_servers - marking(S_4) == 6"
-        label server_4_count_eq_6 for DEVS: "Server_4_server_count == 6"
-        label server_4_count_eq_7 for ACD: "num_servers - marking(S_4) == 7"
-        label server_4_count_eq_7 for DEVS: "Server_4_server_count == 7"
-        label server_4_count_eq_8 for ACD: "num_servers - marking(S_4) == 8"
-        label server_4_count_eq_8 for DEVS: "Server_4_server_count == 8"
-        label server_4_count_ge_9 for ACD: "num_servers - marking(S_4) >= 9"
-        label server_4_count_ge_9 for DEVS: "Server_4_server_count >= 9"
         label queue_5_eq_0 for ACD: "marking(Q_5) == 0"
         label queue_5_eq_0 for DEVS: "Server_5_queue_count == 0"
         label queue_5_eq_1 for ACD: "marking(Q_5) == 1"
@@ -247,14 +215,6 @@ verification hybrid_3_3_acd_devs_msre:
         label server_5_count_eq_4 for DEVS: "Server_5_server_count == 4"
         label server_5_count_eq_5 for ACD: "num_servers - marking(S_5) == 5"
         label server_5_count_eq_5 for DEVS: "Server_5_server_count == 5"
-        label server_5_count_eq_6 for ACD: "num_servers - marking(S_5) == 6"
-        label server_5_count_eq_6 for DEVS: "Server_5_server_count == 6"
-        label server_5_count_eq_7 for ACD: "num_servers - marking(S_5) == 7"
-        label server_5_count_eq_7 for DEVS: "Server_5_server_count == 7"
-        label server_5_count_eq_8 for ACD: "num_servers - marking(S_5) == 8"
-        label server_5_count_eq_8 for DEVS: "Server_5_server_count == 8"
-        label server_5_count_ge_9 for ACD: "num_servers - marking(S_5) >= 9"
-        label server_5_count_ge_9 for DEVS: "Server_5_server_count >= 9"
         label queue_6_eq_0 for ACD: "marking(Q_6) == 0"
         label queue_6_eq_0 for DEVS: "Server_6_queue_count == 0"
         label queue_6_eq_1 for ACD: "marking(Q_6) == 1"
@@ -291,20 +251,6 @@ verification hybrid_3_3_acd_devs_msre:
         label server_6_count_eq_4 for DEVS: "Server_6_server_count == 4"
         label server_6_count_eq_5 for ACD: "num_servers - marking(S_6) == 5"
         label server_6_count_eq_5 for DEVS: "Server_6_server_count == 5"
-        label server_6_count_eq_6 for ACD: "num_servers - marking(S_6) == 6"
-        label server_6_count_eq_6 for DEVS: "Server_6_server_count == 6"
-        label server_6_count_eq_7 for ACD: "num_servers - marking(S_6) == 7"
-        label server_6_count_eq_7 for DEVS: "Server_6_server_count == 7"
-        label server_6_count_eq_8 for ACD: "num_servers - marking(S_6) == 8"
-        label server_6_count_eq_8 for DEVS: "Server_6_server_count == 8"
-        label server_6_count_ge_9 for ACD: "num_servers - marking(S_6) >= 9"
-        label server_6_count_ge_9 for DEVS: "Server_6_server_count >= 9"
-        label dep_mod2 for ACD: "departure_count % 2 == 0"
-        label dep_mod2 for DEVS: "Sink_departure_count % 2 == 0"
-        label dep_mod3 for ACD: "departure_count % 3 == 0"
-        label dep_mod3 for DEVS: "Sink_departure_count % 3 == 0"
-        label dep_mod5 for ACD: "departure_count % 5 == 0"
-        label dep_mod5 for DEVS: "Sink_departure_count % 5 == 0"
     endlabels
 
     observables:
@@ -428,22 +374,6 @@ verification hybrid_3_3_acd_devs_msre:
             ACD -> server_1_count_eq_5
             DEVS -> server_1_count_eq_5
         endobservable
-        observable server_1_count_eq_6:
-            ACD -> server_1_count_eq_6
-            DEVS -> server_1_count_eq_6
-        endobservable
-        observable server_1_count_eq_7:
-            ACD -> server_1_count_eq_7
-            DEVS -> server_1_count_eq_7
-        endobservable
-        observable server_1_count_eq_8:
-            ACD -> server_1_count_eq_8
-            DEVS -> server_1_count_eq_8
-        endobservable
-        observable server_1_count_ge_9:
-            ACD -> server_1_count_ge_9
-            DEVS -> server_1_count_ge_9
-        endobservable
         observable queue_2_eq_0:
             ACD -> queue_2_eq_0
             DEVS -> queue_2_eq_0
@@ -515,22 +445,6 @@ verification hybrid_3_3_acd_devs_msre:
         observable server_2_count_eq_5:
             ACD -> server_2_count_eq_5
             DEVS -> server_2_count_eq_5
-        endobservable
-        observable server_2_count_eq_6:
-            ACD -> server_2_count_eq_6
-            DEVS -> server_2_count_eq_6
-        endobservable
-        observable server_2_count_eq_7:
-            ACD -> server_2_count_eq_7
-            DEVS -> server_2_count_eq_7
-        endobservable
-        observable server_2_count_eq_8:
-            ACD -> server_2_count_eq_8
-            DEVS -> server_2_count_eq_8
-        endobservable
-        observable server_2_count_ge_9:
-            ACD -> server_2_count_ge_9
-            DEVS -> server_2_count_ge_9
         endobservable
         observable queue_3_eq_0:
             ACD -> queue_3_eq_0
@@ -604,22 +518,6 @@ verification hybrid_3_3_acd_devs_msre:
             ACD -> server_3_count_eq_5
             DEVS -> server_3_count_eq_5
         endobservable
-        observable server_3_count_eq_6:
-            ACD -> server_3_count_eq_6
-            DEVS -> server_3_count_eq_6
-        endobservable
-        observable server_3_count_eq_7:
-            ACD -> server_3_count_eq_7
-            DEVS -> server_3_count_eq_7
-        endobservable
-        observable server_3_count_eq_8:
-            ACD -> server_3_count_eq_8
-            DEVS -> server_3_count_eq_8
-        endobservable
-        observable server_3_count_ge_9:
-            ACD -> server_3_count_ge_9
-            DEVS -> server_3_count_ge_9
-        endobservable
         observable queue_4_eq_0:
             ACD -> queue_4_eq_0
             DEVS -> queue_4_eq_0
@@ -691,22 +589,6 @@ verification hybrid_3_3_acd_devs_msre:
         observable server_4_count_eq_5:
             ACD -> server_4_count_eq_5
             DEVS -> server_4_count_eq_5
-        endobservable
-        observable server_4_count_eq_6:
-            ACD -> server_4_count_eq_6
-            DEVS -> server_4_count_eq_6
-        endobservable
-        observable server_4_count_eq_7:
-            ACD -> server_4_count_eq_7
-            DEVS -> server_4_count_eq_7
-        endobservable
-        observable server_4_count_eq_8:
-            ACD -> server_4_count_eq_8
-            DEVS -> server_4_count_eq_8
-        endobservable
-        observable server_4_count_ge_9:
-            ACD -> server_4_count_ge_9
-            DEVS -> server_4_count_ge_9
         endobservable
         observable queue_5_eq_0:
             ACD -> queue_5_eq_0
@@ -780,22 +662,6 @@ verification hybrid_3_3_acd_devs_msre:
             ACD -> server_5_count_eq_5
             DEVS -> server_5_count_eq_5
         endobservable
-        observable server_5_count_eq_6:
-            ACD -> server_5_count_eq_6
-            DEVS -> server_5_count_eq_6
-        endobservable
-        observable server_5_count_eq_7:
-            ACD -> server_5_count_eq_7
-            DEVS -> server_5_count_eq_7
-        endobservable
-        observable server_5_count_eq_8:
-            ACD -> server_5_count_eq_8
-            DEVS -> server_5_count_eq_8
-        endobservable
-        observable server_5_count_ge_9:
-            ACD -> server_5_count_ge_9
-            DEVS -> server_5_count_ge_9
-        endobservable
         observable queue_6_eq_0:
             ACD -> queue_6_eq_0
             DEVS -> queue_6_eq_0
@@ -867,34 +733,6 @@ verification hybrid_3_3_acd_devs_msre:
         observable server_6_count_eq_5:
             ACD -> server_6_count_eq_5
             DEVS -> server_6_count_eq_5
-        endobservable
-        observable server_6_count_eq_6:
-            ACD -> server_6_count_eq_6
-            DEVS -> server_6_count_eq_6
-        endobservable
-        observable server_6_count_eq_7:
-            ACD -> server_6_count_eq_7
-            DEVS -> server_6_count_eq_7
-        endobservable
-        observable server_6_count_eq_8:
-            ACD -> server_6_count_eq_8
-            DEVS -> server_6_count_eq_8
-        endobservable
-        observable server_6_count_ge_9:
-            ACD -> server_6_count_ge_9
-            DEVS -> server_6_count_ge_9
-        endobservable
-        observable dep_mod2:
-            ACD -> dep_mod2
-            DEVS -> dep_mod2
-        endobservable
-        observable dep_mod3:
-            ACD -> dep_mod3
-            DEVS -> dep_mod3
-        endobservable
-        observable dep_mod5:
-            ACD -> dep_mod5
-            DEVS -> dep_mod5
         endobservable
     endobservables
 

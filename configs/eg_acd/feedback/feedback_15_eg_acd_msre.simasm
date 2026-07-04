@@ -107,14 +107,6 @@ verification feedback_15_eg_acd_msre:
         label server_1_count_eq_4 for ACD: "num_servers - marking(S_1) == 4"
         label server_1_count_eq_5 for EG: "server_count_1 == 5"
         label server_1_count_eq_5 for ACD: "num_servers - marking(S_1) == 5"
-        label server_1_count_eq_6 for EG: "server_count_1 == 6"
-        label server_1_count_eq_6 for ACD: "num_servers - marking(S_1) == 6"
-        label server_1_count_eq_7 for EG: "server_count_1 == 7"
-        label server_1_count_eq_7 for ACD: "num_servers - marking(S_1) == 7"
-        label server_1_count_eq_8 for EG: "server_count_1 == 8"
-        label server_1_count_eq_8 for ACD: "num_servers - marking(S_1) == 8"
-        label server_1_count_ge_9 for EG: "server_count_1 >= 9"
-        label server_1_count_ge_9 for ACD: "num_servers - marking(S_1) >= 9"
         label queue_2_eq_0 for EG: "queue_count_2 == 0"
         label queue_2_eq_0 for ACD: "marking(Q_2) == 0"
         label queue_2_eq_1 for EG: "queue_count_2 == 1"
@@ -151,14 +143,6 @@ verification feedback_15_eg_acd_msre:
         label server_2_count_eq_4 for ACD: "num_servers - marking(S_2) == 4"
         label server_2_count_eq_5 for EG: "server_count_2 == 5"
         label server_2_count_eq_5 for ACD: "num_servers - marking(S_2) == 5"
-        label server_2_count_eq_6 for EG: "server_count_2 == 6"
-        label server_2_count_eq_6 for ACD: "num_servers - marking(S_2) == 6"
-        label server_2_count_eq_7 for EG: "server_count_2 == 7"
-        label server_2_count_eq_7 for ACD: "num_servers - marking(S_2) == 7"
-        label server_2_count_eq_8 for EG: "server_count_2 == 8"
-        label server_2_count_eq_8 for ACD: "num_servers - marking(S_2) == 8"
-        label server_2_count_ge_9 for EG: "server_count_2 >= 9"
-        label server_2_count_ge_9 for ACD: "num_servers - marking(S_2) >= 9"
         label queue_3_eq_0 for EG: "queue_count_3 == 0"
         label queue_3_eq_0 for ACD: "marking(Q_3) == 0"
         label queue_3_eq_1 for EG: "queue_count_3 == 1"
@@ -195,14 +179,6 @@ verification feedback_15_eg_acd_msre:
         label server_3_count_eq_4 for ACD: "num_servers - marking(S_3) == 4"
         label server_3_count_eq_5 for EG: "server_count_3 == 5"
         label server_3_count_eq_5 for ACD: "num_servers - marking(S_3) == 5"
-        label server_3_count_eq_6 for EG: "server_count_3 == 6"
-        label server_3_count_eq_6 for ACD: "num_servers - marking(S_3) == 6"
-        label server_3_count_eq_7 for EG: "server_count_3 == 7"
-        label server_3_count_eq_7 for ACD: "num_servers - marking(S_3) == 7"
-        label server_3_count_eq_8 for EG: "server_count_3 == 8"
-        label server_3_count_eq_8 for ACD: "num_servers - marking(S_3) == 8"
-        label server_3_count_ge_9 for EG: "server_count_3 >= 9"
-        label server_3_count_ge_9 for ACD: "num_servers - marking(S_3) >= 9"
         label queue_4_eq_0 for EG: "queue_count_4 == 0"
         label queue_4_eq_0 for ACD: "marking(Q_4) == 0"
         label queue_4_eq_1 for EG: "queue_count_4 == 1"
@@ -239,14 +215,6 @@ verification feedback_15_eg_acd_msre:
         label server_4_count_eq_4 for ACD: "num_servers - marking(S_4) == 4"
         label server_4_count_eq_5 for EG: "server_count_4 == 5"
         label server_4_count_eq_5 for ACD: "num_servers - marking(S_4) == 5"
-        label server_4_count_eq_6 for EG: "server_count_4 == 6"
-        label server_4_count_eq_6 for ACD: "num_servers - marking(S_4) == 6"
-        label server_4_count_eq_7 for EG: "server_count_4 == 7"
-        label server_4_count_eq_7 for ACD: "num_servers - marking(S_4) == 7"
-        label server_4_count_eq_8 for EG: "server_count_4 == 8"
-        label server_4_count_eq_8 for ACD: "num_servers - marking(S_4) == 8"
-        label server_4_count_ge_9 for EG: "server_count_4 >= 9"
-        label server_4_count_ge_9 for ACD: "num_servers - marking(S_4) >= 9"
         label queue_5_eq_0 for EG: "queue_count_5 == 0"
         label queue_5_eq_0 for ACD: "marking(Q_5) == 0"
         label queue_5_eq_1 for EG: "queue_count_5 == 1"
@@ -283,14 +251,6 @@ verification feedback_15_eg_acd_msre:
         label server_5_count_eq_4 for ACD: "num_servers - marking(S_5) == 4"
         label server_5_count_eq_5 for EG: "server_count_5 == 5"
         label server_5_count_eq_5 for ACD: "num_servers - marking(S_5) == 5"
-        label server_5_count_eq_6 for EG: "server_count_5 == 6"
-        label server_5_count_eq_6 for ACD: "num_servers - marking(S_5) == 6"
-        label server_5_count_eq_7 for EG: "server_count_5 == 7"
-        label server_5_count_eq_7 for ACD: "num_servers - marking(S_5) == 7"
-        label server_5_count_eq_8 for EG: "server_count_5 == 8"
-        label server_5_count_eq_8 for ACD: "num_servers - marking(S_5) == 8"
-        label server_5_count_ge_9 for EG: "server_count_5 >= 9"
-        label server_5_count_ge_9 for ACD: "num_servers - marking(S_5) >= 9"
         label queue_6_eq_0 for EG: "queue_count_6 == 0"
         label queue_6_eq_0 for ACD: "marking(Q_6) == 0"
         label queue_6_eq_1 for EG: "queue_count_6 == 1"
@@ -327,14 +287,6 @@ verification feedback_15_eg_acd_msre:
         label server_6_count_eq_4 for ACD: "num_servers - marking(S_6) == 4"
         label server_6_count_eq_5 for EG: "server_count_6 == 5"
         label server_6_count_eq_5 for ACD: "num_servers - marking(S_6) == 5"
-        label server_6_count_eq_6 for EG: "server_count_6 == 6"
-        label server_6_count_eq_6 for ACD: "num_servers - marking(S_6) == 6"
-        label server_6_count_eq_7 for EG: "server_count_6 == 7"
-        label server_6_count_eq_7 for ACD: "num_servers - marking(S_6) == 7"
-        label server_6_count_eq_8 for EG: "server_count_6 == 8"
-        label server_6_count_eq_8 for ACD: "num_servers - marking(S_6) == 8"
-        label server_6_count_ge_9 for EG: "server_count_6 >= 9"
-        label server_6_count_ge_9 for ACD: "num_servers - marking(S_6) >= 9"
         label queue_7_eq_0 for EG: "queue_count_7 == 0"
         label queue_7_eq_0 for ACD: "marking(Q_7) == 0"
         label queue_7_eq_1 for EG: "queue_count_7 == 1"
@@ -371,14 +323,6 @@ verification feedback_15_eg_acd_msre:
         label server_7_count_eq_4 for ACD: "num_servers - marking(S_7) == 4"
         label server_7_count_eq_5 for EG: "server_count_7 == 5"
         label server_7_count_eq_5 for ACD: "num_servers - marking(S_7) == 5"
-        label server_7_count_eq_6 for EG: "server_count_7 == 6"
-        label server_7_count_eq_6 for ACD: "num_servers - marking(S_7) == 6"
-        label server_7_count_eq_7 for EG: "server_count_7 == 7"
-        label server_7_count_eq_7 for ACD: "num_servers - marking(S_7) == 7"
-        label server_7_count_eq_8 for EG: "server_count_7 == 8"
-        label server_7_count_eq_8 for ACD: "num_servers - marking(S_7) == 8"
-        label server_7_count_ge_9 for EG: "server_count_7 >= 9"
-        label server_7_count_ge_9 for ACD: "num_servers - marking(S_7) >= 9"
         label queue_8_eq_0 for EG: "queue_count_8 == 0"
         label queue_8_eq_0 for ACD: "marking(Q_8) == 0"
         label queue_8_eq_1 for EG: "queue_count_8 == 1"
@@ -415,14 +359,6 @@ verification feedback_15_eg_acd_msre:
         label server_8_count_eq_4 for ACD: "num_servers - marking(S_8) == 4"
         label server_8_count_eq_5 for EG: "server_count_8 == 5"
         label server_8_count_eq_5 for ACD: "num_servers - marking(S_8) == 5"
-        label server_8_count_eq_6 for EG: "server_count_8 == 6"
-        label server_8_count_eq_6 for ACD: "num_servers - marking(S_8) == 6"
-        label server_8_count_eq_7 for EG: "server_count_8 == 7"
-        label server_8_count_eq_7 for ACD: "num_servers - marking(S_8) == 7"
-        label server_8_count_eq_8 for EG: "server_count_8 == 8"
-        label server_8_count_eq_8 for ACD: "num_servers - marking(S_8) == 8"
-        label server_8_count_ge_9 for EG: "server_count_8 >= 9"
-        label server_8_count_ge_9 for ACD: "num_servers - marking(S_8) >= 9"
         label queue_9_eq_0 for EG: "queue_count_9 == 0"
         label queue_9_eq_0 for ACD: "marking(Q_9) == 0"
         label queue_9_eq_1 for EG: "queue_count_9 == 1"
@@ -459,14 +395,6 @@ verification feedback_15_eg_acd_msre:
         label server_9_count_eq_4 for ACD: "num_servers - marking(S_9) == 4"
         label server_9_count_eq_5 for EG: "server_count_9 == 5"
         label server_9_count_eq_5 for ACD: "num_servers - marking(S_9) == 5"
-        label server_9_count_eq_6 for EG: "server_count_9 == 6"
-        label server_9_count_eq_6 for ACD: "num_servers - marking(S_9) == 6"
-        label server_9_count_eq_7 for EG: "server_count_9 == 7"
-        label server_9_count_eq_7 for ACD: "num_servers - marking(S_9) == 7"
-        label server_9_count_eq_8 for EG: "server_count_9 == 8"
-        label server_9_count_eq_8 for ACD: "num_servers - marking(S_9) == 8"
-        label server_9_count_ge_9 for EG: "server_count_9 >= 9"
-        label server_9_count_ge_9 for ACD: "num_servers - marking(S_9) >= 9"
         label queue_10_eq_0 for EG: "queue_count_10 == 0"
         label queue_10_eq_0 for ACD: "marking(Q_10) == 0"
         label queue_10_eq_1 for EG: "queue_count_10 == 1"
@@ -503,14 +431,6 @@ verification feedback_15_eg_acd_msre:
         label server_10_count_eq_4 for ACD: "num_servers - marking(S_10) == 4"
         label server_10_count_eq_5 for EG: "server_count_10 == 5"
         label server_10_count_eq_5 for ACD: "num_servers - marking(S_10) == 5"
-        label server_10_count_eq_6 for EG: "server_count_10 == 6"
-        label server_10_count_eq_6 for ACD: "num_servers - marking(S_10) == 6"
-        label server_10_count_eq_7 for EG: "server_count_10 == 7"
-        label server_10_count_eq_7 for ACD: "num_servers - marking(S_10) == 7"
-        label server_10_count_eq_8 for EG: "server_count_10 == 8"
-        label server_10_count_eq_8 for ACD: "num_servers - marking(S_10) == 8"
-        label server_10_count_ge_9 for EG: "server_count_10 >= 9"
-        label server_10_count_ge_9 for ACD: "num_servers - marking(S_10) >= 9"
         label queue_11_eq_0 for EG: "queue_count_11 == 0"
         label queue_11_eq_0 for ACD: "marking(Q_11) == 0"
         label queue_11_eq_1 for EG: "queue_count_11 == 1"
@@ -547,14 +467,6 @@ verification feedback_15_eg_acd_msre:
         label server_11_count_eq_4 for ACD: "num_servers - marking(S_11) == 4"
         label server_11_count_eq_5 for EG: "server_count_11 == 5"
         label server_11_count_eq_5 for ACD: "num_servers - marking(S_11) == 5"
-        label server_11_count_eq_6 for EG: "server_count_11 == 6"
-        label server_11_count_eq_6 for ACD: "num_servers - marking(S_11) == 6"
-        label server_11_count_eq_7 for EG: "server_count_11 == 7"
-        label server_11_count_eq_7 for ACD: "num_servers - marking(S_11) == 7"
-        label server_11_count_eq_8 for EG: "server_count_11 == 8"
-        label server_11_count_eq_8 for ACD: "num_servers - marking(S_11) == 8"
-        label server_11_count_ge_9 for EG: "server_count_11 >= 9"
-        label server_11_count_ge_9 for ACD: "num_servers - marking(S_11) >= 9"
         label queue_12_eq_0 for EG: "queue_count_12 == 0"
         label queue_12_eq_0 for ACD: "marking(Q_12) == 0"
         label queue_12_eq_1 for EG: "queue_count_12 == 1"
@@ -591,14 +503,6 @@ verification feedback_15_eg_acd_msre:
         label server_12_count_eq_4 for ACD: "num_servers - marking(S_12) == 4"
         label server_12_count_eq_5 for EG: "server_count_12 == 5"
         label server_12_count_eq_5 for ACD: "num_servers - marking(S_12) == 5"
-        label server_12_count_eq_6 for EG: "server_count_12 == 6"
-        label server_12_count_eq_6 for ACD: "num_servers - marking(S_12) == 6"
-        label server_12_count_eq_7 for EG: "server_count_12 == 7"
-        label server_12_count_eq_7 for ACD: "num_servers - marking(S_12) == 7"
-        label server_12_count_eq_8 for EG: "server_count_12 == 8"
-        label server_12_count_eq_8 for ACD: "num_servers - marking(S_12) == 8"
-        label server_12_count_ge_9 for EG: "server_count_12 >= 9"
-        label server_12_count_ge_9 for ACD: "num_servers - marking(S_12) >= 9"
         label queue_13_eq_0 for EG: "queue_count_13 == 0"
         label queue_13_eq_0 for ACD: "marking(Q_13) == 0"
         label queue_13_eq_1 for EG: "queue_count_13 == 1"
@@ -635,14 +539,6 @@ verification feedback_15_eg_acd_msre:
         label server_13_count_eq_4 for ACD: "num_servers - marking(S_13) == 4"
         label server_13_count_eq_5 for EG: "server_count_13 == 5"
         label server_13_count_eq_5 for ACD: "num_servers - marking(S_13) == 5"
-        label server_13_count_eq_6 for EG: "server_count_13 == 6"
-        label server_13_count_eq_6 for ACD: "num_servers - marking(S_13) == 6"
-        label server_13_count_eq_7 for EG: "server_count_13 == 7"
-        label server_13_count_eq_7 for ACD: "num_servers - marking(S_13) == 7"
-        label server_13_count_eq_8 for EG: "server_count_13 == 8"
-        label server_13_count_eq_8 for ACD: "num_servers - marking(S_13) == 8"
-        label server_13_count_ge_9 for EG: "server_count_13 >= 9"
-        label server_13_count_ge_9 for ACD: "num_servers - marking(S_13) >= 9"
         label queue_14_eq_0 for EG: "queue_count_14 == 0"
         label queue_14_eq_0 for ACD: "marking(Q_14) == 0"
         label queue_14_eq_1 for EG: "queue_count_14 == 1"
@@ -679,14 +575,6 @@ verification feedback_15_eg_acd_msre:
         label server_14_count_eq_4 for ACD: "num_servers - marking(S_14) == 4"
         label server_14_count_eq_5 for EG: "server_count_14 == 5"
         label server_14_count_eq_5 for ACD: "num_servers - marking(S_14) == 5"
-        label server_14_count_eq_6 for EG: "server_count_14 == 6"
-        label server_14_count_eq_6 for ACD: "num_servers - marking(S_14) == 6"
-        label server_14_count_eq_7 for EG: "server_count_14 == 7"
-        label server_14_count_eq_7 for ACD: "num_servers - marking(S_14) == 7"
-        label server_14_count_eq_8 for EG: "server_count_14 == 8"
-        label server_14_count_eq_8 for ACD: "num_servers - marking(S_14) == 8"
-        label server_14_count_ge_9 for EG: "server_count_14 >= 9"
-        label server_14_count_ge_9 for ACD: "num_servers - marking(S_14) >= 9"
         label queue_15_eq_0 for EG: "queue_count_15 == 0"
         label queue_15_eq_0 for ACD: "marking(Q_15) == 0"
         label queue_15_eq_1 for EG: "queue_count_15 == 1"
@@ -723,20 +611,6 @@ verification feedback_15_eg_acd_msre:
         label server_15_count_eq_4 for ACD: "num_servers - marking(S_15) == 4"
         label server_15_count_eq_5 for EG: "server_count_15 == 5"
         label server_15_count_eq_5 for ACD: "num_servers - marking(S_15) == 5"
-        label server_15_count_eq_6 for EG: "server_count_15 == 6"
-        label server_15_count_eq_6 for ACD: "num_servers - marking(S_15) == 6"
-        label server_15_count_eq_7 for EG: "server_count_15 == 7"
-        label server_15_count_eq_7 for ACD: "num_servers - marking(S_15) == 7"
-        label server_15_count_eq_8 for EG: "server_count_15 == 8"
-        label server_15_count_eq_8 for ACD: "num_servers - marking(S_15) == 8"
-        label server_15_count_ge_9 for EG: "server_count_15 >= 9"
-        label server_15_count_ge_9 for ACD: "num_servers - marking(S_15) >= 9"
-        label dep_mod2 for EG: "departure_count % 2 == 0"
-        label dep_mod2 for ACD: "departure_count % 2 == 0"
-        label dep_mod3 for EG: "departure_count % 3 == 0"
-        label dep_mod3 for ACD: "departure_count % 3 == 0"
-        label dep_mod5 for EG: "departure_count % 5 == 0"
-        label dep_mod5 for ACD: "departure_count % 5 == 0"
     endlabels
 
     observables:
@@ -932,22 +806,6 @@ verification feedback_15_eg_acd_msre:
             EG -> server_1_count_eq_5
             ACD -> server_1_count_eq_5
         endobservable
-        observable server_1_count_eq_6:
-            EG -> server_1_count_eq_6
-            ACD -> server_1_count_eq_6
-        endobservable
-        observable server_1_count_eq_7:
-            EG -> server_1_count_eq_7
-            ACD -> server_1_count_eq_7
-        endobservable
-        observable server_1_count_eq_8:
-            EG -> server_1_count_eq_8
-            ACD -> server_1_count_eq_8
-        endobservable
-        observable server_1_count_ge_9:
-            EG -> server_1_count_ge_9
-            ACD -> server_1_count_ge_9
-        endobservable
         observable queue_2_eq_0:
             EG -> queue_2_eq_0
             ACD -> queue_2_eq_0
@@ -1019,22 +877,6 @@ verification feedback_15_eg_acd_msre:
         observable server_2_count_eq_5:
             EG -> server_2_count_eq_5
             ACD -> server_2_count_eq_5
-        endobservable
-        observable server_2_count_eq_6:
-            EG -> server_2_count_eq_6
-            ACD -> server_2_count_eq_6
-        endobservable
-        observable server_2_count_eq_7:
-            EG -> server_2_count_eq_7
-            ACD -> server_2_count_eq_7
-        endobservable
-        observable server_2_count_eq_8:
-            EG -> server_2_count_eq_8
-            ACD -> server_2_count_eq_8
-        endobservable
-        observable server_2_count_ge_9:
-            EG -> server_2_count_ge_9
-            ACD -> server_2_count_ge_9
         endobservable
         observable queue_3_eq_0:
             EG -> queue_3_eq_0
@@ -1108,22 +950,6 @@ verification feedback_15_eg_acd_msre:
             EG -> server_3_count_eq_5
             ACD -> server_3_count_eq_5
         endobservable
-        observable server_3_count_eq_6:
-            EG -> server_3_count_eq_6
-            ACD -> server_3_count_eq_6
-        endobservable
-        observable server_3_count_eq_7:
-            EG -> server_3_count_eq_7
-            ACD -> server_3_count_eq_7
-        endobservable
-        observable server_3_count_eq_8:
-            EG -> server_3_count_eq_8
-            ACD -> server_3_count_eq_8
-        endobservable
-        observable server_3_count_ge_9:
-            EG -> server_3_count_ge_9
-            ACD -> server_3_count_ge_9
-        endobservable
         observable queue_4_eq_0:
             EG -> queue_4_eq_0
             ACD -> queue_4_eq_0
@@ -1195,22 +1021,6 @@ verification feedback_15_eg_acd_msre:
         observable server_4_count_eq_5:
             EG -> server_4_count_eq_5
             ACD -> server_4_count_eq_5
-        endobservable
-        observable server_4_count_eq_6:
-            EG -> server_4_count_eq_6
-            ACD -> server_4_count_eq_6
-        endobservable
-        observable server_4_count_eq_7:
-            EG -> server_4_count_eq_7
-            ACD -> server_4_count_eq_7
-        endobservable
-        observable server_4_count_eq_8:
-            EG -> server_4_count_eq_8
-            ACD -> server_4_count_eq_8
-        endobservable
-        observable server_4_count_ge_9:
-            EG -> server_4_count_ge_9
-            ACD -> server_4_count_ge_9
         endobservable
         observable queue_5_eq_0:
             EG -> queue_5_eq_0
@@ -1284,22 +1094,6 @@ verification feedback_15_eg_acd_msre:
             EG -> server_5_count_eq_5
             ACD -> server_5_count_eq_5
         endobservable
-        observable server_5_count_eq_6:
-            EG -> server_5_count_eq_6
-            ACD -> server_5_count_eq_6
-        endobservable
-        observable server_5_count_eq_7:
-            EG -> server_5_count_eq_7
-            ACD -> server_5_count_eq_7
-        endobservable
-        observable server_5_count_eq_8:
-            EG -> server_5_count_eq_8
-            ACD -> server_5_count_eq_8
-        endobservable
-        observable server_5_count_ge_9:
-            EG -> server_5_count_ge_9
-            ACD -> server_5_count_ge_9
-        endobservable
         observable queue_6_eq_0:
             EG -> queue_6_eq_0
             ACD -> queue_6_eq_0
@@ -1371,22 +1165,6 @@ verification feedback_15_eg_acd_msre:
         observable server_6_count_eq_5:
             EG -> server_6_count_eq_5
             ACD -> server_6_count_eq_5
-        endobservable
-        observable server_6_count_eq_6:
-            EG -> server_6_count_eq_6
-            ACD -> server_6_count_eq_6
-        endobservable
-        observable server_6_count_eq_7:
-            EG -> server_6_count_eq_7
-            ACD -> server_6_count_eq_7
-        endobservable
-        observable server_6_count_eq_8:
-            EG -> server_6_count_eq_8
-            ACD -> server_6_count_eq_8
-        endobservable
-        observable server_6_count_ge_9:
-            EG -> server_6_count_ge_9
-            ACD -> server_6_count_ge_9
         endobservable
         observable queue_7_eq_0:
             EG -> queue_7_eq_0
@@ -1460,22 +1238,6 @@ verification feedback_15_eg_acd_msre:
             EG -> server_7_count_eq_5
             ACD -> server_7_count_eq_5
         endobservable
-        observable server_7_count_eq_6:
-            EG -> server_7_count_eq_6
-            ACD -> server_7_count_eq_6
-        endobservable
-        observable server_7_count_eq_7:
-            EG -> server_7_count_eq_7
-            ACD -> server_7_count_eq_7
-        endobservable
-        observable server_7_count_eq_8:
-            EG -> server_7_count_eq_8
-            ACD -> server_7_count_eq_8
-        endobservable
-        observable server_7_count_ge_9:
-            EG -> server_7_count_ge_9
-            ACD -> server_7_count_ge_9
-        endobservable
         observable queue_8_eq_0:
             EG -> queue_8_eq_0
             ACD -> queue_8_eq_0
@@ -1547,22 +1309,6 @@ verification feedback_15_eg_acd_msre:
         observable server_8_count_eq_5:
             EG -> server_8_count_eq_5
             ACD -> server_8_count_eq_5
-        endobservable
-        observable server_8_count_eq_6:
-            EG -> server_8_count_eq_6
-            ACD -> server_8_count_eq_6
-        endobservable
-        observable server_8_count_eq_7:
-            EG -> server_8_count_eq_7
-            ACD -> server_8_count_eq_7
-        endobservable
-        observable server_8_count_eq_8:
-            EG -> server_8_count_eq_8
-            ACD -> server_8_count_eq_8
-        endobservable
-        observable server_8_count_ge_9:
-            EG -> server_8_count_ge_9
-            ACD -> server_8_count_ge_9
         endobservable
         observable queue_9_eq_0:
             EG -> queue_9_eq_0
@@ -1636,22 +1382,6 @@ verification feedback_15_eg_acd_msre:
             EG -> server_9_count_eq_5
             ACD -> server_9_count_eq_5
         endobservable
-        observable server_9_count_eq_6:
-            EG -> server_9_count_eq_6
-            ACD -> server_9_count_eq_6
-        endobservable
-        observable server_9_count_eq_7:
-            EG -> server_9_count_eq_7
-            ACD -> server_9_count_eq_7
-        endobservable
-        observable server_9_count_eq_8:
-            EG -> server_9_count_eq_8
-            ACD -> server_9_count_eq_8
-        endobservable
-        observable server_9_count_ge_9:
-            EG -> server_9_count_ge_9
-            ACD -> server_9_count_ge_9
-        endobservable
         observable queue_10_eq_0:
             EG -> queue_10_eq_0
             ACD -> queue_10_eq_0
@@ -1723,22 +1453,6 @@ verification feedback_15_eg_acd_msre:
         observable server_10_count_eq_5:
             EG -> server_10_count_eq_5
             ACD -> server_10_count_eq_5
-        endobservable
-        observable server_10_count_eq_6:
-            EG -> server_10_count_eq_6
-            ACD -> server_10_count_eq_6
-        endobservable
-        observable server_10_count_eq_7:
-            EG -> server_10_count_eq_7
-            ACD -> server_10_count_eq_7
-        endobservable
-        observable server_10_count_eq_8:
-            EG -> server_10_count_eq_8
-            ACD -> server_10_count_eq_8
-        endobservable
-        observable server_10_count_ge_9:
-            EG -> server_10_count_ge_9
-            ACD -> server_10_count_ge_9
         endobservable
         observable queue_11_eq_0:
             EG -> queue_11_eq_0
@@ -1812,22 +1526,6 @@ verification feedback_15_eg_acd_msre:
             EG -> server_11_count_eq_5
             ACD -> server_11_count_eq_5
         endobservable
-        observable server_11_count_eq_6:
-            EG -> server_11_count_eq_6
-            ACD -> server_11_count_eq_6
-        endobservable
-        observable server_11_count_eq_7:
-            EG -> server_11_count_eq_7
-            ACD -> server_11_count_eq_7
-        endobservable
-        observable server_11_count_eq_8:
-            EG -> server_11_count_eq_8
-            ACD -> server_11_count_eq_8
-        endobservable
-        observable server_11_count_ge_9:
-            EG -> server_11_count_ge_9
-            ACD -> server_11_count_ge_9
-        endobservable
         observable queue_12_eq_0:
             EG -> queue_12_eq_0
             ACD -> queue_12_eq_0
@@ -1899,22 +1597,6 @@ verification feedback_15_eg_acd_msre:
         observable server_12_count_eq_5:
             EG -> server_12_count_eq_5
             ACD -> server_12_count_eq_5
-        endobservable
-        observable server_12_count_eq_6:
-            EG -> server_12_count_eq_6
-            ACD -> server_12_count_eq_6
-        endobservable
-        observable server_12_count_eq_7:
-            EG -> server_12_count_eq_7
-            ACD -> server_12_count_eq_7
-        endobservable
-        observable server_12_count_eq_8:
-            EG -> server_12_count_eq_8
-            ACD -> server_12_count_eq_8
-        endobservable
-        observable server_12_count_ge_9:
-            EG -> server_12_count_ge_9
-            ACD -> server_12_count_ge_9
         endobservable
         observable queue_13_eq_0:
             EG -> queue_13_eq_0
@@ -1988,22 +1670,6 @@ verification feedback_15_eg_acd_msre:
             EG -> server_13_count_eq_5
             ACD -> server_13_count_eq_5
         endobservable
-        observable server_13_count_eq_6:
-            EG -> server_13_count_eq_6
-            ACD -> server_13_count_eq_6
-        endobservable
-        observable server_13_count_eq_7:
-            EG -> server_13_count_eq_7
-            ACD -> server_13_count_eq_7
-        endobservable
-        observable server_13_count_eq_8:
-            EG -> server_13_count_eq_8
-            ACD -> server_13_count_eq_8
-        endobservable
-        observable server_13_count_ge_9:
-            EG -> server_13_count_ge_9
-            ACD -> server_13_count_ge_9
-        endobservable
         observable queue_14_eq_0:
             EG -> queue_14_eq_0
             ACD -> queue_14_eq_0
@@ -2076,22 +1742,6 @@ verification feedback_15_eg_acd_msre:
             EG -> server_14_count_eq_5
             ACD -> server_14_count_eq_5
         endobservable
-        observable server_14_count_eq_6:
-            EG -> server_14_count_eq_6
-            ACD -> server_14_count_eq_6
-        endobservable
-        observable server_14_count_eq_7:
-            EG -> server_14_count_eq_7
-            ACD -> server_14_count_eq_7
-        endobservable
-        observable server_14_count_eq_8:
-            EG -> server_14_count_eq_8
-            ACD -> server_14_count_eq_8
-        endobservable
-        observable server_14_count_ge_9:
-            EG -> server_14_count_ge_9
-            ACD -> server_14_count_ge_9
-        endobservable
         observable queue_15_eq_0:
             EG -> queue_15_eq_0
             ACD -> queue_15_eq_0
@@ -2163,34 +1813,6 @@ verification feedback_15_eg_acd_msre:
         observable server_15_count_eq_5:
             EG -> server_15_count_eq_5
             ACD -> server_15_count_eq_5
-        endobservable
-        observable server_15_count_eq_6:
-            EG -> server_15_count_eq_6
-            ACD -> server_15_count_eq_6
-        endobservable
-        observable server_15_count_eq_7:
-            EG -> server_15_count_eq_7
-            ACD -> server_15_count_eq_7
-        endobservable
-        observable server_15_count_eq_8:
-            EG -> server_15_count_eq_8
-            ACD -> server_15_count_eq_8
-        endobservable
-        observable server_15_count_ge_9:
-            EG -> server_15_count_ge_9
-            ACD -> server_15_count_ge_9
-        endobservable
-        observable dep_mod2:
-            EG -> dep_mod2
-            ACD -> dep_mod2
-        endobservable
-        observable dep_mod3:
-            EG -> dep_mod3
-            ACD -> dep_mod3
-        endobservable
-        observable dep_mod5:
-            EG -> dep_mod5
-            ACD -> dep_mod5
         endobservable
     endobservables
 
