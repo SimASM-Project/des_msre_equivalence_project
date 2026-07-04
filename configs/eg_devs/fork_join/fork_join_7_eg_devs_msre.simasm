@@ -39,6 +39,320 @@ verification fork_join_7_eg_devs_msre:
         label queue_7_nonempty for DEVS: "Branch_Server_7_queue_count > 0"
         label server_7_busy for EG: "server_count_7 > 0"
         label server_7_busy for DEVS: "Branch_Server_7_server_count > 0"
+        label queue_1_eq_0 for EG: "queue_count_1 == 0"
+        label queue_1_eq_0 for DEVS: "Branch_Server_1_queue_count == 0"
+        label queue_1_eq_1 for EG: "queue_count_1 == 1"
+        label queue_1_eq_1 for DEVS: "Branch_Server_1_queue_count == 1"
+        label queue_1_eq_2 for EG: "queue_count_1 == 2"
+        label queue_1_eq_2 for DEVS: "Branch_Server_1_queue_count == 2"
+        label queue_1_eq_3 for EG: "queue_count_1 == 3"
+        label queue_1_eq_3 for DEVS: "Branch_Server_1_queue_count == 3"
+        label queue_1_eq_4 for EG: "queue_count_1 == 4"
+        label queue_1_eq_4 for DEVS: "Branch_Server_1_queue_count == 4"
+        label queue_1_eq_5 for EG: "queue_count_1 == 5"
+        label queue_1_eq_5 for DEVS: "Branch_Server_1_queue_count == 5"
+        label queue_1_eq_6 for EG: "queue_count_1 == 6"
+        label queue_1_eq_6 for DEVS: "Branch_Server_1_queue_count == 6"
+        label queue_1_eq_7 for EG: "queue_count_1 == 7"
+        label queue_1_eq_7 for DEVS: "Branch_Server_1_queue_count == 7"
+        label queue_1_eq_8 for EG: "queue_count_1 == 8"
+        label queue_1_eq_8 for DEVS: "Branch_Server_1_queue_count == 8"
+        label queue_1_eq_9 for EG: "queue_count_1 == 9"
+        label queue_1_eq_9 for DEVS: "Branch_Server_1_queue_count == 9"
+        label queue_1_eq_10 for EG: "queue_count_1 == 10"
+        label queue_1_eq_10 for DEVS: "Branch_Server_1_queue_count == 10"
+        label queue_1_ge_11 for EG: "queue_count_1 >= 11"
+        label queue_1_ge_11 for DEVS: "Branch_Server_1_queue_count >= 11"
+        label server_1_count_eq_0 for EG: "server_count_1 == 0"
+        label server_1_count_eq_0 for DEVS: "Branch_Server_1_server_count == 0"
+        label server_1_count_eq_1 for EG: "server_count_1 == 1"
+        label server_1_count_eq_1 for DEVS: "Branch_Server_1_server_count == 1"
+        label server_1_count_eq_2 for EG: "server_count_1 == 2"
+        label server_1_count_eq_2 for DEVS: "Branch_Server_1_server_count == 2"
+        label server_1_count_eq_3 for EG: "server_count_1 == 3"
+        label server_1_count_eq_3 for DEVS: "Branch_Server_1_server_count == 3"
+        label server_1_count_eq_4 for EG: "server_count_1 == 4"
+        label server_1_count_eq_4 for DEVS: "Branch_Server_1_server_count == 4"
+        label server_1_count_eq_5 for EG: "server_count_1 == 5"
+        label server_1_count_eq_5 for DEVS: "Branch_Server_1_server_count == 5"
+        label server_1_count_eq_6 for EG: "server_count_1 == 6"
+        label server_1_count_eq_6 for DEVS: "Branch_Server_1_server_count == 6"
+        label server_1_count_eq_7 for EG: "server_count_1 == 7"
+        label server_1_count_eq_7 for DEVS: "Branch_Server_1_server_count == 7"
+        label server_1_count_eq_8 for EG: "server_count_1 == 8"
+        label server_1_count_eq_8 for DEVS: "Branch_Server_1_server_count == 8"
+        label server_1_count_ge_9 for EG: "server_count_1 >= 9"
+        label server_1_count_ge_9 for DEVS: "Branch_Server_1_server_count >= 9"
+        label queue_2_eq_0 for EG: "queue_count_2 == 0"
+        label queue_2_eq_0 for DEVS: "Branch_Server_2_queue_count == 0"
+        label queue_2_eq_1 for EG: "queue_count_2 == 1"
+        label queue_2_eq_1 for DEVS: "Branch_Server_2_queue_count == 1"
+        label queue_2_eq_2 for EG: "queue_count_2 == 2"
+        label queue_2_eq_2 for DEVS: "Branch_Server_2_queue_count == 2"
+        label queue_2_eq_3 for EG: "queue_count_2 == 3"
+        label queue_2_eq_3 for DEVS: "Branch_Server_2_queue_count == 3"
+        label queue_2_eq_4 for EG: "queue_count_2 == 4"
+        label queue_2_eq_4 for DEVS: "Branch_Server_2_queue_count == 4"
+        label queue_2_eq_5 for EG: "queue_count_2 == 5"
+        label queue_2_eq_5 for DEVS: "Branch_Server_2_queue_count == 5"
+        label queue_2_eq_6 for EG: "queue_count_2 == 6"
+        label queue_2_eq_6 for DEVS: "Branch_Server_2_queue_count == 6"
+        label queue_2_eq_7 for EG: "queue_count_2 == 7"
+        label queue_2_eq_7 for DEVS: "Branch_Server_2_queue_count == 7"
+        label queue_2_eq_8 for EG: "queue_count_2 == 8"
+        label queue_2_eq_8 for DEVS: "Branch_Server_2_queue_count == 8"
+        label queue_2_eq_9 for EG: "queue_count_2 == 9"
+        label queue_2_eq_9 for DEVS: "Branch_Server_2_queue_count == 9"
+        label queue_2_eq_10 for EG: "queue_count_2 == 10"
+        label queue_2_eq_10 for DEVS: "Branch_Server_2_queue_count == 10"
+        label queue_2_ge_11 for EG: "queue_count_2 >= 11"
+        label queue_2_ge_11 for DEVS: "Branch_Server_2_queue_count >= 11"
+        label server_2_count_eq_0 for EG: "server_count_2 == 0"
+        label server_2_count_eq_0 for DEVS: "Branch_Server_2_server_count == 0"
+        label server_2_count_eq_1 for EG: "server_count_2 == 1"
+        label server_2_count_eq_1 for DEVS: "Branch_Server_2_server_count == 1"
+        label server_2_count_eq_2 for EG: "server_count_2 == 2"
+        label server_2_count_eq_2 for DEVS: "Branch_Server_2_server_count == 2"
+        label server_2_count_eq_3 for EG: "server_count_2 == 3"
+        label server_2_count_eq_3 for DEVS: "Branch_Server_2_server_count == 3"
+        label server_2_count_eq_4 for EG: "server_count_2 == 4"
+        label server_2_count_eq_4 for DEVS: "Branch_Server_2_server_count == 4"
+        label server_2_count_eq_5 for EG: "server_count_2 == 5"
+        label server_2_count_eq_5 for DEVS: "Branch_Server_2_server_count == 5"
+        label server_2_count_eq_6 for EG: "server_count_2 == 6"
+        label server_2_count_eq_6 for DEVS: "Branch_Server_2_server_count == 6"
+        label server_2_count_eq_7 for EG: "server_count_2 == 7"
+        label server_2_count_eq_7 for DEVS: "Branch_Server_2_server_count == 7"
+        label server_2_count_eq_8 for EG: "server_count_2 == 8"
+        label server_2_count_eq_8 for DEVS: "Branch_Server_2_server_count == 8"
+        label server_2_count_ge_9 for EG: "server_count_2 >= 9"
+        label server_2_count_ge_9 for DEVS: "Branch_Server_2_server_count >= 9"
+        label queue_3_eq_0 for EG: "queue_count_3 == 0"
+        label queue_3_eq_0 for DEVS: "Branch_Server_3_queue_count == 0"
+        label queue_3_eq_1 for EG: "queue_count_3 == 1"
+        label queue_3_eq_1 for DEVS: "Branch_Server_3_queue_count == 1"
+        label queue_3_eq_2 for EG: "queue_count_3 == 2"
+        label queue_3_eq_2 for DEVS: "Branch_Server_3_queue_count == 2"
+        label queue_3_eq_3 for EG: "queue_count_3 == 3"
+        label queue_3_eq_3 for DEVS: "Branch_Server_3_queue_count == 3"
+        label queue_3_eq_4 for EG: "queue_count_3 == 4"
+        label queue_3_eq_4 for DEVS: "Branch_Server_3_queue_count == 4"
+        label queue_3_eq_5 for EG: "queue_count_3 == 5"
+        label queue_3_eq_5 for DEVS: "Branch_Server_3_queue_count == 5"
+        label queue_3_eq_6 for EG: "queue_count_3 == 6"
+        label queue_3_eq_6 for DEVS: "Branch_Server_3_queue_count == 6"
+        label queue_3_eq_7 for EG: "queue_count_3 == 7"
+        label queue_3_eq_7 for DEVS: "Branch_Server_3_queue_count == 7"
+        label queue_3_eq_8 for EG: "queue_count_3 == 8"
+        label queue_3_eq_8 for DEVS: "Branch_Server_3_queue_count == 8"
+        label queue_3_eq_9 for EG: "queue_count_3 == 9"
+        label queue_3_eq_9 for DEVS: "Branch_Server_3_queue_count == 9"
+        label queue_3_eq_10 for EG: "queue_count_3 == 10"
+        label queue_3_eq_10 for DEVS: "Branch_Server_3_queue_count == 10"
+        label queue_3_ge_11 for EG: "queue_count_3 >= 11"
+        label queue_3_ge_11 for DEVS: "Branch_Server_3_queue_count >= 11"
+        label server_3_count_eq_0 for EG: "server_count_3 == 0"
+        label server_3_count_eq_0 for DEVS: "Branch_Server_3_server_count == 0"
+        label server_3_count_eq_1 for EG: "server_count_3 == 1"
+        label server_3_count_eq_1 for DEVS: "Branch_Server_3_server_count == 1"
+        label server_3_count_eq_2 for EG: "server_count_3 == 2"
+        label server_3_count_eq_2 for DEVS: "Branch_Server_3_server_count == 2"
+        label server_3_count_eq_3 for EG: "server_count_3 == 3"
+        label server_3_count_eq_3 for DEVS: "Branch_Server_3_server_count == 3"
+        label server_3_count_eq_4 for EG: "server_count_3 == 4"
+        label server_3_count_eq_4 for DEVS: "Branch_Server_3_server_count == 4"
+        label server_3_count_eq_5 for EG: "server_count_3 == 5"
+        label server_3_count_eq_5 for DEVS: "Branch_Server_3_server_count == 5"
+        label server_3_count_eq_6 for EG: "server_count_3 == 6"
+        label server_3_count_eq_6 for DEVS: "Branch_Server_3_server_count == 6"
+        label server_3_count_eq_7 for EG: "server_count_3 == 7"
+        label server_3_count_eq_7 for DEVS: "Branch_Server_3_server_count == 7"
+        label server_3_count_eq_8 for EG: "server_count_3 == 8"
+        label server_3_count_eq_8 for DEVS: "Branch_Server_3_server_count == 8"
+        label server_3_count_ge_9 for EG: "server_count_3 >= 9"
+        label server_3_count_ge_9 for DEVS: "Branch_Server_3_server_count >= 9"
+        label queue_4_eq_0 for EG: "queue_count_4 == 0"
+        label queue_4_eq_0 for DEVS: "Branch_Server_4_queue_count == 0"
+        label queue_4_eq_1 for EG: "queue_count_4 == 1"
+        label queue_4_eq_1 for DEVS: "Branch_Server_4_queue_count == 1"
+        label queue_4_eq_2 for EG: "queue_count_4 == 2"
+        label queue_4_eq_2 for DEVS: "Branch_Server_4_queue_count == 2"
+        label queue_4_eq_3 for EG: "queue_count_4 == 3"
+        label queue_4_eq_3 for DEVS: "Branch_Server_4_queue_count == 3"
+        label queue_4_eq_4 for EG: "queue_count_4 == 4"
+        label queue_4_eq_4 for DEVS: "Branch_Server_4_queue_count == 4"
+        label queue_4_eq_5 for EG: "queue_count_4 == 5"
+        label queue_4_eq_5 for DEVS: "Branch_Server_4_queue_count == 5"
+        label queue_4_eq_6 for EG: "queue_count_4 == 6"
+        label queue_4_eq_6 for DEVS: "Branch_Server_4_queue_count == 6"
+        label queue_4_eq_7 for EG: "queue_count_4 == 7"
+        label queue_4_eq_7 for DEVS: "Branch_Server_4_queue_count == 7"
+        label queue_4_eq_8 for EG: "queue_count_4 == 8"
+        label queue_4_eq_8 for DEVS: "Branch_Server_4_queue_count == 8"
+        label queue_4_eq_9 for EG: "queue_count_4 == 9"
+        label queue_4_eq_9 for DEVS: "Branch_Server_4_queue_count == 9"
+        label queue_4_eq_10 for EG: "queue_count_4 == 10"
+        label queue_4_eq_10 for DEVS: "Branch_Server_4_queue_count == 10"
+        label queue_4_ge_11 for EG: "queue_count_4 >= 11"
+        label queue_4_ge_11 for DEVS: "Branch_Server_4_queue_count >= 11"
+        label server_4_count_eq_0 for EG: "server_count_4 == 0"
+        label server_4_count_eq_0 for DEVS: "Branch_Server_4_server_count == 0"
+        label server_4_count_eq_1 for EG: "server_count_4 == 1"
+        label server_4_count_eq_1 for DEVS: "Branch_Server_4_server_count == 1"
+        label server_4_count_eq_2 for EG: "server_count_4 == 2"
+        label server_4_count_eq_2 for DEVS: "Branch_Server_4_server_count == 2"
+        label server_4_count_eq_3 for EG: "server_count_4 == 3"
+        label server_4_count_eq_3 for DEVS: "Branch_Server_4_server_count == 3"
+        label server_4_count_eq_4 for EG: "server_count_4 == 4"
+        label server_4_count_eq_4 for DEVS: "Branch_Server_4_server_count == 4"
+        label server_4_count_eq_5 for EG: "server_count_4 == 5"
+        label server_4_count_eq_5 for DEVS: "Branch_Server_4_server_count == 5"
+        label server_4_count_eq_6 for EG: "server_count_4 == 6"
+        label server_4_count_eq_6 for DEVS: "Branch_Server_4_server_count == 6"
+        label server_4_count_eq_7 for EG: "server_count_4 == 7"
+        label server_4_count_eq_7 for DEVS: "Branch_Server_4_server_count == 7"
+        label server_4_count_eq_8 for EG: "server_count_4 == 8"
+        label server_4_count_eq_8 for DEVS: "Branch_Server_4_server_count == 8"
+        label server_4_count_ge_9 for EG: "server_count_4 >= 9"
+        label server_4_count_ge_9 for DEVS: "Branch_Server_4_server_count >= 9"
+        label queue_5_eq_0 for EG: "queue_count_5 == 0"
+        label queue_5_eq_0 for DEVS: "Branch_Server_5_queue_count == 0"
+        label queue_5_eq_1 for EG: "queue_count_5 == 1"
+        label queue_5_eq_1 for DEVS: "Branch_Server_5_queue_count == 1"
+        label queue_5_eq_2 for EG: "queue_count_5 == 2"
+        label queue_5_eq_2 for DEVS: "Branch_Server_5_queue_count == 2"
+        label queue_5_eq_3 for EG: "queue_count_5 == 3"
+        label queue_5_eq_3 for DEVS: "Branch_Server_5_queue_count == 3"
+        label queue_5_eq_4 for EG: "queue_count_5 == 4"
+        label queue_5_eq_4 for DEVS: "Branch_Server_5_queue_count == 4"
+        label queue_5_eq_5 for EG: "queue_count_5 == 5"
+        label queue_5_eq_5 for DEVS: "Branch_Server_5_queue_count == 5"
+        label queue_5_eq_6 for EG: "queue_count_5 == 6"
+        label queue_5_eq_6 for DEVS: "Branch_Server_5_queue_count == 6"
+        label queue_5_eq_7 for EG: "queue_count_5 == 7"
+        label queue_5_eq_7 for DEVS: "Branch_Server_5_queue_count == 7"
+        label queue_5_eq_8 for EG: "queue_count_5 == 8"
+        label queue_5_eq_8 for DEVS: "Branch_Server_5_queue_count == 8"
+        label queue_5_eq_9 for EG: "queue_count_5 == 9"
+        label queue_5_eq_9 for DEVS: "Branch_Server_5_queue_count == 9"
+        label queue_5_eq_10 for EG: "queue_count_5 == 10"
+        label queue_5_eq_10 for DEVS: "Branch_Server_5_queue_count == 10"
+        label queue_5_ge_11 for EG: "queue_count_5 >= 11"
+        label queue_5_ge_11 for DEVS: "Branch_Server_5_queue_count >= 11"
+        label server_5_count_eq_0 for EG: "server_count_5 == 0"
+        label server_5_count_eq_0 for DEVS: "Branch_Server_5_server_count == 0"
+        label server_5_count_eq_1 for EG: "server_count_5 == 1"
+        label server_5_count_eq_1 for DEVS: "Branch_Server_5_server_count == 1"
+        label server_5_count_eq_2 for EG: "server_count_5 == 2"
+        label server_5_count_eq_2 for DEVS: "Branch_Server_5_server_count == 2"
+        label server_5_count_eq_3 for EG: "server_count_5 == 3"
+        label server_5_count_eq_3 for DEVS: "Branch_Server_5_server_count == 3"
+        label server_5_count_eq_4 for EG: "server_count_5 == 4"
+        label server_5_count_eq_4 for DEVS: "Branch_Server_5_server_count == 4"
+        label server_5_count_eq_5 for EG: "server_count_5 == 5"
+        label server_5_count_eq_5 for DEVS: "Branch_Server_5_server_count == 5"
+        label server_5_count_eq_6 for EG: "server_count_5 == 6"
+        label server_5_count_eq_6 for DEVS: "Branch_Server_5_server_count == 6"
+        label server_5_count_eq_7 for EG: "server_count_5 == 7"
+        label server_5_count_eq_7 for DEVS: "Branch_Server_5_server_count == 7"
+        label server_5_count_eq_8 for EG: "server_count_5 == 8"
+        label server_5_count_eq_8 for DEVS: "Branch_Server_5_server_count == 8"
+        label server_5_count_ge_9 for EG: "server_count_5 >= 9"
+        label server_5_count_ge_9 for DEVS: "Branch_Server_5_server_count >= 9"
+        label queue_6_eq_0 for EG: "queue_count_6 == 0"
+        label queue_6_eq_0 for DEVS: "Branch_Server_6_queue_count == 0"
+        label queue_6_eq_1 for EG: "queue_count_6 == 1"
+        label queue_6_eq_1 for DEVS: "Branch_Server_6_queue_count == 1"
+        label queue_6_eq_2 for EG: "queue_count_6 == 2"
+        label queue_6_eq_2 for DEVS: "Branch_Server_6_queue_count == 2"
+        label queue_6_eq_3 for EG: "queue_count_6 == 3"
+        label queue_6_eq_3 for DEVS: "Branch_Server_6_queue_count == 3"
+        label queue_6_eq_4 for EG: "queue_count_6 == 4"
+        label queue_6_eq_4 for DEVS: "Branch_Server_6_queue_count == 4"
+        label queue_6_eq_5 for EG: "queue_count_6 == 5"
+        label queue_6_eq_5 for DEVS: "Branch_Server_6_queue_count == 5"
+        label queue_6_eq_6 for EG: "queue_count_6 == 6"
+        label queue_6_eq_6 for DEVS: "Branch_Server_6_queue_count == 6"
+        label queue_6_eq_7 for EG: "queue_count_6 == 7"
+        label queue_6_eq_7 for DEVS: "Branch_Server_6_queue_count == 7"
+        label queue_6_eq_8 for EG: "queue_count_6 == 8"
+        label queue_6_eq_8 for DEVS: "Branch_Server_6_queue_count == 8"
+        label queue_6_eq_9 for EG: "queue_count_6 == 9"
+        label queue_6_eq_9 for DEVS: "Branch_Server_6_queue_count == 9"
+        label queue_6_eq_10 for EG: "queue_count_6 == 10"
+        label queue_6_eq_10 for DEVS: "Branch_Server_6_queue_count == 10"
+        label queue_6_ge_11 for EG: "queue_count_6 >= 11"
+        label queue_6_ge_11 for DEVS: "Branch_Server_6_queue_count >= 11"
+        label server_6_count_eq_0 for EG: "server_count_6 == 0"
+        label server_6_count_eq_0 for DEVS: "Branch_Server_6_server_count == 0"
+        label server_6_count_eq_1 for EG: "server_count_6 == 1"
+        label server_6_count_eq_1 for DEVS: "Branch_Server_6_server_count == 1"
+        label server_6_count_eq_2 for EG: "server_count_6 == 2"
+        label server_6_count_eq_2 for DEVS: "Branch_Server_6_server_count == 2"
+        label server_6_count_eq_3 for EG: "server_count_6 == 3"
+        label server_6_count_eq_3 for DEVS: "Branch_Server_6_server_count == 3"
+        label server_6_count_eq_4 for EG: "server_count_6 == 4"
+        label server_6_count_eq_4 for DEVS: "Branch_Server_6_server_count == 4"
+        label server_6_count_eq_5 for EG: "server_count_6 == 5"
+        label server_6_count_eq_5 for DEVS: "Branch_Server_6_server_count == 5"
+        label server_6_count_eq_6 for EG: "server_count_6 == 6"
+        label server_6_count_eq_6 for DEVS: "Branch_Server_6_server_count == 6"
+        label server_6_count_eq_7 for EG: "server_count_6 == 7"
+        label server_6_count_eq_7 for DEVS: "Branch_Server_6_server_count == 7"
+        label server_6_count_eq_8 for EG: "server_count_6 == 8"
+        label server_6_count_eq_8 for DEVS: "Branch_Server_6_server_count == 8"
+        label server_6_count_ge_9 for EG: "server_count_6 >= 9"
+        label server_6_count_ge_9 for DEVS: "Branch_Server_6_server_count >= 9"
+        label queue_7_eq_0 for EG: "queue_count_7 == 0"
+        label queue_7_eq_0 for DEVS: "Branch_Server_7_queue_count == 0"
+        label queue_7_eq_1 for EG: "queue_count_7 == 1"
+        label queue_7_eq_1 for DEVS: "Branch_Server_7_queue_count == 1"
+        label queue_7_eq_2 for EG: "queue_count_7 == 2"
+        label queue_7_eq_2 for DEVS: "Branch_Server_7_queue_count == 2"
+        label queue_7_eq_3 for EG: "queue_count_7 == 3"
+        label queue_7_eq_3 for DEVS: "Branch_Server_7_queue_count == 3"
+        label queue_7_eq_4 for EG: "queue_count_7 == 4"
+        label queue_7_eq_4 for DEVS: "Branch_Server_7_queue_count == 4"
+        label queue_7_eq_5 for EG: "queue_count_7 == 5"
+        label queue_7_eq_5 for DEVS: "Branch_Server_7_queue_count == 5"
+        label queue_7_eq_6 for EG: "queue_count_7 == 6"
+        label queue_7_eq_6 for DEVS: "Branch_Server_7_queue_count == 6"
+        label queue_7_eq_7 for EG: "queue_count_7 == 7"
+        label queue_7_eq_7 for DEVS: "Branch_Server_7_queue_count == 7"
+        label queue_7_eq_8 for EG: "queue_count_7 == 8"
+        label queue_7_eq_8 for DEVS: "Branch_Server_7_queue_count == 8"
+        label queue_7_eq_9 for EG: "queue_count_7 == 9"
+        label queue_7_eq_9 for DEVS: "Branch_Server_7_queue_count == 9"
+        label queue_7_eq_10 for EG: "queue_count_7 == 10"
+        label queue_7_eq_10 for DEVS: "Branch_Server_7_queue_count == 10"
+        label queue_7_ge_11 for EG: "queue_count_7 >= 11"
+        label queue_7_ge_11 for DEVS: "Branch_Server_7_queue_count >= 11"
+        label server_7_count_eq_0 for EG: "server_count_7 == 0"
+        label server_7_count_eq_0 for DEVS: "Branch_Server_7_server_count == 0"
+        label server_7_count_eq_1 for EG: "server_count_7 == 1"
+        label server_7_count_eq_1 for DEVS: "Branch_Server_7_server_count == 1"
+        label server_7_count_eq_2 for EG: "server_count_7 == 2"
+        label server_7_count_eq_2 for DEVS: "Branch_Server_7_server_count == 2"
+        label server_7_count_eq_3 for EG: "server_count_7 == 3"
+        label server_7_count_eq_3 for DEVS: "Branch_Server_7_server_count == 3"
+        label server_7_count_eq_4 for EG: "server_count_7 == 4"
+        label server_7_count_eq_4 for DEVS: "Branch_Server_7_server_count == 4"
+        label server_7_count_eq_5 for EG: "server_count_7 == 5"
+        label server_7_count_eq_5 for DEVS: "Branch_Server_7_server_count == 5"
+        label server_7_count_eq_6 for EG: "server_count_7 == 6"
+        label server_7_count_eq_6 for DEVS: "Branch_Server_7_server_count == 6"
+        label server_7_count_eq_7 for EG: "server_count_7 == 7"
+        label server_7_count_eq_7 for DEVS: "Branch_Server_7_server_count == 7"
+        label server_7_count_eq_8 for EG: "server_count_7 == 8"
+        label server_7_count_eq_8 for DEVS: "Branch_Server_7_server_count == 8"
+        label server_7_count_ge_9 for EG: "server_count_7 >= 9"
+        label server_7_count_ge_9 for DEVS: "Branch_Server_7_server_count >= 9"
+        label dep_mod2 for EG: "departure_count % 2 == 0"
+        label dep_mod2 for DEVS: "Sink_departure_count % 2 == 0"
+        label dep_mod3 for EG: "departure_count % 3 == 0"
+        label dep_mod3 for DEVS: "Sink_departure_count % 3 == 0"
+        label dep_mod5 for EG: "departure_count % 5 == 0"
+        label dep_mod5 for DEVS: "Sink_departure_count % 5 == 0"
     endlabels
 
     observables:
@@ -97,6 +411,634 @@ verification fork_join_7_eg_devs_msre:
         observable server_7_busy:
             EG -> server_7_busy
             DEVS -> server_7_busy
+        endobservable
+        observable queue_1_eq_0:
+            EG -> queue_1_eq_0
+            DEVS -> queue_1_eq_0
+        endobservable
+        observable queue_1_eq_1:
+            EG -> queue_1_eq_1
+            DEVS -> queue_1_eq_1
+        endobservable
+        observable queue_1_eq_2:
+            EG -> queue_1_eq_2
+            DEVS -> queue_1_eq_2
+        endobservable
+        observable queue_1_eq_3:
+            EG -> queue_1_eq_3
+            DEVS -> queue_1_eq_3
+        endobservable
+        observable queue_1_eq_4:
+            EG -> queue_1_eq_4
+            DEVS -> queue_1_eq_4
+        endobservable
+        observable queue_1_eq_5:
+            EG -> queue_1_eq_5
+            DEVS -> queue_1_eq_5
+        endobservable
+        observable queue_1_eq_6:
+            EG -> queue_1_eq_6
+            DEVS -> queue_1_eq_6
+        endobservable
+        observable queue_1_eq_7:
+            EG -> queue_1_eq_7
+            DEVS -> queue_1_eq_7
+        endobservable
+        observable queue_1_eq_8:
+            EG -> queue_1_eq_8
+            DEVS -> queue_1_eq_8
+        endobservable
+        observable queue_1_eq_9:
+            EG -> queue_1_eq_9
+            DEVS -> queue_1_eq_9
+        endobservable
+        observable queue_1_eq_10:
+            EG -> queue_1_eq_10
+            DEVS -> queue_1_eq_10
+        endobservable
+        observable queue_1_ge_11:
+            EG -> queue_1_ge_11
+            DEVS -> queue_1_ge_11
+        endobservable
+        observable server_1_count_eq_0:
+            EG -> server_1_count_eq_0
+            DEVS -> server_1_count_eq_0
+        endobservable
+        observable server_1_count_eq_1:
+            EG -> server_1_count_eq_1
+            DEVS -> server_1_count_eq_1
+        endobservable
+        observable server_1_count_eq_2:
+            EG -> server_1_count_eq_2
+            DEVS -> server_1_count_eq_2
+        endobservable
+        observable server_1_count_eq_3:
+            EG -> server_1_count_eq_3
+            DEVS -> server_1_count_eq_3
+        endobservable
+        observable server_1_count_eq_4:
+            EG -> server_1_count_eq_4
+            DEVS -> server_1_count_eq_4
+        endobservable
+        observable server_1_count_eq_5:
+            EG -> server_1_count_eq_5
+            DEVS -> server_1_count_eq_5
+        endobservable
+        observable server_1_count_eq_6:
+            EG -> server_1_count_eq_6
+            DEVS -> server_1_count_eq_6
+        endobservable
+        observable server_1_count_eq_7:
+            EG -> server_1_count_eq_7
+            DEVS -> server_1_count_eq_7
+        endobservable
+        observable server_1_count_eq_8:
+            EG -> server_1_count_eq_8
+            DEVS -> server_1_count_eq_8
+        endobservable
+        observable server_1_count_ge_9:
+            EG -> server_1_count_ge_9
+            DEVS -> server_1_count_ge_9
+        endobservable
+        observable queue_2_eq_0:
+            EG -> queue_2_eq_0
+            DEVS -> queue_2_eq_0
+        endobservable
+        observable queue_2_eq_1:
+            EG -> queue_2_eq_1
+            DEVS -> queue_2_eq_1
+        endobservable
+        observable queue_2_eq_2:
+            EG -> queue_2_eq_2
+            DEVS -> queue_2_eq_2
+        endobservable
+        observable queue_2_eq_3:
+            EG -> queue_2_eq_3
+            DEVS -> queue_2_eq_3
+        endobservable
+        observable queue_2_eq_4:
+            EG -> queue_2_eq_4
+            DEVS -> queue_2_eq_4
+        endobservable
+        observable queue_2_eq_5:
+            EG -> queue_2_eq_5
+            DEVS -> queue_2_eq_5
+        endobservable
+        observable queue_2_eq_6:
+            EG -> queue_2_eq_6
+            DEVS -> queue_2_eq_6
+        endobservable
+        observable queue_2_eq_7:
+            EG -> queue_2_eq_7
+            DEVS -> queue_2_eq_7
+        endobservable
+        observable queue_2_eq_8:
+            EG -> queue_2_eq_8
+            DEVS -> queue_2_eq_8
+        endobservable
+        observable queue_2_eq_9:
+            EG -> queue_2_eq_9
+            DEVS -> queue_2_eq_9
+        endobservable
+        observable queue_2_eq_10:
+            EG -> queue_2_eq_10
+            DEVS -> queue_2_eq_10
+        endobservable
+        observable queue_2_ge_11:
+            EG -> queue_2_ge_11
+            DEVS -> queue_2_ge_11
+        endobservable
+        observable server_2_count_eq_0:
+            EG -> server_2_count_eq_0
+            DEVS -> server_2_count_eq_0
+        endobservable
+        observable server_2_count_eq_1:
+            EG -> server_2_count_eq_1
+            DEVS -> server_2_count_eq_1
+        endobservable
+        observable server_2_count_eq_2:
+            EG -> server_2_count_eq_2
+            DEVS -> server_2_count_eq_2
+        endobservable
+        observable server_2_count_eq_3:
+            EG -> server_2_count_eq_3
+            DEVS -> server_2_count_eq_3
+        endobservable
+        observable server_2_count_eq_4:
+            EG -> server_2_count_eq_4
+            DEVS -> server_2_count_eq_4
+        endobservable
+        observable server_2_count_eq_5:
+            EG -> server_2_count_eq_5
+            DEVS -> server_2_count_eq_5
+        endobservable
+        observable server_2_count_eq_6:
+            EG -> server_2_count_eq_6
+            DEVS -> server_2_count_eq_6
+        endobservable
+        observable server_2_count_eq_7:
+            EG -> server_2_count_eq_7
+            DEVS -> server_2_count_eq_7
+        endobservable
+        observable server_2_count_eq_8:
+            EG -> server_2_count_eq_8
+            DEVS -> server_2_count_eq_8
+        endobservable
+        observable server_2_count_ge_9:
+            EG -> server_2_count_ge_9
+            DEVS -> server_2_count_ge_9
+        endobservable
+        observable queue_3_eq_0:
+            EG -> queue_3_eq_0
+            DEVS -> queue_3_eq_0
+        endobservable
+        observable queue_3_eq_1:
+            EG -> queue_3_eq_1
+            DEVS -> queue_3_eq_1
+        endobservable
+        observable queue_3_eq_2:
+            EG -> queue_3_eq_2
+            DEVS -> queue_3_eq_2
+        endobservable
+        observable queue_3_eq_3:
+            EG -> queue_3_eq_3
+            DEVS -> queue_3_eq_3
+        endobservable
+        observable queue_3_eq_4:
+            EG -> queue_3_eq_4
+            DEVS -> queue_3_eq_4
+        endobservable
+        observable queue_3_eq_5:
+            EG -> queue_3_eq_5
+            DEVS -> queue_3_eq_5
+        endobservable
+        observable queue_3_eq_6:
+            EG -> queue_3_eq_6
+            DEVS -> queue_3_eq_6
+        endobservable
+        observable queue_3_eq_7:
+            EG -> queue_3_eq_7
+            DEVS -> queue_3_eq_7
+        endobservable
+        observable queue_3_eq_8:
+            EG -> queue_3_eq_8
+            DEVS -> queue_3_eq_8
+        endobservable
+        observable queue_3_eq_9:
+            EG -> queue_3_eq_9
+            DEVS -> queue_3_eq_9
+        endobservable
+        observable queue_3_eq_10:
+            EG -> queue_3_eq_10
+            DEVS -> queue_3_eq_10
+        endobservable
+        observable queue_3_ge_11:
+            EG -> queue_3_ge_11
+            DEVS -> queue_3_ge_11
+        endobservable
+        observable server_3_count_eq_0:
+            EG -> server_3_count_eq_0
+            DEVS -> server_3_count_eq_0
+        endobservable
+        observable server_3_count_eq_1:
+            EG -> server_3_count_eq_1
+            DEVS -> server_3_count_eq_1
+        endobservable
+        observable server_3_count_eq_2:
+            EG -> server_3_count_eq_2
+            DEVS -> server_3_count_eq_2
+        endobservable
+        observable server_3_count_eq_3:
+            EG -> server_3_count_eq_3
+            DEVS -> server_3_count_eq_3
+        endobservable
+        observable server_3_count_eq_4:
+            EG -> server_3_count_eq_4
+            DEVS -> server_3_count_eq_4
+        endobservable
+        observable server_3_count_eq_5:
+            EG -> server_3_count_eq_5
+            DEVS -> server_3_count_eq_5
+        endobservable
+        observable server_3_count_eq_6:
+            EG -> server_3_count_eq_6
+            DEVS -> server_3_count_eq_6
+        endobservable
+        observable server_3_count_eq_7:
+            EG -> server_3_count_eq_7
+            DEVS -> server_3_count_eq_7
+        endobservable
+        observable server_3_count_eq_8:
+            EG -> server_3_count_eq_8
+            DEVS -> server_3_count_eq_8
+        endobservable
+        observable server_3_count_ge_9:
+            EG -> server_3_count_ge_9
+            DEVS -> server_3_count_ge_9
+        endobservable
+        observable queue_4_eq_0:
+            EG -> queue_4_eq_0
+            DEVS -> queue_4_eq_0
+        endobservable
+        observable queue_4_eq_1:
+            EG -> queue_4_eq_1
+            DEVS -> queue_4_eq_1
+        endobservable
+        observable queue_4_eq_2:
+            EG -> queue_4_eq_2
+            DEVS -> queue_4_eq_2
+        endobservable
+        observable queue_4_eq_3:
+            EG -> queue_4_eq_3
+            DEVS -> queue_4_eq_3
+        endobservable
+        observable queue_4_eq_4:
+            EG -> queue_4_eq_4
+            DEVS -> queue_4_eq_4
+        endobservable
+        observable queue_4_eq_5:
+            EG -> queue_4_eq_5
+            DEVS -> queue_4_eq_5
+        endobservable
+        observable queue_4_eq_6:
+            EG -> queue_4_eq_6
+            DEVS -> queue_4_eq_6
+        endobservable
+        observable queue_4_eq_7:
+            EG -> queue_4_eq_7
+            DEVS -> queue_4_eq_7
+        endobservable
+        observable queue_4_eq_8:
+            EG -> queue_4_eq_8
+            DEVS -> queue_4_eq_8
+        endobservable
+        observable queue_4_eq_9:
+            EG -> queue_4_eq_9
+            DEVS -> queue_4_eq_9
+        endobservable
+        observable queue_4_eq_10:
+            EG -> queue_4_eq_10
+            DEVS -> queue_4_eq_10
+        endobservable
+        observable queue_4_ge_11:
+            EG -> queue_4_ge_11
+            DEVS -> queue_4_ge_11
+        endobservable
+        observable server_4_count_eq_0:
+            EG -> server_4_count_eq_0
+            DEVS -> server_4_count_eq_0
+        endobservable
+        observable server_4_count_eq_1:
+            EG -> server_4_count_eq_1
+            DEVS -> server_4_count_eq_1
+        endobservable
+        observable server_4_count_eq_2:
+            EG -> server_4_count_eq_2
+            DEVS -> server_4_count_eq_2
+        endobservable
+        observable server_4_count_eq_3:
+            EG -> server_4_count_eq_3
+            DEVS -> server_4_count_eq_3
+        endobservable
+        observable server_4_count_eq_4:
+            EG -> server_4_count_eq_4
+            DEVS -> server_4_count_eq_4
+        endobservable
+        observable server_4_count_eq_5:
+            EG -> server_4_count_eq_5
+            DEVS -> server_4_count_eq_5
+        endobservable
+        observable server_4_count_eq_6:
+            EG -> server_4_count_eq_6
+            DEVS -> server_4_count_eq_6
+        endobservable
+        observable server_4_count_eq_7:
+            EG -> server_4_count_eq_7
+            DEVS -> server_4_count_eq_7
+        endobservable
+        observable server_4_count_eq_8:
+            EG -> server_4_count_eq_8
+            DEVS -> server_4_count_eq_8
+        endobservable
+        observable server_4_count_ge_9:
+            EG -> server_4_count_ge_9
+            DEVS -> server_4_count_ge_9
+        endobservable
+        observable queue_5_eq_0:
+            EG -> queue_5_eq_0
+            DEVS -> queue_5_eq_0
+        endobservable
+        observable queue_5_eq_1:
+            EG -> queue_5_eq_1
+            DEVS -> queue_5_eq_1
+        endobservable
+        observable queue_5_eq_2:
+            EG -> queue_5_eq_2
+            DEVS -> queue_5_eq_2
+        endobservable
+        observable queue_5_eq_3:
+            EG -> queue_5_eq_3
+            DEVS -> queue_5_eq_3
+        endobservable
+        observable queue_5_eq_4:
+            EG -> queue_5_eq_4
+            DEVS -> queue_5_eq_4
+        endobservable
+        observable queue_5_eq_5:
+            EG -> queue_5_eq_5
+            DEVS -> queue_5_eq_5
+        endobservable
+        observable queue_5_eq_6:
+            EG -> queue_5_eq_6
+            DEVS -> queue_5_eq_6
+        endobservable
+        observable queue_5_eq_7:
+            EG -> queue_5_eq_7
+            DEVS -> queue_5_eq_7
+        endobservable
+        observable queue_5_eq_8:
+            EG -> queue_5_eq_8
+            DEVS -> queue_5_eq_8
+        endobservable
+        observable queue_5_eq_9:
+            EG -> queue_5_eq_9
+            DEVS -> queue_5_eq_9
+        endobservable
+        observable queue_5_eq_10:
+            EG -> queue_5_eq_10
+            DEVS -> queue_5_eq_10
+        endobservable
+        observable queue_5_ge_11:
+            EG -> queue_5_ge_11
+            DEVS -> queue_5_ge_11
+        endobservable
+        observable server_5_count_eq_0:
+            EG -> server_5_count_eq_0
+            DEVS -> server_5_count_eq_0
+        endobservable
+        observable server_5_count_eq_1:
+            EG -> server_5_count_eq_1
+            DEVS -> server_5_count_eq_1
+        endobservable
+        observable server_5_count_eq_2:
+            EG -> server_5_count_eq_2
+            DEVS -> server_5_count_eq_2
+        endobservable
+        observable server_5_count_eq_3:
+            EG -> server_5_count_eq_3
+            DEVS -> server_5_count_eq_3
+        endobservable
+        observable server_5_count_eq_4:
+            EG -> server_5_count_eq_4
+            DEVS -> server_5_count_eq_4
+        endobservable
+        observable server_5_count_eq_5:
+            EG -> server_5_count_eq_5
+            DEVS -> server_5_count_eq_5
+        endobservable
+        observable server_5_count_eq_6:
+            EG -> server_5_count_eq_6
+            DEVS -> server_5_count_eq_6
+        endobservable
+        observable server_5_count_eq_7:
+            EG -> server_5_count_eq_7
+            DEVS -> server_5_count_eq_7
+        endobservable
+        observable server_5_count_eq_8:
+            EG -> server_5_count_eq_8
+            DEVS -> server_5_count_eq_8
+        endobservable
+        observable server_5_count_ge_9:
+            EG -> server_5_count_ge_9
+            DEVS -> server_5_count_ge_9
+        endobservable
+        observable queue_6_eq_0:
+            EG -> queue_6_eq_0
+            DEVS -> queue_6_eq_0
+        endobservable
+        observable queue_6_eq_1:
+            EG -> queue_6_eq_1
+            DEVS -> queue_6_eq_1
+        endobservable
+        observable queue_6_eq_2:
+            EG -> queue_6_eq_2
+            DEVS -> queue_6_eq_2
+        endobservable
+        observable queue_6_eq_3:
+            EG -> queue_6_eq_3
+            DEVS -> queue_6_eq_3
+        endobservable
+        observable queue_6_eq_4:
+            EG -> queue_6_eq_4
+            DEVS -> queue_6_eq_4
+        endobservable
+        observable queue_6_eq_5:
+            EG -> queue_6_eq_5
+            DEVS -> queue_6_eq_5
+        endobservable
+        observable queue_6_eq_6:
+            EG -> queue_6_eq_6
+            DEVS -> queue_6_eq_6
+        endobservable
+        observable queue_6_eq_7:
+            EG -> queue_6_eq_7
+            DEVS -> queue_6_eq_7
+        endobservable
+        observable queue_6_eq_8:
+            EG -> queue_6_eq_8
+            DEVS -> queue_6_eq_8
+        endobservable
+        observable queue_6_eq_9:
+            EG -> queue_6_eq_9
+            DEVS -> queue_6_eq_9
+        endobservable
+        observable queue_6_eq_10:
+            EG -> queue_6_eq_10
+            DEVS -> queue_6_eq_10
+        endobservable
+        observable queue_6_ge_11:
+            EG -> queue_6_ge_11
+            DEVS -> queue_6_ge_11
+        endobservable
+        observable server_6_count_eq_0:
+            EG -> server_6_count_eq_0
+            DEVS -> server_6_count_eq_0
+        endobservable
+        observable server_6_count_eq_1:
+            EG -> server_6_count_eq_1
+            DEVS -> server_6_count_eq_1
+        endobservable
+        observable server_6_count_eq_2:
+            EG -> server_6_count_eq_2
+            DEVS -> server_6_count_eq_2
+        endobservable
+        observable server_6_count_eq_3:
+            EG -> server_6_count_eq_3
+            DEVS -> server_6_count_eq_3
+        endobservable
+        observable server_6_count_eq_4:
+            EG -> server_6_count_eq_4
+            DEVS -> server_6_count_eq_4
+        endobservable
+        observable server_6_count_eq_5:
+            EG -> server_6_count_eq_5
+            DEVS -> server_6_count_eq_5
+        endobservable
+        observable server_6_count_eq_6:
+            EG -> server_6_count_eq_6
+            DEVS -> server_6_count_eq_6
+        endobservable
+        observable server_6_count_eq_7:
+            EG -> server_6_count_eq_7
+            DEVS -> server_6_count_eq_7
+        endobservable
+        observable server_6_count_eq_8:
+            EG -> server_6_count_eq_8
+            DEVS -> server_6_count_eq_8
+        endobservable
+        observable server_6_count_ge_9:
+            EG -> server_6_count_ge_9
+            DEVS -> server_6_count_ge_9
+        endobservable
+        observable queue_7_eq_0:
+            EG -> queue_7_eq_0
+            DEVS -> queue_7_eq_0
+        endobservable
+        observable queue_7_eq_1:
+            EG -> queue_7_eq_1
+            DEVS -> queue_7_eq_1
+        endobservable
+        observable queue_7_eq_2:
+            EG -> queue_7_eq_2
+            DEVS -> queue_7_eq_2
+        endobservable
+        observable queue_7_eq_3:
+            EG -> queue_7_eq_3
+            DEVS -> queue_7_eq_3
+        endobservable
+        observable queue_7_eq_4:
+            EG -> queue_7_eq_4
+            DEVS -> queue_7_eq_4
+        endobservable
+        observable queue_7_eq_5:
+            EG -> queue_7_eq_5
+            DEVS -> queue_7_eq_5
+        endobservable
+        observable queue_7_eq_6:
+            EG -> queue_7_eq_6
+            DEVS -> queue_7_eq_6
+        endobservable
+        observable queue_7_eq_7:
+            EG -> queue_7_eq_7
+            DEVS -> queue_7_eq_7
+        endobservable
+        observable queue_7_eq_8:
+            EG -> queue_7_eq_8
+            DEVS -> queue_7_eq_8
+        endobservable
+        observable queue_7_eq_9:
+            EG -> queue_7_eq_9
+            DEVS -> queue_7_eq_9
+        endobservable
+        observable queue_7_eq_10:
+            EG -> queue_7_eq_10
+            DEVS -> queue_7_eq_10
+        endobservable
+        observable queue_7_ge_11:
+            EG -> queue_7_ge_11
+            DEVS -> queue_7_ge_11
+        endobservable
+        observable server_7_count_eq_0:
+            EG -> server_7_count_eq_0
+            DEVS -> server_7_count_eq_0
+        endobservable
+        observable server_7_count_eq_1:
+            EG -> server_7_count_eq_1
+            DEVS -> server_7_count_eq_1
+        endobservable
+        observable server_7_count_eq_2:
+            EG -> server_7_count_eq_2
+            DEVS -> server_7_count_eq_2
+        endobservable
+        observable server_7_count_eq_3:
+            EG -> server_7_count_eq_3
+            DEVS -> server_7_count_eq_3
+        endobservable
+        observable server_7_count_eq_4:
+            EG -> server_7_count_eq_4
+            DEVS -> server_7_count_eq_4
+        endobservable
+        observable server_7_count_eq_5:
+            EG -> server_7_count_eq_5
+            DEVS -> server_7_count_eq_5
+        endobservable
+        observable server_7_count_eq_6:
+            EG -> server_7_count_eq_6
+            DEVS -> server_7_count_eq_6
+        endobservable
+        observable server_7_count_eq_7:
+            EG -> server_7_count_eq_7
+            DEVS -> server_7_count_eq_7
+        endobservable
+        observable server_7_count_eq_8:
+            EG -> server_7_count_eq_8
+            DEVS -> server_7_count_eq_8
+        endobservable
+        observable server_7_count_ge_9:
+            EG -> server_7_count_ge_9
+            DEVS -> server_7_count_ge_9
+        endobservable
+        observable dep_mod2:
+            EG -> dep_mod2
+            DEVS -> dep_mod2
+        endobservable
+        observable dep_mod3:
+            EG -> dep_mod3
+            DEVS -> dep_mod3
+        endobservable
+        observable dep_mod5:
+            EG -> dep_mod5
+            DEVS -> dep_mod5
         endobservable
     endobservables
 

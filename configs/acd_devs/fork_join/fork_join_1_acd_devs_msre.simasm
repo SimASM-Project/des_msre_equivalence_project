@@ -15,6 +15,56 @@ verification fork_join_1_acd_devs_msre:
         label queue_1_nonempty for DEVS: "Branch_Server_1_queue_count > 0"
         label server_1_busy for ACD: "marking(S_1) < num_servers"
         label server_1_busy for DEVS: "Branch_Server_1_server_count > 0"
+        label queue_1_eq_0 for ACD: "marking(Q_1) == 0"
+        label queue_1_eq_0 for DEVS: "Branch_Server_1_queue_count == 0"
+        label queue_1_eq_1 for ACD: "marking(Q_1) == 1"
+        label queue_1_eq_1 for DEVS: "Branch_Server_1_queue_count == 1"
+        label queue_1_eq_2 for ACD: "marking(Q_1) == 2"
+        label queue_1_eq_2 for DEVS: "Branch_Server_1_queue_count == 2"
+        label queue_1_eq_3 for ACD: "marking(Q_1) == 3"
+        label queue_1_eq_3 for DEVS: "Branch_Server_1_queue_count == 3"
+        label queue_1_eq_4 for ACD: "marking(Q_1) == 4"
+        label queue_1_eq_4 for DEVS: "Branch_Server_1_queue_count == 4"
+        label queue_1_eq_5 for ACD: "marking(Q_1) == 5"
+        label queue_1_eq_5 for DEVS: "Branch_Server_1_queue_count == 5"
+        label queue_1_eq_6 for ACD: "marking(Q_1) == 6"
+        label queue_1_eq_6 for DEVS: "Branch_Server_1_queue_count == 6"
+        label queue_1_eq_7 for ACD: "marking(Q_1) == 7"
+        label queue_1_eq_7 for DEVS: "Branch_Server_1_queue_count == 7"
+        label queue_1_eq_8 for ACD: "marking(Q_1) == 8"
+        label queue_1_eq_8 for DEVS: "Branch_Server_1_queue_count == 8"
+        label queue_1_eq_9 for ACD: "marking(Q_1) == 9"
+        label queue_1_eq_9 for DEVS: "Branch_Server_1_queue_count == 9"
+        label queue_1_eq_10 for ACD: "marking(Q_1) == 10"
+        label queue_1_eq_10 for DEVS: "Branch_Server_1_queue_count == 10"
+        label queue_1_ge_11 for ACD: "marking(Q_1) >= 11"
+        label queue_1_ge_11 for DEVS: "Branch_Server_1_queue_count >= 11"
+        label server_1_count_eq_0 for ACD: "num_servers - marking(S_1) == 0"
+        label server_1_count_eq_0 for DEVS: "Branch_Server_1_server_count == 0"
+        label server_1_count_eq_1 for ACD: "num_servers - marking(S_1) == 1"
+        label server_1_count_eq_1 for DEVS: "Branch_Server_1_server_count == 1"
+        label server_1_count_eq_2 for ACD: "num_servers - marking(S_1) == 2"
+        label server_1_count_eq_2 for DEVS: "Branch_Server_1_server_count == 2"
+        label server_1_count_eq_3 for ACD: "num_servers - marking(S_1) == 3"
+        label server_1_count_eq_3 for DEVS: "Branch_Server_1_server_count == 3"
+        label server_1_count_eq_4 for ACD: "num_servers - marking(S_1) == 4"
+        label server_1_count_eq_4 for DEVS: "Branch_Server_1_server_count == 4"
+        label server_1_count_eq_5 for ACD: "num_servers - marking(S_1) == 5"
+        label server_1_count_eq_5 for DEVS: "Branch_Server_1_server_count == 5"
+        label server_1_count_eq_6 for ACD: "num_servers - marking(S_1) == 6"
+        label server_1_count_eq_6 for DEVS: "Branch_Server_1_server_count == 6"
+        label server_1_count_eq_7 for ACD: "num_servers - marking(S_1) == 7"
+        label server_1_count_eq_7 for DEVS: "Branch_Server_1_server_count == 7"
+        label server_1_count_eq_8 for ACD: "num_servers - marking(S_1) == 8"
+        label server_1_count_eq_8 for DEVS: "Branch_Server_1_server_count == 8"
+        label server_1_count_ge_9 for ACD: "num_servers - marking(S_1) >= 9"
+        label server_1_count_ge_9 for DEVS: "Branch_Server_1_server_count >= 9"
+        label dep_mod2 for ACD: "departure_count % 2 == 0"
+        label dep_mod2 for DEVS: "Sink_departure_count % 2 == 0"
+        label dep_mod3 for ACD: "departure_count % 3 == 0"
+        label dep_mod3 for DEVS: "Sink_departure_count % 3 == 0"
+        label dep_mod5 for ACD: "departure_count % 5 == 0"
+        label dep_mod5 for DEVS: "Sink_departure_count % 5 == 0"
     endlabels
 
     observables:
@@ -25,6 +75,106 @@ verification fork_join_1_acd_devs_msre:
         observable server_1_busy:
             ACD -> server_1_busy
             DEVS -> server_1_busy
+        endobservable
+        observable queue_1_eq_0:
+            ACD -> queue_1_eq_0
+            DEVS -> queue_1_eq_0
+        endobservable
+        observable queue_1_eq_1:
+            ACD -> queue_1_eq_1
+            DEVS -> queue_1_eq_1
+        endobservable
+        observable queue_1_eq_2:
+            ACD -> queue_1_eq_2
+            DEVS -> queue_1_eq_2
+        endobservable
+        observable queue_1_eq_3:
+            ACD -> queue_1_eq_3
+            DEVS -> queue_1_eq_3
+        endobservable
+        observable queue_1_eq_4:
+            ACD -> queue_1_eq_4
+            DEVS -> queue_1_eq_4
+        endobservable
+        observable queue_1_eq_5:
+            ACD -> queue_1_eq_5
+            DEVS -> queue_1_eq_5
+        endobservable
+        observable queue_1_eq_6:
+            ACD -> queue_1_eq_6
+            DEVS -> queue_1_eq_6
+        endobservable
+        observable queue_1_eq_7:
+            ACD -> queue_1_eq_7
+            DEVS -> queue_1_eq_7
+        endobservable
+        observable queue_1_eq_8:
+            ACD -> queue_1_eq_8
+            DEVS -> queue_1_eq_8
+        endobservable
+        observable queue_1_eq_9:
+            ACD -> queue_1_eq_9
+            DEVS -> queue_1_eq_9
+        endobservable
+        observable queue_1_eq_10:
+            ACD -> queue_1_eq_10
+            DEVS -> queue_1_eq_10
+        endobservable
+        observable queue_1_ge_11:
+            ACD -> queue_1_ge_11
+            DEVS -> queue_1_ge_11
+        endobservable
+        observable server_1_count_eq_0:
+            ACD -> server_1_count_eq_0
+            DEVS -> server_1_count_eq_0
+        endobservable
+        observable server_1_count_eq_1:
+            ACD -> server_1_count_eq_1
+            DEVS -> server_1_count_eq_1
+        endobservable
+        observable server_1_count_eq_2:
+            ACD -> server_1_count_eq_2
+            DEVS -> server_1_count_eq_2
+        endobservable
+        observable server_1_count_eq_3:
+            ACD -> server_1_count_eq_3
+            DEVS -> server_1_count_eq_3
+        endobservable
+        observable server_1_count_eq_4:
+            ACD -> server_1_count_eq_4
+            DEVS -> server_1_count_eq_4
+        endobservable
+        observable server_1_count_eq_5:
+            ACD -> server_1_count_eq_5
+            DEVS -> server_1_count_eq_5
+        endobservable
+        observable server_1_count_eq_6:
+            ACD -> server_1_count_eq_6
+            DEVS -> server_1_count_eq_6
+        endobservable
+        observable server_1_count_eq_7:
+            ACD -> server_1_count_eq_7
+            DEVS -> server_1_count_eq_7
+        endobservable
+        observable server_1_count_eq_8:
+            ACD -> server_1_count_eq_8
+            DEVS -> server_1_count_eq_8
+        endobservable
+        observable server_1_count_ge_9:
+            ACD -> server_1_count_ge_9
+            DEVS -> server_1_count_ge_9
+        endobservable
+        observable dep_mod2:
+            ACD -> dep_mod2
+            DEVS -> dep_mod2
+        endobservable
+        observable dep_mod3:
+            ACD -> dep_mod3
+            DEVS -> dep_mod3
+        endobservable
+        observable dep_mod5:
+            ACD -> dep_mod5
+            DEVS -> dep_mod5
         endobservable
     endobservables
 
