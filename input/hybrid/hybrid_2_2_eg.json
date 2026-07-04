@@ -162,7 +162,8 @@
         }
       ],
       "description": "Service start at tandem station 1",
-      "state_change": "queue_count_1 := queue_count_1 - 1; server_count_1 := server_count_1 + 1"
+      "state_change": "queue_count_1 := queue_count_1 - 1; server_count_1 := server_count_1 + 1",
+      "guard": "queue_count_1 > 0 and server_count_1 < service_capacity"
     },
     {
       "name": "Finish_1",
@@ -182,7 +183,8 @@
         }
       ],
       "description": "Service start at tandem station 2",
-      "state_change": "queue_count_2 := queue_count_2 - 1; server_count_2 := server_count_2 + 1"
+      "state_change": "queue_count_2 := queue_count_2 - 1; server_count_2 := server_count_2 + 1",
+      "guard": "queue_count_2 > 0 and server_count_2 < service_capacity"
     },
     {
       "name": "Finish_2",
@@ -207,7 +209,8 @@
         }
       ],
       "description": "Service start at branch 1",
-      "state_change": "branch_queue_1 := branch_queue_1 - 1; branch_server_1 := branch_server_1 + 1"
+      "state_change": "branch_queue_1 := branch_queue_1 - 1; branch_server_1 := branch_server_1 + 1",
+      "guard": "branch_queue_1 > 0 and branch_server_1 < service_capacity"
     },
     {
       "name": "Branch_Finish_1",
@@ -227,7 +230,8 @@
         }
       ],
       "description": "Service start at branch 2",
-      "state_change": "branch_queue_2 := branch_queue_2 - 1; branch_server_2 := branch_server_2 + 1"
+      "state_change": "branch_queue_2 := branch_queue_2 - 1; branch_server_2 := branch_server_2 + 1",
+      "guard": "branch_queue_2 > 0 and branch_server_2 < service_capacity"
     },
     {
       "name": "Branch_Finish_2",
@@ -241,12 +245,13 @@
     },
     {
       "name": "Join",
-      "description": "Join: synchronize all branches",
-      "state_change": "part_1_num := part_1_num - 1; part_2_num := part_2_num - 1"
+      "description": "Join begin (2-phase): consume one part from each branch",
+      "state_change": "part_1_num := part_1_num - 1; part_2_num := part_2_num - 1",
+      "guard": "part_1_num >= 1 and part_2_num >= 1"
     },
     {
-      "name": "Attempt_To_Depart",
-      "description": "Probabilistic departure/feedback decision",
+      "name": "Join_End",
+      "description": "Join end (2-phase): route joined entity (feedback or depart), cascade next join",
       "state_change": ""
     },
     {
@@ -405,14 +410,54 @@
       "priority": 0
     },
     {
-      "from": "Join",
-      "to": "Attempt_To_Depart",
+      "from": "Branch_Start_1",
+      "to": "Branch_Start_1",
       "delay": 0,
-      "condition": "part_1_num > 0 and part_2_num > 0",
+      "condition": "branch_queue_1 > 0 and branch_server_1 < service_capacity",
+      "priority": 0,
+      "parameters": [
+        "load"
+      ]
+    },
+    {
+      "from": "Branch_Start_2",
+      "to": "Branch_Start_2",
+      "delay": 0,
+      "condition": "branch_queue_2 > 0 and branch_server_2 < service_capacity",
+      "priority": 0,
+      "parameters": [
+        "load"
+      ]
+    },
+    {
+      "from": "Start_1",
+      "to": "Start_1",
+      "delay": 0,
+      "condition": "queue_count_1 > 0 and server_count_1 < service_capacity",
+      "priority": 0,
+      "parameters": [
+        "load"
+      ]
+    },
+    {
+      "from": "Start_2",
+      "to": "Start_2",
+      "delay": 0,
+      "condition": "queue_count_2 > 0 and server_count_2 < service_capacity",
+      "priority": 0,
+      "parameters": [
+        "load"
+      ]
+    },
+    {
+      "from": "Join",
+      "to": "Join_End",
+      "delay": 0,
+      "condition": "true",
       "priority": 0
     },
     {
-      "from": "Attempt_To_Depart",
+      "from": "Join_End",
       "to": "Start_1",
       "delay": 0,
       "condition": "feedback",
@@ -420,12 +465,18 @@
       "feedback_action": "queue_count_1 := queue_count_1 + 1"
     },
     {
-      "from": "Attempt_To_Depart",
+      "from": "Join_End",
       "to": "Depart",
       "delay": 0,
       "condition": "not_feedback",
-      "priority": 0,
-      "depart_action": "departure_count := departure_count + 1"
+      "priority": 0
+    },
+    {
+      "from": "Join_End",
+      "to": "Join",
+      "delay": 0,
+      "condition": "part_1_num >= 1 and part_2_num >= 1",
+      "priority": 0
     }
   ],
   "cancelling_edges": [],

@@ -14,7 +14,7 @@
   "parameters": {
     "service_capacity": {
       "type": "Nat",
-      "value": 1,
+      "value": 5,
       "description": "Number of servers per station"
     },
     "iat_mean": {
@@ -101,6 +101,14 @@
         "mean": "ist_mean"
       },
       "stream_name": "branch_service_4"
+    },
+    "feedback_decision": {
+      "distribution": "uniform",
+      "params": {
+        "min": 0.0,
+        "max": 1.0
+      },
+      "stream_name": "feedback"
     }
   },
   "atomic_models": [
@@ -1017,13 +1025,13 @@
           "from": "idle",
           "input_port": "in",
           "to": "routing",
-          "state_change": "route_decision := rnd.uniform(0.0, 1.0)"
+          "state_change": "route_decision := feedback_decision"
         },
         {
           "from": "routing",
           "input_port": "in",
           "to": "routing",
-          "state_change": "route_decision := rnd.uniform(0.0, 1.0)"
+          "state_change": "route_decision := feedback_decision"
         }
       ],
       "output_function": [

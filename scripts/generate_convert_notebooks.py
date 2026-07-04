@@ -114,73 +114,116 @@ def make_convert_cell(topology: str, model_name: str, formalism: str) -> str:
     )
 
 
-def get_devs_prefix(topology: str) -> str:
+def _get_station_descriptors(topology: str, size) -> list:
+    """Return list of (label_tag, kind, index) for each observable station.
+
+    kind is 'tandem', 'branch', or 'fork_join'.  label_tag is the unique
+    label suffix used in observable names (e.g. 'queue_1', 'branch_queue_2').
+    """
+    if topology == "hybrid":
+        m, b = size
+        descs = []
+        for i in range(1, m + 1):
+            descs.append((f"tandem_{i}", "tandem", i))
+        for j in range(1, b + 1):
+            descs.append((f"branch_{j}", "branch", j))
+        return descs
     if topology == "fork_join":
-        return "Branch_Server"
-    return "Server"
+        return [(f"station_{i}", "fork_join", i) for i in range(1, size + 1)]
+    return [(f"station_{i}", "tandem", i) for i in range(1, size + 1)]
+
+
+def _get_predicate(obs_type: str, formalism: str, kind: str, index: int) -> str:
+    if kind == "branch":
+        if obs_type == "queue":
+            if formalism == "eg":
+                return f"branch_queue_{index} > 0"
+            elif formalism == "acd":
+                return f"marking(BQ_{index}) > 0"
+            else:
+                return f"Branch_{index}_queue_count > 0"
+        else:
+            if formalism == "eg":
+                return f"branch_server_{index} > 0"
+            elif formalism == "acd":
+                return f"marking(BS_{index}) < num_servers"
+            else:
+                return f"Branch_{index}_server_count > 0"
+    elif kind == "fork_join":
+        if obs_type == "queue":
+            if formalism == "eg":
+                return f"queue_count_{index} > 0"
+            elif formalism == "acd":
+                return f"marking(Q_{index}) > 0"
+            else:
+                return f"Branch_Server_{index}_queue_count > 0"
+        else:
+            if formalism == "eg":
+                return f"server_count_{index} > 0"
+            elif formalism == "acd":
+                return f"marking(S_{index}) < num_servers"
+            else:
+                return f"Branch_Server_{index}_server_count > 0"
+    else:
+        if obs_type == "queue":
+            if formalism == "eg":
+                return f"queue_count_{index} > 0"
+            elif formalism == "acd":
+                return f"marking(Q_{index}) > 0"
+            else:
+                return f"Server_{index}_queue_count > 0"
+        else:
+            if formalism == "eg":
+                return f"server_count_{index} > 0"
+            elif formalism == "acd":
+                return f"marking(S_{index}) < num_servers"
+            else:
+                return f"Server_{index}_server_count > 0"
 
 
 def make_labels_block(
     formalism_a: str,
     formalism_b: str,
-    num_stations: int,
     topology: str,
+    size,
 ) -> str:
     lines = ["    labels:"]
-    devs_prefix = get_devs_prefix(topology)
+    fa_upper = formalism_a.upper()
+    fb_upper = formalism_b.upper()
 
-    for i in range(1, num_stations + 1):
-        queue_pred_a = _get_predicate("queue", formalism_a, i, devs_prefix)
-        queue_pred_b = _get_predicate("queue", formalism_b, i, devs_prefix)
-        server_pred_a = _get_predicate("server", formalism_a, i, devs_prefix)
-        server_pred_b = _get_predicate("server", formalism_b, i, devs_prefix)
+    for tag, kind, idx in _get_station_descriptors(topology, size):
+        q_a = _get_predicate("queue", formalism_a, kind, idx)
+        q_b = _get_predicate("queue", formalism_b, kind, idx)
+        s_a = _get_predicate("server", formalism_a, kind, idx)
+        s_b = _get_predicate("server", formalism_b, kind, idx)
 
-        fa_upper = formalism_a.upper()
-        fb_upper = formalism_b.upper()
-
-        lines.append(f'        label queue_{i}_nonempty for {fa_upper}: "{queue_pred_a}"')
-        lines.append(f'        label queue_{i}_nonempty for {fb_upper}: "{queue_pred_b}"')
-        lines.append(f'        label server_{i}_busy for {fa_upper}: "{server_pred_a}"')
-        lines.append(f'        label server_{i}_busy for {fb_upper}: "{server_pred_b}"')
+        lines.append(f'        label {tag}_queue_nonempty for {fa_upper}: "{q_a}"')
+        lines.append(f'        label {tag}_queue_nonempty for {fb_upper}: "{q_b}"')
+        lines.append(f'        label {tag}_server_busy for {fa_upper}: "{s_a}"')
+        lines.append(f'        label {tag}_server_busy for {fb_upper}: "{s_b}"')
 
     lines.append("    endlabels")
     return "\n".join(lines)
 
 
-def _get_predicate(obs_type: str, formalism: str, station: int, devs_prefix: str) -> str:
-    if obs_type == "queue":
-        if formalism == "eg":
-            return f"queue_count_{station} > 0"
-        elif formalism == "acd":
-            return f"marking(Q_{station}) > 0"
-        else:
-            return f"{devs_prefix}_{station}_queue_count > 0"
-    else:
-        if formalism == "eg":
-            return f"server_count_{station} > 0"
-        elif formalism == "acd":
-            return f"marking(S_{station}) < num_servers"
-        else:
-            return f"{devs_prefix}_{station}_server_count > 0"
-
-
 def make_observables_block(
     formalism_a: str,
     formalism_b: str,
-    num_stations: int,
+    topology: str,
+    size,
 ) -> str:
     fa_upper = formalism_a.upper()
     fb_upper = formalism_b.upper()
     lines = ["    observables:"]
 
-    for i in range(1, num_stations + 1):
-        lines.append(f"        observable queue_{i}_nonempty:")
-        lines.append(f"            {fa_upper} -> queue_{i}_nonempty")
-        lines.append(f"            {fb_upper} -> queue_{i}_nonempty")
+    for tag, kind, idx in _get_station_descriptors(topology, size):
+        lines.append(f"        observable {tag}_queue_nonempty:")
+        lines.append(f"            {fa_upper} -> {tag}_queue_nonempty")
+        lines.append(f"            {fb_upper} -> {tag}_queue_nonempty")
         lines.append(f"        endobservable")
-        lines.append(f"        observable server_{i}_busy:")
-        lines.append(f"            {fa_upper} -> server_{i}_busy")
-        lines.append(f"            {fb_upper} -> server_{i}_busy")
+        lines.append(f"        observable {tag}_server_busy:")
+        lines.append(f"            {fa_upper} -> {tag}_server_busy")
+        lines.append(f"            {fb_upper} -> {tag}_server_busy")
         lines.append(f"        endobservable")
 
     lines.append("    endobservables")
@@ -191,8 +234,8 @@ def make_verify_cell(
     model_name: str,
     formalism_a: str,
     formalism_b: str,
-    num_stations: int,
     topology: str,
+    size,
 ) -> str:
     fa_upper = formalism_a.upper()
     fb_upper = formalism_b.upper()
@@ -200,8 +243,8 @@ def make_verify_cell(
     register_a = f"{model_name}_{formalism_a}"
     register_b = f"{model_name}_{formalism_b}"
 
-    labels = make_labels_block(formalism_a, formalism_b, num_stations, topology)
-    observables = make_observables_block(formalism_a, formalism_b, num_stations)
+    labels = make_labels_block(formalism_a, formalism_b, topology, size)
+    observables = make_observables_block(formalism_a, formalism_b, topology, size)
 
     return (
         f"%%simasm verify\n"
@@ -242,8 +285,8 @@ def generate_notebook(topology: str) -> nbformat.NotebookNode:
 
     nb.cells.append(nbformat.v4.new_code_cell(
         'import simasm\n'
-        'assert simasm.__version__ >= "0.8.1", '
-        'f"Requires simasm >= 0.8.1, got {simasm.__version__}"'
+        'assert simasm.__version__ >= "0.8.4", '
+        'f"Requires simasm >= 0.8.4, got {simasm.__version__}"'
     ))
 
     if topology == "hybrid":
@@ -253,7 +296,6 @@ def generate_notebook(topology: str) -> nbformat.NotebookNode:
 
     for size in sizes:
         model_name = get_model_name(topology, size)
-        num_stations = get_num_stations(topology, size)
         size_label = get_size_label(topology, size)
 
         nb.cells.append(nbformat.v4.new_markdown_cell(f"## {size_label}"))
@@ -265,7 +307,7 @@ def generate_notebook(topology: str) -> nbformat.NotebookNode:
 
         for fa, fb in PAIRS:
             nb.cells.append(nbformat.v4.new_code_cell(
-                make_verify_cell(model_name, fa, fb, num_stations, topology)
+                make_verify_cell(model_name, fa, fb, topology, size)
             ))
 
     nb.cells.append(nbformat.v4.new_markdown_cell(

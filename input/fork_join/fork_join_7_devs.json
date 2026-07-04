@@ -22,7 +22,7 @@
   "parameters": {
     "service_capacity": {
       "type": "Nat",
-      "value": 1,
+      "value": 5,
       "description": "Number of servers per branch"
     },
     "iat_mean": {
