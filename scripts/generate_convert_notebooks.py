@@ -35,7 +35,7 @@ TOPOLOGY_DESCRIPTIONS = {
         "then verifies that all three formalism translations produce **identical "
         "observable labels at every tick boundary** (simulation time advance). "
         "The observation level is boolean: `QueueNonEmpty` and `ServerBusy` per station.\n\n"
-        "**Notebook parameters**: `seed=42`, `run_length=100.0` (fast interactive execution)."
+        "**Notebook parameters**: `seed_range: 1 to 30` (30 replications per pair), `run_length=100.0`."
     ),
     "feedback": (
         "# MSRE Verification: Feedback Topology\n\n"
@@ -46,7 +46,7 @@ TOPOLOGY_DESCRIPTIONS = {
         "## Macro-Step Refinement Equivalence (MSRE)\n\n"
         "Each section below converts the JSON specification into SimASM via `%%simasm convert`, "
         "then verifies MSRE across all three formalism pairs.\n\n"
-        "**Notebook parameters**: `seed=42`, `run_length=100.0`."
+        "**Notebook parameters**: `seed_range: 1 to 30` (30 replications per pair), `run_length=100.0`."
     ),
     "fork_join": (
         "# MSRE Verification: Fork-Join Topology\n\n"
@@ -57,7 +57,7 @@ TOPOLOGY_DESCRIPTIONS = {
         "## Macro-Step Refinement Equivalence (MSRE)\n\n"
         "Each section below converts the JSON specification into SimASM via `%%simasm convert`, "
         "then verifies MSRE across all three formalism pairs.\n\n"
-        "**Notebook parameters**: `seed=42`, `run_length=100.0`."
+        "**Notebook parameters**: `seed_range: 1 to 30` (30 replications per pair), `run_length=100.0`."
     ),
     "hybrid": (
         "# MSRE Verification: Hybrid Topology\n\n"
@@ -68,7 +68,7 @@ TOPOLOGY_DESCRIPTIONS = {
         "## Macro-Step Refinement Equivalence (MSRE)\n\n"
         "Each section below converts the JSON specification into SimASM via `%%simasm convert`, "
         "then verifies MSRE across all three formalism pairs.\n\n"
-        "**Notebook parameters**: `seed=42`, `run_length=100.0`."
+        "**Notebook parameters**: `seed_range: 1 to 30` (30 replications per pair), `run_length=100.0`."
     ),
 }
 
@@ -254,7 +254,7 @@ def make_verify_cell(
         f'        import {fa_upper} from "{register_a}"\n'
         f'        import {fb_upper} from "{register_b}"\n'
         f"    endmodels\n\n"
-        f"    seed: 42\n\n"
+        f"    seed_range: 1 to 30\n\n"
         f"{labels}\n\n"
         f"{observables}\n\n"
         f"    check:\n"
