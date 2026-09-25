@@ -21,17 +21,22 @@ des_msre_equivalence_project/
 │   ├── acd/                    Activity Cycle Diagram models (same structure)
 │   └── devs/                   DEVS models (same structure)
 │
-├── configs/                    Verification configs (seed=42, T=100)
+├── configs/                    Verification configs (seed=42, T=100 for quick runs)
 │   ├── eg_acd/                 EG vs ACD pair
 │   ├── eg_devs/                EG vs DEVS pair
 │   └── acd_devs/               ACD vs DEVS pair
 │
-├── results/                    Pre-computed results (from paper: 30 seeds, T=10000)
+├── input/                      JSON model specifications (sources for the SimASM models)
+│
+├── results/                    Pre-computed results (from paper: 30 seeds, T=500)
 │   ├── eg_acd/
 │   ├── eg_devs/
-│   └── acd_devs/
+│   ├── acd_devs/
+│   └── runtime/                Execution times per model (paper Table 5, Time column)
+│       ├── eg/  acd/  devs/    One JSON per model (per-seed steps and wall-clock times)
+│       └── table5_data.csv     Merged summary (K, Total, Avg, Time)
 │
-├── notebooks/                  Jupyter notebooks (seed=42, T=100)
+├── notebooks/                  Jupyter notebooks (seed=42, T=500)
 │   ├── tandem_msre.ipynb
 │   ├── feedback_msre.ipynb
 │   ├── fork_join_msre.ipynb
@@ -41,6 +46,8 @@ des_msre_equivalence_project/
 └── scripts/
     ├── run_msre.py             CLI verification runner with resume support
     ├── extract_results.py      Print summary tables from pre-computed results
+    ├── collect_runtime.py      Collect execution times (paper Table 5) with step verification
+    ├── summarize_runtime.py    Print Table-5-style timing summaries and comparisons
     └── generate_notebooks.py   Regenerate notebooks from configs
 ```
 
@@ -100,7 +107,7 @@ Each model is written in SimASM, a formal specification language based on Abstra
 
 1. Both programs are run with the same random seed and simulation end time.
 2. At every **tick boundary** (each simulation time advance), the observable labels are compared.
-3. Observable labels are boolean predicates on the state: `QueueNonEmpty` and `ServerBusy` per station.
+3. Observable labels are boolean predicates on the state, per station: exact queue length (`queue_i_eq_0` .. `queue_i_eq_10`, `queue_i_ge_11`), exact busy-server count (`busy_i_eq_0` .. `busy_i_eq_5`), and the legacy predicates `QueueNonEmpty` and `ServerBusy` (20 propositions per station).
 4. If all labels match at every boundary for all seeds, the programs are declared **equivalent**.
 
 ## Running Full Verification (CLI)
@@ -122,12 +129,46 @@ python scripts/run_msre.py --status
 
 The `results/` directory contains verification outputs from the paper's full-scale runs:
 - **30 seeds** (42 to 71)
-- **run_length = 10,000** simulation time units
+- **run_length = 500** simulation time units
 
-The notebooks and configs in this package use `seed=42` and `run_length=100.0` for fast interactive verification. The pre-computed results serve as evidence that equivalence holds at paper scale.
+The configs in this package default to `seed=42` and `run_length=100.0` for fast interactive verification; the notebooks run at `run_length=500.0`. To reproduce the shipped 30-seed results with the CLI runner, pass the paper horizon explicitly:
+
+```bash
+python scripts/run_msre.py --run-length 500
+```
+
+## Reproducing the Execution Times (Table 5)
+
+The `results/runtime/` directory ships the paper's per-model execution times: mean wall-clock seconds of a single simulation replication, 30 seeds (42 to 71), `run_length = 500`, collected sequentially on an otherwise idle machine.
+
+**Quick check (about a minute):**
+
+```bash
+python scripts/collect_runtime.py --models tandem_1_eg tandem_1_acd tandem_1_devs --reps 3 --out-dir results/runtime_local
+```
+
+The success signal is the per-seed step verification `PASS`: step counts are deterministic per seed and must match the shipped reference exactly. A step `WARNING` means wrong models, wrong parameters, or a different simasm version, and timing comparisons are then meaningless.
+
+**Full collection:**
+
+```bash
+python scripts/collect_runtime.py --out-dir results/runtime_local
+```
+
+On the paper machine this takes about 28 hours sequentially (EG about 4 h, ACD about 8 h, DEVS about 15.5 h). Running the three formalisms as three parallel processes cuts wall time to about 16 h, but parallel runs are suitable for step verification only: timing numbers intended for comparison should be collected sequentially on an idle machine (mains power, no other load). For sub-second models, add `--warmup 8` so CPU frequency boost does not distort the first replications.
+
+**Compare your machine against the paper machine:**
+
+```bash
+python scripts/summarize_runtime.py --compare results/runtime_local
+```
+
+**What should replicate**: per-seed step counts (exactly), the formalism ordering EG < ACD < DEVS (in every configuration except tandem n=1, where DEVS marginally undercuts ACD), monotone growth with model size, and the approximate ratios (ACD/EG about 1.6 to 3.0, DEVS/EG about 2.0 to 5.5). **What will not replicate**: absolute times, which are specific to the machine and the SimASM version.
+
+Paper hardware and software of record: Intel Core i7-12700K (3.6 GHz), 32 GB RAM, Windows 11, Python 3.11.
 
 ## Requirements
 
 - Python 3.10+
-- `simasm >= 0.7.0` (with `%%simasm verify` Jupyter magic support)
+- `simasm == 0.8.4` (pinned; execution times and per-seed step counts are validated against this version)
 - Jupyter (for notebooks)
