@@ -70,7 +70,7 @@
       },
       "stream_name": "service_3"
     },
-    "feedback_decision": {
+    "feedback_rng": {
       "distribution": "uniform",
       "params": {
         "min": 0.0,
@@ -397,13 +397,13 @@
           "from": "idle",
           "input_port": "in",
           "to": "routing",
-          "state_change": "route_decision := feedback_decision"
+          "state_change": "route_decision := feedback_rng"
         },
         {
           "from": "routing",
           "input_port": "in",
           "to": "routing",
-          "state_change": "route_decision := feedback_decision"
+          "state_change": "route_decision := feedback_rng"
         }
       ],
       "output_function": [

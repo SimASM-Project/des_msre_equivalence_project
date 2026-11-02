@@ -2,7 +2,7 @@
 // Event Graph Model: tandem_20_eg
 // =============================================================================
 // Tandem 20-Queue using Event Graph formalism - 20 stations in series
-// Generated: 2026-02-02 16:23:56
+// Generated: 2026-10-02 18:44:05
 // Formalism: Event Graph (Schruben 1983)
 // Algorithm: Next-Event Time-Advance (Law 2013)
 
@@ -118,6 +118,7 @@ var service_time_20: rnd.exponential(ist_mean) as "service_20"
 // Event properties
 dynamic function event_rule(e: Event): Rule
 dynamic function event_scheduled_time(e: Event): Real
+dynamic function event_priority_rank(e: Event): Int
 dynamic function event_parameters(e: Event): List<Any>
 
 // =============================================================================
@@ -271,6 +272,7 @@ rule event_arrive() =
     let scheduled_arrive = new Event
     event_rule(scheduled_arrive) := "event_arrive"
     event_scheduled_time(scheduled_arrive) := sim_clocktime + interarrival_time
+    event_priority_rank(scheduled_arrive) := 0
     event_parameters(scheduled_arrive) := []
     lib.add(future_event_list, scheduled_arrive)
 
@@ -278,6 +280,7 @@ rule event_arrive() =
         let scheduled_start_1 = new Event
         event_rule(scheduled_start_1) := "event_start_1"
         event_scheduled_time(scheduled_start_1) := sim_clocktime
+        event_priority_rank(scheduled_start_1) := 0
         event_parameters(scheduled_start_1) := []
         lib.add(future_event_list, scheduled_start_1)
     endif
@@ -298,6 +301,7 @@ rule event_start_1() =
     let scheduled_finish_1 = new Event
     event_rule(scheduled_finish_1) := "event_finish_1"
     event_scheduled_time(scheduled_finish_1) := sim_clocktime + service_time_1
+    event_priority_rank(scheduled_finish_1) := 0
     event_parameters(scheduled_finish_1) := []
     lib.add(future_event_list, scheduled_finish_1)
 
@@ -318,6 +322,7 @@ rule event_finish_1() =
         let scheduled_start_1 = new Event
         event_rule(scheduled_start_1) := "event_start_1"
         event_scheduled_time(scheduled_start_1) := sim_clocktime
+        event_priority_rank(scheduled_start_1) := 0
         event_parameters(scheduled_start_1) := []
         lib.add(future_event_list, scheduled_start_1)
     endif
@@ -326,6 +331,7 @@ rule event_finish_1() =
         let scheduled_start_2 = new Event
         event_rule(scheduled_start_2) := "event_start_2"
         event_scheduled_time(scheduled_start_2) := sim_clocktime
+        event_priority_rank(scheduled_start_2) := 0
         event_parameters(scheduled_start_2) := []
         lib.add(future_event_list, scheduled_start_2)
     endif
@@ -346,6 +352,7 @@ rule event_start_2() =
     let scheduled_finish_2 = new Event
     event_rule(scheduled_finish_2) := "event_finish_2"
     event_scheduled_time(scheduled_finish_2) := sim_clocktime + service_time_2
+    event_priority_rank(scheduled_finish_2) := 0
     event_parameters(scheduled_finish_2) := []
     lib.add(future_event_list, scheduled_finish_2)
 
@@ -366,6 +373,7 @@ rule event_finish_2() =
         let scheduled_start_2 = new Event
         event_rule(scheduled_start_2) := "event_start_2"
         event_scheduled_time(scheduled_start_2) := sim_clocktime
+        event_priority_rank(scheduled_start_2) := 0
         event_parameters(scheduled_start_2) := []
         lib.add(future_event_list, scheduled_start_2)
     endif
@@ -374,6 +382,7 @@ rule event_finish_2() =
         let scheduled_start_3 = new Event
         event_rule(scheduled_start_3) := "event_start_3"
         event_scheduled_time(scheduled_start_3) := sim_clocktime
+        event_priority_rank(scheduled_start_3) := 0
         event_parameters(scheduled_start_3) := []
         lib.add(future_event_list, scheduled_start_3)
     endif
@@ -394,6 +403,7 @@ rule event_start_3() =
     let scheduled_finish_3 = new Event
     event_rule(scheduled_finish_3) := "event_finish_3"
     event_scheduled_time(scheduled_finish_3) := sim_clocktime + service_time_3
+    event_priority_rank(scheduled_finish_3) := 0
     event_parameters(scheduled_finish_3) := []
     lib.add(future_event_list, scheduled_finish_3)
 
@@ -414,6 +424,7 @@ rule event_finish_3() =
         let scheduled_start_3 = new Event
         event_rule(scheduled_start_3) := "event_start_3"
         event_scheduled_time(scheduled_start_3) := sim_clocktime
+        event_priority_rank(scheduled_start_3) := 0
         event_parameters(scheduled_start_3) := []
         lib.add(future_event_list, scheduled_start_3)
     endif
@@ -422,6 +433,7 @@ rule event_finish_3() =
         let scheduled_start_4 = new Event
         event_rule(scheduled_start_4) := "event_start_4"
         event_scheduled_time(scheduled_start_4) := sim_clocktime
+        event_priority_rank(scheduled_start_4) := 0
         event_parameters(scheduled_start_4) := []
         lib.add(future_event_list, scheduled_start_4)
     endif
@@ -442,6 +454,7 @@ rule event_start_4() =
     let scheduled_finish_4 = new Event
     event_rule(scheduled_finish_4) := "event_finish_4"
     event_scheduled_time(scheduled_finish_4) := sim_clocktime + service_time_4
+    event_priority_rank(scheduled_finish_4) := 0
     event_parameters(scheduled_finish_4) := []
     lib.add(future_event_list, scheduled_finish_4)
 
@@ -462,6 +475,7 @@ rule event_finish_4() =
         let scheduled_start_4 = new Event
         event_rule(scheduled_start_4) := "event_start_4"
         event_scheduled_time(scheduled_start_4) := sim_clocktime
+        event_priority_rank(scheduled_start_4) := 0
         event_parameters(scheduled_start_4) := []
         lib.add(future_event_list, scheduled_start_4)
     endif
@@ -470,6 +484,7 @@ rule event_finish_4() =
         let scheduled_start_5 = new Event
         event_rule(scheduled_start_5) := "event_start_5"
         event_scheduled_time(scheduled_start_5) := sim_clocktime
+        event_priority_rank(scheduled_start_5) := 0
         event_parameters(scheduled_start_5) := []
         lib.add(future_event_list, scheduled_start_5)
     endif
@@ -490,6 +505,7 @@ rule event_start_5() =
     let scheduled_finish_5 = new Event
     event_rule(scheduled_finish_5) := "event_finish_5"
     event_scheduled_time(scheduled_finish_5) := sim_clocktime + service_time_5
+    event_priority_rank(scheduled_finish_5) := 0
     event_parameters(scheduled_finish_5) := []
     lib.add(future_event_list, scheduled_finish_5)
 
@@ -510,6 +526,7 @@ rule event_finish_5() =
         let scheduled_start_5 = new Event
         event_rule(scheduled_start_5) := "event_start_5"
         event_scheduled_time(scheduled_start_5) := sim_clocktime
+        event_priority_rank(scheduled_start_5) := 0
         event_parameters(scheduled_start_5) := []
         lib.add(future_event_list, scheduled_start_5)
     endif
@@ -518,6 +535,7 @@ rule event_finish_5() =
         let scheduled_start_6 = new Event
         event_rule(scheduled_start_6) := "event_start_6"
         event_scheduled_time(scheduled_start_6) := sim_clocktime
+        event_priority_rank(scheduled_start_6) := 0
         event_parameters(scheduled_start_6) := []
         lib.add(future_event_list, scheduled_start_6)
     endif
@@ -538,6 +556,7 @@ rule event_start_6() =
     let scheduled_finish_6 = new Event
     event_rule(scheduled_finish_6) := "event_finish_6"
     event_scheduled_time(scheduled_finish_6) := sim_clocktime + service_time_6
+    event_priority_rank(scheduled_finish_6) := 0
     event_parameters(scheduled_finish_6) := []
     lib.add(future_event_list, scheduled_finish_6)
 
@@ -558,6 +577,7 @@ rule event_finish_6() =
         let scheduled_start_6 = new Event
         event_rule(scheduled_start_6) := "event_start_6"
         event_scheduled_time(scheduled_start_6) := sim_clocktime
+        event_priority_rank(scheduled_start_6) := 0
         event_parameters(scheduled_start_6) := []
         lib.add(future_event_list, scheduled_start_6)
     endif
@@ -566,6 +586,7 @@ rule event_finish_6() =
         let scheduled_start_7 = new Event
         event_rule(scheduled_start_7) := "event_start_7"
         event_scheduled_time(scheduled_start_7) := sim_clocktime
+        event_priority_rank(scheduled_start_7) := 0
         event_parameters(scheduled_start_7) := []
         lib.add(future_event_list, scheduled_start_7)
     endif
@@ -586,6 +607,7 @@ rule event_start_7() =
     let scheduled_finish_7 = new Event
     event_rule(scheduled_finish_7) := "event_finish_7"
     event_scheduled_time(scheduled_finish_7) := sim_clocktime + service_time_7
+    event_priority_rank(scheduled_finish_7) := 0
     event_parameters(scheduled_finish_7) := []
     lib.add(future_event_list, scheduled_finish_7)
 
@@ -606,6 +628,7 @@ rule event_finish_7() =
         let scheduled_start_7 = new Event
         event_rule(scheduled_start_7) := "event_start_7"
         event_scheduled_time(scheduled_start_7) := sim_clocktime
+        event_priority_rank(scheduled_start_7) := 0
         event_parameters(scheduled_start_7) := []
         lib.add(future_event_list, scheduled_start_7)
     endif
@@ -614,6 +637,7 @@ rule event_finish_7() =
         let scheduled_start_8 = new Event
         event_rule(scheduled_start_8) := "event_start_8"
         event_scheduled_time(scheduled_start_8) := sim_clocktime
+        event_priority_rank(scheduled_start_8) := 0
         event_parameters(scheduled_start_8) := []
         lib.add(future_event_list, scheduled_start_8)
     endif
@@ -634,6 +658,7 @@ rule event_start_8() =
     let scheduled_finish_8 = new Event
     event_rule(scheduled_finish_8) := "event_finish_8"
     event_scheduled_time(scheduled_finish_8) := sim_clocktime + service_time_8
+    event_priority_rank(scheduled_finish_8) := 0
     event_parameters(scheduled_finish_8) := []
     lib.add(future_event_list, scheduled_finish_8)
 
@@ -654,6 +679,7 @@ rule event_finish_8() =
         let scheduled_start_8 = new Event
         event_rule(scheduled_start_8) := "event_start_8"
         event_scheduled_time(scheduled_start_8) := sim_clocktime
+        event_priority_rank(scheduled_start_8) := 0
         event_parameters(scheduled_start_8) := []
         lib.add(future_event_list, scheduled_start_8)
     endif
@@ -662,6 +688,7 @@ rule event_finish_8() =
         let scheduled_start_9 = new Event
         event_rule(scheduled_start_9) := "event_start_9"
         event_scheduled_time(scheduled_start_9) := sim_clocktime
+        event_priority_rank(scheduled_start_9) := 0
         event_parameters(scheduled_start_9) := []
         lib.add(future_event_list, scheduled_start_9)
     endif
@@ -682,6 +709,7 @@ rule event_start_9() =
     let scheduled_finish_9 = new Event
     event_rule(scheduled_finish_9) := "event_finish_9"
     event_scheduled_time(scheduled_finish_9) := sim_clocktime + service_time_9
+    event_priority_rank(scheduled_finish_9) := 0
     event_parameters(scheduled_finish_9) := []
     lib.add(future_event_list, scheduled_finish_9)
 
@@ -702,6 +730,7 @@ rule event_finish_9() =
         let scheduled_start_9 = new Event
         event_rule(scheduled_start_9) := "event_start_9"
         event_scheduled_time(scheduled_start_9) := sim_clocktime
+        event_priority_rank(scheduled_start_9) := 0
         event_parameters(scheduled_start_9) := []
         lib.add(future_event_list, scheduled_start_9)
     endif
@@ -710,6 +739,7 @@ rule event_finish_9() =
         let scheduled_start_10 = new Event
         event_rule(scheduled_start_10) := "event_start_10"
         event_scheduled_time(scheduled_start_10) := sim_clocktime
+        event_priority_rank(scheduled_start_10) := 0
         event_parameters(scheduled_start_10) := []
         lib.add(future_event_list, scheduled_start_10)
     endif
@@ -730,6 +760,7 @@ rule event_start_10() =
     let scheduled_finish_10 = new Event
     event_rule(scheduled_finish_10) := "event_finish_10"
     event_scheduled_time(scheduled_finish_10) := sim_clocktime + service_time_10
+    event_priority_rank(scheduled_finish_10) := 0
     event_parameters(scheduled_finish_10) := []
     lib.add(future_event_list, scheduled_finish_10)
 
@@ -750,6 +781,7 @@ rule event_finish_10() =
         let scheduled_start_10 = new Event
         event_rule(scheduled_start_10) := "event_start_10"
         event_scheduled_time(scheduled_start_10) := sim_clocktime
+        event_priority_rank(scheduled_start_10) := 0
         event_parameters(scheduled_start_10) := []
         lib.add(future_event_list, scheduled_start_10)
     endif
@@ -758,6 +790,7 @@ rule event_finish_10() =
         let scheduled_start_11 = new Event
         event_rule(scheduled_start_11) := "event_start_11"
         event_scheduled_time(scheduled_start_11) := sim_clocktime
+        event_priority_rank(scheduled_start_11) := 0
         event_parameters(scheduled_start_11) := []
         lib.add(future_event_list, scheduled_start_11)
     endif
@@ -778,6 +811,7 @@ rule event_start_11() =
     let scheduled_finish_11 = new Event
     event_rule(scheduled_finish_11) := "event_finish_11"
     event_scheduled_time(scheduled_finish_11) := sim_clocktime + service_time_11
+    event_priority_rank(scheduled_finish_11) := 0
     event_parameters(scheduled_finish_11) := []
     lib.add(future_event_list, scheduled_finish_11)
 
@@ -798,6 +832,7 @@ rule event_finish_11() =
         let scheduled_start_11 = new Event
         event_rule(scheduled_start_11) := "event_start_11"
         event_scheduled_time(scheduled_start_11) := sim_clocktime
+        event_priority_rank(scheduled_start_11) := 0
         event_parameters(scheduled_start_11) := []
         lib.add(future_event_list, scheduled_start_11)
     endif
@@ -806,6 +841,7 @@ rule event_finish_11() =
         let scheduled_start_12 = new Event
         event_rule(scheduled_start_12) := "event_start_12"
         event_scheduled_time(scheduled_start_12) := sim_clocktime
+        event_priority_rank(scheduled_start_12) := 0
         event_parameters(scheduled_start_12) := []
         lib.add(future_event_list, scheduled_start_12)
     endif
@@ -826,6 +862,7 @@ rule event_start_12() =
     let scheduled_finish_12 = new Event
     event_rule(scheduled_finish_12) := "event_finish_12"
     event_scheduled_time(scheduled_finish_12) := sim_clocktime + service_time_12
+    event_priority_rank(scheduled_finish_12) := 0
     event_parameters(scheduled_finish_12) := []
     lib.add(future_event_list, scheduled_finish_12)
 
@@ -846,6 +883,7 @@ rule event_finish_12() =
         let scheduled_start_12 = new Event
         event_rule(scheduled_start_12) := "event_start_12"
         event_scheduled_time(scheduled_start_12) := sim_clocktime
+        event_priority_rank(scheduled_start_12) := 0
         event_parameters(scheduled_start_12) := []
         lib.add(future_event_list, scheduled_start_12)
     endif
@@ -854,6 +892,7 @@ rule event_finish_12() =
         let scheduled_start_13 = new Event
         event_rule(scheduled_start_13) := "event_start_13"
         event_scheduled_time(scheduled_start_13) := sim_clocktime
+        event_priority_rank(scheduled_start_13) := 0
         event_parameters(scheduled_start_13) := []
         lib.add(future_event_list, scheduled_start_13)
     endif
@@ -874,6 +913,7 @@ rule event_start_13() =
     let scheduled_finish_13 = new Event
     event_rule(scheduled_finish_13) := "event_finish_13"
     event_scheduled_time(scheduled_finish_13) := sim_clocktime + service_time_13
+    event_priority_rank(scheduled_finish_13) := 0
     event_parameters(scheduled_finish_13) := []
     lib.add(future_event_list, scheduled_finish_13)
 
@@ -894,6 +934,7 @@ rule event_finish_13() =
         let scheduled_start_13 = new Event
         event_rule(scheduled_start_13) := "event_start_13"
         event_scheduled_time(scheduled_start_13) := sim_clocktime
+        event_priority_rank(scheduled_start_13) := 0
         event_parameters(scheduled_start_13) := []
         lib.add(future_event_list, scheduled_start_13)
     endif
@@ -902,6 +943,7 @@ rule event_finish_13() =
         let scheduled_start_14 = new Event
         event_rule(scheduled_start_14) := "event_start_14"
         event_scheduled_time(scheduled_start_14) := sim_clocktime
+        event_priority_rank(scheduled_start_14) := 0
         event_parameters(scheduled_start_14) := []
         lib.add(future_event_list, scheduled_start_14)
     endif
@@ -922,6 +964,7 @@ rule event_start_14() =
     let scheduled_finish_14 = new Event
     event_rule(scheduled_finish_14) := "event_finish_14"
     event_scheduled_time(scheduled_finish_14) := sim_clocktime + service_time_14
+    event_priority_rank(scheduled_finish_14) := 0
     event_parameters(scheduled_finish_14) := []
     lib.add(future_event_list, scheduled_finish_14)
 
@@ -942,6 +985,7 @@ rule event_finish_14() =
         let scheduled_start_14 = new Event
         event_rule(scheduled_start_14) := "event_start_14"
         event_scheduled_time(scheduled_start_14) := sim_clocktime
+        event_priority_rank(scheduled_start_14) := 0
         event_parameters(scheduled_start_14) := []
         lib.add(future_event_list, scheduled_start_14)
     endif
@@ -950,6 +994,7 @@ rule event_finish_14() =
         let scheduled_start_15 = new Event
         event_rule(scheduled_start_15) := "event_start_15"
         event_scheduled_time(scheduled_start_15) := sim_clocktime
+        event_priority_rank(scheduled_start_15) := 0
         event_parameters(scheduled_start_15) := []
         lib.add(future_event_list, scheduled_start_15)
     endif
@@ -970,6 +1015,7 @@ rule event_start_15() =
     let scheduled_finish_15 = new Event
     event_rule(scheduled_finish_15) := "event_finish_15"
     event_scheduled_time(scheduled_finish_15) := sim_clocktime + service_time_15
+    event_priority_rank(scheduled_finish_15) := 0
     event_parameters(scheduled_finish_15) := []
     lib.add(future_event_list, scheduled_finish_15)
 
@@ -990,6 +1036,7 @@ rule event_finish_15() =
         let scheduled_start_15 = new Event
         event_rule(scheduled_start_15) := "event_start_15"
         event_scheduled_time(scheduled_start_15) := sim_clocktime
+        event_priority_rank(scheduled_start_15) := 0
         event_parameters(scheduled_start_15) := []
         lib.add(future_event_list, scheduled_start_15)
     endif
@@ -998,6 +1045,7 @@ rule event_finish_15() =
         let scheduled_start_16 = new Event
         event_rule(scheduled_start_16) := "event_start_16"
         event_scheduled_time(scheduled_start_16) := sim_clocktime
+        event_priority_rank(scheduled_start_16) := 0
         event_parameters(scheduled_start_16) := []
         lib.add(future_event_list, scheduled_start_16)
     endif
@@ -1018,6 +1066,7 @@ rule event_start_16() =
     let scheduled_finish_16 = new Event
     event_rule(scheduled_finish_16) := "event_finish_16"
     event_scheduled_time(scheduled_finish_16) := sim_clocktime + service_time_16
+    event_priority_rank(scheduled_finish_16) := 0
     event_parameters(scheduled_finish_16) := []
     lib.add(future_event_list, scheduled_finish_16)
 
@@ -1038,6 +1087,7 @@ rule event_finish_16() =
         let scheduled_start_16 = new Event
         event_rule(scheduled_start_16) := "event_start_16"
         event_scheduled_time(scheduled_start_16) := sim_clocktime
+        event_priority_rank(scheduled_start_16) := 0
         event_parameters(scheduled_start_16) := []
         lib.add(future_event_list, scheduled_start_16)
     endif
@@ -1046,6 +1096,7 @@ rule event_finish_16() =
         let scheduled_start_17 = new Event
         event_rule(scheduled_start_17) := "event_start_17"
         event_scheduled_time(scheduled_start_17) := sim_clocktime
+        event_priority_rank(scheduled_start_17) := 0
         event_parameters(scheduled_start_17) := []
         lib.add(future_event_list, scheduled_start_17)
     endif
@@ -1066,6 +1117,7 @@ rule event_start_17() =
     let scheduled_finish_17 = new Event
     event_rule(scheduled_finish_17) := "event_finish_17"
     event_scheduled_time(scheduled_finish_17) := sim_clocktime + service_time_17
+    event_priority_rank(scheduled_finish_17) := 0
     event_parameters(scheduled_finish_17) := []
     lib.add(future_event_list, scheduled_finish_17)
 
@@ -1086,6 +1138,7 @@ rule event_finish_17() =
         let scheduled_start_17 = new Event
         event_rule(scheduled_start_17) := "event_start_17"
         event_scheduled_time(scheduled_start_17) := sim_clocktime
+        event_priority_rank(scheduled_start_17) := 0
         event_parameters(scheduled_start_17) := []
         lib.add(future_event_list, scheduled_start_17)
     endif
@@ -1094,6 +1147,7 @@ rule event_finish_17() =
         let scheduled_start_18 = new Event
         event_rule(scheduled_start_18) := "event_start_18"
         event_scheduled_time(scheduled_start_18) := sim_clocktime
+        event_priority_rank(scheduled_start_18) := 0
         event_parameters(scheduled_start_18) := []
         lib.add(future_event_list, scheduled_start_18)
     endif
@@ -1114,6 +1168,7 @@ rule event_start_18() =
     let scheduled_finish_18 = new Event
     event_rule(scheduled_finish_18) := "event_finish_18"
     event_scheduled_time(scheduled_finish_18) := sim_clocktime + service_time_18
+    event_priority_rank(scheduled_finish_18) := 0
     event_parameters(scheduled_finish_18) := []
     lib.add(future_event_list, scheduled_finish_18)
 
@@ -1134,6 +1189,7 @@ rule event_finish_18() =
         let scheduled_start_18 = new Event
         event_rule(scheduled_start_18) := "event_start_18"
         event_scheduled_time(scheduled_start_18) := sim_clocktime
+        event_priority_rank(scheduled_start_18) := 0
         event_parameters(scheduled_start_18) := []
         lib.add(future_event_list, scheduled_start_18)
     endif
@@ -1142,6 +1198,7 @@ rule event_finish_18() =
         let scheduled_start_19 = new Event
         event_rule(scheduled_start_19) := "event_start_19"
         event_scheduled_time(scheduled_start_19) := sim_clocktime
+        event_priority_rank(scheduled_start_19) := 0
         event_parameters(scheduled_start_19) := []
         lib.add(future_event_list, scheduled_start_19)
     endif
@@ -1162,6 +1219,7 @@ rule event_start_19() =
     let scheduled_finish_19 = new Event
     event_rule(scheduled_finish_19) := "event_finish_19"
     event_scheduled_time(scheduled_finish_19) := sim_clocktime + service_time_19
+    event_priority_rank(scheduled_finish_19) := 0
     event_parameters(scheduled_finish_19) := []
     lib.add(future_event_list, scheduled_finish_19)
 
@@ -1182,6 +1240,7 @@ rule event_finish_19() =
         let scheduled_start_19 = new Event
         event_rule(scheduled_start_19) := "event_start_19"
         event_scheduled_time(scheduled_start_19) := sim_clocktime
+        event_priority_rank(scheduled_start_19) := 0
         event_parameters(scheduled_start_19) := []
         lib.add(future_event_list, scheduled_start_19)
     endif
@@ -1190,6 +1249,7 @@ rule event_finish_19() =
         let scheduled_start_20 = new Event
         event_rule(scheduled_start_20) := "event_start_20"
         event_scheduled_time(scheduled_start_20) := sim_clocktime
+        event_priority_rank(scheduled_start_20) := 0
         event_parameters(scheduled_start_20) := []
         lib.add(future_event_list, scheduled_start_20)
     endif
@@ -1210,6 +1270,7 @@ rule event_start_20() =
     let scheduled_finish_20 = new Event
     event_rule(scheduled_finish_20) := "event_finish_20"
     event_scheduled_time(scheduled_finish_20) := sim_clocktime + service_time_20
+    event_priority_rank(scheduled_finish_20) := 0
     event_parameters(scheduled_finish_20) := []
     lib.add(future_event_list, scheduled_finish_20)
 
@@ -1230,6 +1291,7 @@ rule event_finish_20() =
         let scheduled_start_20 = new Event
         event_rule(scheduled_start_20) := "event_start_20"
         event_scheduled_time(scheduled_start_20) := sim_clocktime
+        event_priority_rank(scheduled_start_20) := 0
         event_parameters(scheduled_start_20) := []
         lib.add(future_event_list, scheduled_start_20)
     endif
@@ -1250,6 +1312,7 @@ rule initialisation_routine() =
     let init_event_0 = new Event
     event_rule(init_event_0) := "event_arrive"
     event_scheduled_time(init_event_0) := sim_clocktime + interarrival_time
+    event_priority_rank(init_event_0) := 0
     event_parameters(init_event_0) := []
     lib.add(future_event_list, init_event_0)
 
@@ -1261,8 +1324,8 @@ endrule
 // Pop earliest event from FEL, advance clock to event time
 
 rule timing_routine() =
-    // Sort FEL by (scheduled_time, -priority)
-    lib.sort(future_event_list, "event_scheduled_time")
+    // Sort FEL by (scheduled_time, -priority): earliest first, then highest priority, ties by insertion order
+    lib.sort(future_event_list, "event_scheduled_time", "event_priority_rank")
 
     if lib.length(future_event_list) > 0 then
         // Remove next event from FEL

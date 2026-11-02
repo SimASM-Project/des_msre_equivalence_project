@@ -1,0 +1,647 @@
+{
+  "model_name": "ml_4_acd",
+  "description": "Merge line ML(4) using Activity Cycle Diagram - batch-of-2 station S1 (multiplicity 2), coin-flip routing to A and B, shared buffer Q3 of capacity 4 with blocking after service, single server S3",
+  "parameters": {
+    "iat_mean": {
+      "type": "Real",
+      "value": 1.25,
+      "description": "Inter-arrival time mean"
+    },
+    "ist_mean": {
+      "type": "Real",
+      "value": 1.0,
+      "description": "Service time mean at A, B, S3"
+    },
+    "batch_mean": {
+      "type": "Real",
+      "value": 2.0,
+      "description": "Service time mean per batch at S1"
+    },
+    "route_prob": {
+      "type": "Real",
+      "value": 0.5,
+      "description": "Probability that an entity is routed to A"
+    },
+    "buffer_capacity": {
+      "type": "Nat",
+      "value": 4,
+      "description": "Capacity of Q3 (waiting entities only)"
+    },
+    "sim_end_time": {
+      "type": "Real",
+      "value": 500.0,
+      "description": "Simulation end time"
+    },
+    "num_servers": {
+      "type": "Nat",
+      "value": 1,
+      "description": "Servers per station (one each)"
+    }
+  },
+  "token_types": {
+    "Job": {
+      "name": "Job",
+      "parent": "Token",
+      "attributes": {},
+      "description": "Entity token"
+    },
+    "Resource": {
+      "name": "Resource",
+      "parent": "Token",
+      "attributes": {},
+      "description": "Reusable resource token"
+    }
+  },
+  "queues": {
+    "C": {
+      "initial_tokens": 1,
+      "token_type": "Resource",
+      "is_resource": true,
+      "description": "Creator resource queue"
+    },
+    "Q1": {
+      "initial_tokens": 0,
+      "token_type": "Job",
+      "is_resource": false,
+      "description": "Entities waiting in Q1 for a batch of 2"
+    },
+    "S1": {
+      "initial_tokens": 1,
+      "token_type": "Resource",
+      "is_resource": true,
+      "description": "S1 server resource"
+    },
+    "RouteQ": {
+      "initial_tokens": 0,
+      "token_type": "Job",
+      "is_resource": false,
+      "description": "Entities released by a batch, awaiting their route draw"
+    },
+    "QA": {
+      "initial_tokens": 0,
+      "token_type": "Job",
+      "is_resource": false,
+      "description": "Entities waiting at A"
+    },
+    "SA": {
+      "initial_tokens": 1,
+      "token_type": "Resource",
+      "is_resource": true,
+      "description": "A server resource"
+    },
+    "QB": {
+      "initial_tokens": 0,
+      "token_type": "Job",
+      "is_resource": false,
+      "description": "Entities waiting at B"
+    },
+    "SB": {
+      "initial_tokens": 1,
+      "token_type": "Resource",
+      "is_resource": true,
+      "description": "B server resource"
+    },
+    "Q3": {
+      "initial_tokens": 0,
+      "token_type": "Job",
+      "is_resource": false,
+      "description": "Shared buffer in front of S3, capacity 4 (waiting entities only)"
+    },
+    "S3": {
+      "initial_tokens": 1,
+      "token_type": "Resource",
+      "is_resource": true,
+      "description": "S3 server resource"
+    },
+    "BlockedA": {
+      "initial_tokens": 0,
+      "token_type": "Job",
+      "is_resource": false,
+      "description": "Finished entity held on A's server because Q3 is full"
+    },
+    "BlockedSA": {
+      "initial_tokens": 0,
+      "token_type": "Resource",
+      "is_resource": true,
+      "description": "A's server while blocked"
+    },
+    "BlockedB": {
+      "initial_tokens": 0,
+      "token_type": "Job",
+      "is_resource": false,
+      "description": "Finished entity held on B's server because Q3 is full"
+    },
+    "BlockedSB": {
+      "initial_tokens": 0,
+      "token_type": "Resource",
+      "is_resource": true,
+      "description": "B's server while blocked"
+    },
+    "Jobs": {
+      "initial_tokens": 0,
+      "token_type": "Job",
+      "is_resource": false,
+      "description": "Departed entities (sink)"
+    }
+  },
+  "activities": [
+    {
+      "name": "ReleaseA",
+      "priority": 0,
+      "description": "Zero-duration: A's held entity enters Q3 and A's server is freed; guard g = room in Q3 (a marking test on a queue that is not an input of the activity)",
+      "duration": 0.0,
+      "at_begin": {
+        "condition": "marking(Q3) + reserved_3 < buffer_capacity",
+        "consume": [
+          {
+            "queue": "BlockedA",
+            "count": 1,
+            "bind_as": "job_token"
+          },
+          {
+            "queue": "BlockedSA",
+            "count": 1,
+            "bind_as": "server_token"
+          }
+        ],
+        "actions": [
+          "reserved_3 := reserved_3 + 1"
+        ]
+      },
+      "at_end": [
+        {
+          "condition": "true",
+          "produce": [
+            {
+              "queue": "Q3",
+              "count": 1,
+              "token_source": "job_token"
+            },
+            {
+              "queue": "SA",
+              "count": 1,
+              "token_source": "server_token"
+            }
+          ],
+          "actions": [
+            "reserved_3 := reserved_3 - 1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ReleaseB",
+      "priority": 1,
+      "description": "Zero-duration: B's held entity enters Q3 and B's server is freed; guard g = room in Q3 (a marking test on a queue that is not an input of the activity)",
+      "duration": 0.0,
+      "at_begin": {
+        "condition": "marking(Q3) + reserved_3 < buffer_capacity",
+        "consume": [
+          {
+            "queue": "BlockedB",
+            "count": 1,
+            "bind_as": "job_token"
+          },
+          {
+            "queue": "BlockedSB",
+            "count": 1,
+            "bind_as": "server_token"
+          }
+        ],
+        "actions": [
+          "reserved_3 := reserved_3 + 1"
+        ]
+      },
+      "at_end": [
+        {
+          "condition": "true",
+          "produce": [
+            {
+              "queue": "Q3",
+              "count": 1,
+              "token_source": "job_token"
+            },
+            {
+              "queue": "SB",
+              "count": 1,
+              "token_source": "server_token"
+            }
+          ],
+          "actions": [
+            "reserved_3 := reserved_3 - 1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Serve_3",
+      "priority": 2,
+      "description": "Service at S3; its start frees exactly one slot of Q3",
+      "duration": "duration_serve_3",
+      "at_begin": {
+        "condition": "true",
+        "consume": [
+          {
+            "queue": "S3",
+            "count": 1,
+            "bind_as": "server_token"
+          },
+          {
+            "queue": "Q3",
+            "count": 1,
+            "bind_as": "job_token"
+          }
+        ],
+        "actions": []
+      },
+      "at_end": [
+        {
+          "condition": "true",
+          "produce": [
+            {
+              "queue": "S3",
+              "count": 1,
+              "token_source": "server_token"
+            },
+            {
+              "queue": "Jobs",
+              "count": 1,
+              "token_source": "job_token"
+            }
+          ],
+          "actions": [
+            "departure_count := departure_count + 1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Serve_A",
+      "priority": 3,
+      "description": "Service at A; at-end arcs test the room in Q3 on the pre-state (build rule 7)",
+      "duration": "duration_serve_A",
+      "at_begin": {
+        "condition": "true",
+        "consume": [
+          {
+            "queue": "SA",
+            "count": 1,
+            "bind_as": "server_token"
+          },
+          {
+            "queue": "QA",
+            "count": 1,
+            "bind_as": "job_token"
+          }
+        ],
+        "actions": []
+      },
+      "at_end": [
+        {
+          "condition": "room",
+          "let": [
+            "room = marking(Q3) < buffer_capacity"
+          ],
+          "produce": [
+            {
+              "queue": "Q3",
+              "count": 1,
+              "token_source": "job_token"
+            },
+            {
+              "queue": "SA",
+              "count": 1,
+              "token_source": "server_token"
+            }
+          ],
+          "actions": []
+        },
+        {
+          "condition": "not room",
+          "let": [
+            "room = marking(Q3) < buffer_capacity"
+          ],
+          "produce": [
+            {
+              "queue": "BlockedA",
+              "count": 1,
+              "token_source": "job_token"
+            },
+            {
+              "queue": "BlockedSA",
+              "count": 1,
+              "token_source": "server_token"
+            }
+          ],
+          "actions": []
+        }
+      ]
+    },
+    {
+      "name": "Serve_B",
+      "priority": 4,
+      "description": "Service at B; at-end arcs test the room in Q3 on the pre-state (build rule 7)",
+      "duration": "duration_serve_B",
+      "at_begin": {
+        "condition": "true",
+        "consume": [
+          {
+            "queue": "SB",
+            "count": 1,
+            "bind_as": "server_token"
+          },
+          {
+            "queue": "QB",
+            "count": 1,
+            "bind_as": "job_token"
+          }
+        ],
+        "actions": []
+      },
+      "at_end": [
+        {
+          "condition": "room",
+          "let": [
+            "room = marking(Q3) < buffer_capacity"
+          ],
+          "produce": [
+            {
+              "queue": "Q3",
+              "count": 1,
+              "token_source": "job_token"
+            },
+            {
+              "queue": "SB",
+              "count": 1,
+              "token_source": "server_token"
+            }
+          ],
+          "actions": []
+        },
+        {
+          "condition": "not room",
+          "let": [
+            "room = marking(Q3) < buffer_capacity"
+          ],
+          "produce": [
+            {
+              "queue": "BlockedB",
+              "count": 1,
+              "token_source": "job_token"
+            },
+            {
+              "queue": "BlockedSB",
+              "count": 1,
+              "token_source": "server_token"
+            }
+          ],
+          "actions": []
+        }
+      ]
+    },
+    {
+      "name": "Route",
+      "priority": 5,
+      "description": "Zero-duration: one 'route' draw per entity, bound once per firing; arcs by the draw",
+      "duration": 0.0,
+      "at_begin": {
+        "condition": "true",
+        "consume": [
+          {
+            "queue": "RouteQ",
+            "count": 1,
+            "bind_as": "job_token"
+          }
+        ],
+        "actions": []
+      },
+      "at_end": [
+        {
+          "condition": "u < route_prob",
+          "let": [
+            "u = route_decision"
+          ],
+          "produce": [
+            {
+              "queue": "QA",
+              "count": 1,
+              "token_source": "job_token"
+            }
+          ],
+          "actions": []
+        },
+        {
+          "condition": "u >= route_prob",
+          "let": [
+            "u = route_decision"
+          ],
+          "produce": [
+            {
+              "queue": "QB",
+              "count": 1,
+              "token_source": "job_token"
+            }
+          ],
+          "actions": []
+        }
+      ]
+    },
+    {
+      "name": "Serve_1",
+      "priority": 6,
+      "description": "Batch service at S1: W- = 2 from Q1, W+ = 2 to RouteQ (arc multiplicity)",
+      "duration": "duration_serve_1",
+      "at_begin": {
+        "condition": "true",
+        "consume": [
+          {
+            "queue": "S1",
+            "count": 1,
+            "bind_as": "server_token"
+          },
+          {
+            "queue": "Q1",
+            "count": 2,
+            "bind_as": "job_token"
+          }
+        ],
+        "actions": []
+      },
+      "at_end": [
+        {
+          "condition": "true",
+          "produce": [
+            {
+              "queue": "S1",
+              "count": 1,
+              "token_source": "server_token"
+            },
+            {
+              "queue": "RouteQ",
+              "count": 2,
+              "token_source": "job_token"
+            }
+          ],
+          "actions": []
+        }
+      ]
+    },
+    {
+      "name": "Create",
+      "priority": 7,
+      "description": "Arrival generation",
+      "duration": "duration_create",
+      "at_begin": {
+        "condition": "true",
+        "consume": [
+          {
+            "queue": "C",
+            "count": 1,
+            "bind_as": "creator_token"
+          }
+        ],
+        "actions": []
+      },
+      "at_end": [
+        {
+          "condition": "true",
+          "produce": [
+            {
+              "queue": "C",
+              "count": 1,
+              "token_source": "creator_token"
+            },
+            {
+              "queue": "Q1",
+              "count": 1,
+              "token_source": "new"
+            }
+          ],
+          "actions": [
+            "job_id_counter := job_id_counter + 1"
+          ]
+        }
+      ]
+    }
+  ],
+  "random_streams": {
+    "duration_create": {
+      "distribution": "exponential",
+      "params": {
+        "mean": "iat_mean"
+      },
+      "stream_name": "arrivals"
+    },
+    "duration_serve_1": {
+      "distribution": "exponential",
+      "params": {
+        "mean": "batch_mean"
+      },
+      "stream_name": "service_1"
+    },
+    "route_decision": {
+      "distribution": "uniform",
+      "params": {
+        "low": 0.0,
+        "high": 1.0
+      },
+      "stream_name": "route"
+    },
+    "duration_serve_A": {
+      "distribution": "exponential",
+      "params": {
+        "mean": "ist_mean"
+      },
+      "stream_name": "service_A"
+    },
+    "duration_serve_B": {
+      "distribution": "exponential",
+      "params": {
+        "mean": "ist_mean"
+      },
+      "stream_name": "service_B"
+    },
+    "duration_serve_3": {
+      "distribution": "exponential",
+      "params": {
+        "mean": "ist_mean"
+      },
+      "stream_name": "service_3"
+    }
+  },
+  "state_variables": {
+    "job_id_counter": {
+      "type": "Nat",
+      "initial": 0
+    },
+    "departure_count": {
+      "type": "Nat",
+      "initial": 0
+    },
+    "reserved_3": {
+      "type": "Nat",
+      "initial": 0
+    }
+  },
+  "stopping_condition": "sim_clocktime >= sim_end_time",
+  "observables": {
+    "queue_count_1": {
+      "name": "queue_count_1",
+      "expression": "marking(Q1)",
+      "description": "Number waiting in Q1"
+    },
+    "server_count_1": {
+      "name": "server_count_1",
+      "expression": "num_servers - marking(S1)",
+      "description": "S1 busy"
+    },
+    "queue_count_A": {
+      "name": "queue_count_A",
+      "expression": "marking(QA)",
+      "description": "Number waiting in QA"
+    },
+    "server_count_A": {
+      "name": "server_count_A",
+      "expression": "num_servers - marking(SA)",
+      "description": "A busy (blocked counts as busy)"
+    },
+    "queue_count_B": {
+      "name": "queue_count_B",
+      "expression": "marking(QB)",
+      "description": "Number waiting in QB"
+    },
+    "server_count_B": {
+      "name": "server_count_B",
+      "expression": "num_servers - marking(SB)",
+      "description": "B busy (blocked counts as busy)"
+    },
+    "queue_count_3": {
+      "name": "queue_count_3",
+      "expression": "marking(Q3)",
+      "description": "Number waiting in Q3"
+    },
+    "server_count_3": {
+      "name": "server_count_3",
+      "expression": "num_servers - marking(S3)",
+      "description": "S3 busy"
+    },
+    "blocked_count_A": {
+      "name": "blocked_count_A",
+      "expression": "marking(BlockedA)",
+      "description": "A blocked"
+    },
+    "blocked_count_B": {
+      "name": "blocked_count_B",
+      "expression": "marking(BlockedB)",
+      "description": "B blocked"
+    }
+  },
+  "statistics": [
+    {
+      "name": "throughput",
+      "type": "count",
+      "expression": "departure_count",
+      "description": "Total departures"
+    }
+  ]
+}

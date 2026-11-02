@@ -448,18 +448,21 @@
           "load": "Load"
         }
       ],
-      "description": "Service completion at station 10",
-      "state_change": "server_count_10 := server_count_10 - 1"
-    },
-    {
-      "name": "Attempt_To_Depart",
-      "description": "Probabilistic departure/feedback decision",
-      "state_change": ""
-    },
-    {
-      "name": "Depart",
-      "description": "Customer departs the system",
-      "state_change": "departure_count := departure_count + 1"
+      "description": "Service completion at station 10 with routing decision (feedback or depart)",
+      "state_change": "server_count_10 := server_count_10 - 1",
+      "let": [
+        "fb_rand = feedback_decision"
+      ],
+      "conditional_changes": [
+        {
+          "condition": "fb_rand < feedback_prob",
+          "state_change": "queue_count_1 := queue_count_1 + 1"
+        },
+        {
+          "condition": "fb_rand >= feedback_prob",
+          "state_change": "departure_count := departure_count + 1"
+        }
+      ]
     }
   ],
   "scheduling_edges": [
@@ -489,6 +492,17 @@
       "parameters": [
         "load"
       ]
+    },
+    {
+      "from": "Start_1",
+      "to": "Start_1",
+      "delay": 0,
+      "condition": "queue_count_1 > 0 and server_count_1 < service_capacity",
+      "priority": 0,
+      "parameters": [
+        "next_load"
+      ],
+      "description": "Cascade: start next queued entity if server available"
     },
     {
       "from": "Finish_1",
@@ -521,6 +535,17 @@
       ]
     },
     {
+      "from": "Start_2",
+      "to": "Start_2",
+      "delay": 0,
+      "condition": "queue_count_2 > 0 and server_count_2 < service_capacity",
+      "priority": 0,
+      "parameters": [
+        "next_load"
+      ],
+      "description": "Cascade: start next queued entity if server available"
+    },
+    {
       "from": "Finish_2",
       "to": "Start_2",
       "delay": 0,
@@ -549,6 +574,17 @@
       "parameters": [
         "load"
       ]
+    },
+    {
+      "from": "Start_3",
+      "to": "Start_3",
+      "delay": 0,
+      "condition": "queue_count_3 > 0 and server_count_3 < service_capacity",
+      "priority": 0,
+      "parameters": [
+        "next_load"
+      ],
+      "description": "Cascade: start next queued entity if server available"
     },
     {
       "from": "Finish_3",
@@ -581,6 +617,17 @@
       ]
     },
     {
+      "from": "Start_4",
+      "to": "Start_4",
+      "delay": 0,
+      "condition": "queue_count_4 > 0 and server_count_4 < service_capacity",
+      "priority": 0,
+      "parameters": [
+        "next_load"
+      ],
+      "description": "Cascade: start next queued entity if server available"
+    },
+    {
       "from": "Finish_4",
       "to": "Start_4",
       "delay": 0,
@@ -609,6 +656,17 @@
       "parameters": [
         "load"
       ]
+    },
+    {
+      "from": "Start_5",
+      "to": "Start_5",
+      "delay": 0,
+      "condition": "queue_count_5 > 0 and server_count_5 < service_capacity",
+      "priority": 0,
+      "parameters": [
+        "next_load"
+      ],
+      "description": "Cascade: start next queued entity if server available"
     },
     {
       "from": "Finish_5",
@@ -641,6 +699,17 @@
       ]
     },
     {
+      "from": "Start_6",
+      "to": "Start_6",
+      "delay": 0,
+      "condition": "queue_count_6 > 0 and server_count_6 < service_capacity",
+      "priority": 0,
+      "parameters": [
+        "next_load"
+      ],
+      "description": "Cascade: start next queued entity if server available"
+    },
+    {
       "from": "Finish_6",
       "to": "Start_6",
       "delay": 0,
@@ -669,6 +738,17 @@
       "parameters": [
         "load"
       ]
+    },
+    {
+      "from": "Start_7",
+      "to": "Start_7",
+      "delay": 0,
+      "condition": "queue_count_7 > 0 and server_count_7 < service_capacity",
+      "priority": 0,
+      "parameters": [
+        "next_load"
+      ],
+      "description": "Cascade: start next queued entity if server available"
     },
     {
       "from": "Finish_7",
@@ -701,6 +781,17 @@
       ]
     },
     {
+      "from": "Start_8",
+      "to": "Start_8",
+      "delay": 0,
+      "condition": "queue_count_8 > 0 and server_count_8 < service_capacity",
+      "priority": 0,
+      "parameters": [
+        "next_load"
+      ],
+      "description": "Cascade: start next queued entity if server available"
+    },
+    {
       "from": "Finish_8",
       "to": "Start_8",
       "delay": 0,
@@ -729,6 +820,17 @@
       "parameters": [
         "load"
       ]
+    },
+    {
+      "from": "Start_9",
+      "to": "Start_9",
+      "delay": 0,
+      "condition": "queue_count_9 > 0 and server_count_9 < service_capacity",
+      "priority": 0,
+      "parameters": [
+        "next_load"
+      ],
+      "description": "Cascade: start next queued entity if server available"
     },
     {
       "from": "Finish_9",
@@ -761,6 +863,28 @@
       ]
     },
     {
+      "from": "Start_10",
+      "to": "Start_10",
+      "delay": 0,
+      "condition": "queue_count_10 > 0 and server_count_10 < service_capacity",
+      "priority": 0,
+      "parameters": [
+        "next_load"
+      ],
+      "description": "Cascade: start next queued entity if server available"
+    },
+    {
+      "from": "Finish_10",
+      "to": "Start_1",
+      "delay": 0,
+      "condition": "fb_rand < feedback_prob and server_count_1 < service_capacity",
+      "priority": 0,
+      "parameters": [
+        "load"
+      ],
+      "description": "Schedule start at station 1 for feedback entity (ACD scans Serve_1 first)"
+    },
+    {
       "from": "Finish_10",
       "to": "Start_10",
       "delay": 0,
@@ -768,30 +892,8 @@
       "priority": 0,
       "parameters": [
         "next_load"
-      ]
-    },
-    {
-      "from": "Finish_10",
-      "to": "Attempt_To_Depart",
-      "delay": 0,
-      "condition": "true",
-      "priority": 0
-    },
-    {
-      "from": "Attempt_To_Depart",
-      "to": "Start_1",
-      "delay": 0,
-      "condition": "feedback",
-      "priority": 0,
-      "feedback_action": "queue_count_1 := queue_count_1 + 1"
-    },
-    {
-      "from": "Attempt_To_Depart",
-      "to": "Depart",
-      "delay": 0,
-      "condition": "not_feedback",
-      "priority": 0,
-      "depart_action": "departure_count := departure_count + 1"
+      ],
+      "description": "Schedule start at station 10 for existing queue entities"
     }
   ],
   "cancelling_edges": [],

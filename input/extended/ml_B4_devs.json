@@ -1,0 +1,771 @@
+{
+  "model_name": "ml_4_devs",
+  "description": "Merge line ML(4) using DEVS formalism - batch-of-2 S1 routing its own entities, feeders A and B with a blocked phase, S3 owning the buffer of capacity 4 and addressing the freed slot",
+  "parameters": {
+    "iat_mean": {
+      "type": "Real",
+      "value": 1.25,
+      "description": "Inter-arrival time mean"
+    },
+    "ist_mean": {
+      "type": "Real",
+      "value": 1.0,
+      "description": "Service time mean at A, B, S3"
+    },
+    "batch_mean": {
+      "type": "Real",
+      "value": 2.0,
+      "description": "Service time mean per batch at S1"
+    },
+    "route_prob": {
+      "type": "Real",
+      "value": 0.5,
+      "description": "Probability that an entity is routed to A"
+    },
+    "buffer_capacity": {
+      "type": "Nat",
+      "value": 4,
+      "description": "Capacity of Q3 (waiting entities only)"
+    },
+    "sim_end_time": {
+      "type": "Real",
+      "value": 500.0,
+      "description": "Simulation end time"
+    }
+  },
+  "random_streams": {
+    "interarrival_time": {
+      "distribution": "exponential",
+      "params": {
+        "mean": "iat_mean"
+      },
+      "stream_name": "arrivals"
+    },
+    "service_time_1": {
+      "distribution": "exponential",
+      "params": {
+        "mean": "batch_mean"
+      },
+      "stream_name": "service_1"
+    },
+    "route_decision": {
+      "distribution": "uniform",
+      "params": {
+        "a": 0.0,
+        "b": 1.0
+      },
+      "stream_name": "route"
+    },
+    "service_time_A": {
+      "distribution": "exponential",
+      "params": {
+        "mean": "ist_mean"
+      },
+      "stream_name": "service_A"
+    },
+    "service_time_B": {
+      "distribution": "exponential",
+      "params": {
+        "mean": "ist_mean"
+      },
+      "stream_name": "service_B"
+    },
+    "service_time_3": {
+      "distribution": "exponential",
+      "params": {
+        "mean": "ist_mean"
+      },
+      "stream_name": "service_3"
+    }
+  },
+  "atomic_models": [
+    {
+      "name": "Generator",
+      "description": "Arrival generator (source)",
+      "inputs": [],
+      "outputs": [
+        "out"
+      ],
+      "states": [
+        {
+          "name": "active",
+          "time_advance": "interarrival_time"
+        }
+      ],
+      "initial_state": "active",
+      "state_variables": {
+        "job_count": {
+          "type": "Nat",
+          "initial": 0
+        }
+      },
+      "internal_transitions": [
+        {
+          "from": "active",
+          "to": "active",
+          "state_change": "job_count := job_count + 1"
+        }
+      ],
+      "external_transitions": [],
+      "output_function": [
+        {
+          "state": "active",
+          "output_port": "out",
+          "value": "job"
+        }
+      ]
+    },
+    {
+      "name": "S1",
+      "description": "Batch-of-2 single server. busy -> rel_1 -> rel_2: one 'route' draw per release step, entity 1 then entity 2, each released on to_A or to_B by its own draw (build rule 10)",
+      "inputs": [
+        "in"
+      ],
+      "outputs": [
+        "to_A",
+        "to_B"
+      ],
+      "states": [
+        {
+          "name": "idle",
+          "time_advance": "infinity"
+        },
+        {
+          "name": "busy",
+          "time_advance": "service_time_1"
+        },
+        {
+          "name": "rel_1",
+          "time_advance": 0
+        },
+        {
+          "name": "rel_2",
+          "time_advance": 0
+        }
+      ],
+      "initial_state": "idle",
+      "state_variables": {
+        "queue_len": {
+          "type": "Nat",
+          "initial": 0
+        },
+        "busy_cnt": {
+          "type": "Nat",
+          "initial": 0
+        },
+        "route_u": {
+          "type": "Real",
+          "initial": 0.0
+        }
+      },
+      "internal_transitions": [
+        {
+          "from": "busy",
+          "to": "rel_1",
+          "state_change": "route_u := route_decision"
+        },
+        {
+          "from": "rel_1",
+          "to": "rel_2",
+          "state_change": "route_u := route_decision"
+        },
+        {
+          "from": "rel_2",
+          "to": "idle",
+          "condition": "queue_len < 2",
+          "state_change": "busy_cnt := 0"
+        },
+        {
+          "from": "rel_2",
+          "to": "busy",
+          "condition": "queue_len >= 2",
+          "state_change": "queue_len := queue_len - 2"
+        }
+      ],
+      "external_transitions": [
+        {
+          "from": "idle",
+          "input_port": "in",
+          "to": "idle",
+          "condition": "queue_len == 0",
+          "state_change": "queue_len := queue_len + 1"
+        },
+        {
+          "from": "idle",
+          "input_port": "in",
+          "to": "busy",
+          "condition": "queue_len >= 1",
+          "state_change": "queue_len := queue_len - 1; busy_cnt := 1"
+        },
+        {
+          "from": "busy",
+          "input_port": "in",
+          "to": "busy",
+          "state_change": "queue_len := queue_len + 1"
+        },
+        {
+          "from": "rel_1",
+          "input_port": "in",
+          "to": "rel_1",
+          "state_change": "queue_len := queue_len + 1"
+        },
+        {
+          "from": "rel_2",
+          "input_port": "in",
+          "to": "rel_2",
+          "state_change": "queue_len := queue_len + 1"
+        }
+      ],
+      "output_function": [
+        {
+          "state": "rel_1",
+          "output_port": "to_A",
+          "value": "job",
+          "condition": "route_u < route_prob"
+        },
+        {
+          "state": "rel_1",
+          "output_port": "to_B",
+          "value": "job",
+          "condition": "route_u >= route_prob"
+        },
+        {
+          "state": "rel_2",
+          "output_port": "to_A",
+          "value": "job",
+          "condition": "route_u < route_prob"
+        },
+        {
+          "state": "rel_2",
+          "output_port": "to_B",
+          "value": "job",
+          "condition": "route_u >= route_prob"
+        }
+      ]
+    },
+    {
+      "name": "A",
+      "description": "Single server A with blocking after service: on completion it sends the entity to S3 and waits in phase 'waiting' (the blocked phase) until S3 answers on 'release' (ack in the same instant if Q3 had room, slot message later otherwise)",
+      "inputs": [
+        "in",
+        "release"
+      ],
+      "outputs": [
+        "out"
+      ],
+      "states": [
+        {
+          "name": "idle",
+          "time_advance": "infinity"
+        },
+        {
+          "name": "busy",
+          "time_advance": "service_time_A"
+        },
+        {
+          "name": "waiting",
+          "time_advance": "infinity"
+        }
+      ],
+      "initial_state": "idle",
+      "state_variables": {
+        "queue_len": {
+          "type": "Nat",
+          "initial": 0
+        },
+        "busy_cnt": {
+          "type": "Nat",
+          "initial": 0
+        },
+        "blocked_flag": {
+          "type": "Nat",
+          "initial": 0
+        }
+      },
+      "internal_transitions": [
+        {
+          "from": "busy",
+          "to": "waiting",
+          "state_change": "blocked_flag := 1"
+        }
+      ],
+      "external_transitions": [
+        {
+          "from": "idle",
+          "input_port": "in",
+          "to": "busy",
+          "state_change": "busy_cnt := 1"
+        },
+        {
+          "from": "busy",
+          "input_port": "in",
+          "to": "busy",
+          "state_change": "queue_len := queue_len + 1"
+        },
+        {
+          "from": "waiting",
+          "input_port": "in",
+          "to": "waiting",
+          "state_change": "queue_len := queue_len + 1"
+        },
+        {
+          "from": "waiting",
+          "input_port": "release",
+          "to": "busy",
+          "condition": "queue_len > 0",
+          "state_change": "queue_len := queue_len - 1; blocked_flag := 0"
+        },
+        {
+          "from": "waiting",
+          "input_port": "release",
+          "to": "idle",
+          "condition": "queue_len == 0",
+          "state_change": "busy_cnt := 0; blocked_flag := 0"
+        }
+      ],
+      "output_function": [
+        {
+          "state": "busy",
+          "output_port": "out",
+          "value": "job"
+        }
+      ]
+    },
+    {
+      "name": "B",
+      "description": "Single server B with blocking after service: on completion it sends the entity to S3 and waits in phase 'waiting' (the blocked phase) until S3 answers on 'release' (ack in the same instant if Q3 had room, slot message later otherwise)",
+      "inputs": [
+        "in",
+        "release"
+      ],
+      "outputs": [
+        "out"
+      ],
+      "states": [
+        {
+          "name": "idle",
+          "time_advance": "infinity"
+        },
+        {
+          "name": "busy",
+          "time_advance": "service_time_B"
+        },
+        {
+          "name": "waiting",
+          "time_advance": "infinity"
+        }
+      ],
+      "initial_state": "idle",
+      "state_variables": {
+        "queue_len": {
+          "type": "Nat",
+          "initial": 0
+        },
+        "busy_cnt": {
+          "type": "Nat",
+          "initial": 0
+        },
+        "blocked_flag": {
+          "type": "Nat",
+          "initial": 0
+        }
+      },
+      "internal_transitions": [
+        {
+          "from": "busy",
+          "to": "waiting",
+          "state_change": "blocked_flag := 1"
+        }
+      ],
+      "external_transitions": [
+        {
+          "from": "idle",
+          "input_port": "in",
+          "to": "busy",
+          "state_change": "busy_cnt := 1"
+        },
+        {
+          "from": "busy",
+          "input_port": "in",
+          "to": "busy",
+          "state_change": "queue_len := queue_len + 1"
+        },
+        {
+          "from": "waiting",
+          "input_port": "in",
+          "to": "waiting",
+          "state_change": "queue_len := queue_len + 1"
+        },
+        {
+          "from": "waiting",
+          "input_port": "release",
+          "to": "busy",
+          "condition": "queue_len > 0",
+          "state_change": "queue_len := queue_len - 1; blocked_flag := 0"
+        },
+        {
+          "from": "waiting",
+          "input_port": "release",
+          "to": "idle",
+          "condition": "queue_len == 0",
+          "state_change": "busy_cnt := 0; blocked_flag := 0"
+        }
+      ],
+      "output_function": [
+        {
+          "state": "busy",
+          "output_port": "out",
+          "value": "job"
+        }
+      ]
+    },
+    {
+      "name": "S3",
+      "description": "Single server S3 owning the buffer Q3 (queue_len, capacity buffer_capacity, waiting entities only). Accepts on in_A / in_B when there is room (ack in phase 'reply'), else records held_A / held_B. On completion: 'out' to the sink (phase 'freeing'), then the next start frees one slot and addresses it to A (slot_A) if held_A else to B (slot_B). The remaining service time is kept in finish_time across the zero-time reply phase",
+      "inputs": [
+        "in_A",
+        "in_B"
+      ],
+      "outputs": [
+        "out",
+        "ack_A",
+        "ack_B",
+        "slot_A",
+        "slot_B"
+      ],
+      "states": [
+        {
+          "name": "idle",
+          "time_advance": "infinity"
+        },
+        {
+          "name": "busy",
+          "time_advance": "(S3_finish_time - sim_clocktime)"
+        },
+        {
+          "name": "reply",
+          "time_advance": 0
+        },
+        {
+          "name": "freeing",
+          "time_advance": 0
+        }
+      ],
+      "initial_state": "idle",
+      "state_variables": {
+        "queue_len": {
+          "type": "Nat",
+          "initial": 0
+        },
+        "serving": {
+          "type": "Nat",
+          "initial": 0
+        },
+        "held_A": {
+          "type": "Nat",
+          "initial": 0
+        },
+        "held_B": {
+          "type": "Nat",
+          "initial": 0
+        },
+        "reply_to": {
+          "type": "Nat",
+          "initial": 0
+        },
+        "finish_time": {
+          "type": "Real",
+          "initial": 0.0
+        }
+      },
+      "internal_transitions": [
+        {
+          "from": "reply",
+          "to": "busy"
+        },
+        {
+          "from": "busy",
+          "to": "freeing"
+        },
+        {
+          "from": "freeing",
+          "to": "idle",
+          "condition": "queue_len == 0",
+          "state_change": "serving := 0"
+        },
+        {
+          "from": "freeing",
+          "to": "busy",
+          "condition": "queue_len > 0 and held_A == 1",
+          "state_change": "held_A := 0; finish_time := sim_clocktime + service_time_3"
+        },
+        {
+          "from": "freeing",
+          "to": "busy",
+          "condition": "queue_len > 0 and held_A == 0 and held_B == 1",
+          "state_change": "held_B := 0; finish_time := sim_clocktime + service_time_3"
+        },
+        {
+          "from": "freeing",
+          "to": "busy",
+          "condition": "queue_len > 0 and held_A == 0 and held_B == 0",
+          "state_change": "queue_len := queue_len - 1; finish_time := sim_clocktime + service_time_3"
+        }
+      ],
+      "external_transitions": [
+        {
+          "from": "idle",
+          "input_port": "in_A",
+          "to": "reply",
+          "state_change": "serving := 1; finish_time := sim_clocktime + service_time_3; reply_to := 1"
+        },
+        {
+          "from": "idle",
+          "input_port": "in_B",
+          "to": "reply",
+          "state_change": "serving := 1; finish_time := sim_clocktime + service_time_3; reply_to := 2"
+        },
+        {
+          "from": "busy",
+          "input_port": "in_A",
+          "to": "reply",
+          "condition": "queue_len < buffer_capacity",
+          "state_change": "queue_len := queue_len + 1; reply_to := 1"
+        },
+        {
+          "from": "busy",
+          "input_port": "in_A",
+          "to": "busy",
+          "condition": "queue_len >= buffer_capacity",
+          "state_change": "held_A := 1"
+        },
+        {
+          "from": "busy",
+          "input_port": "in_B",
+          "to": "reply",
+          "condition": "queue_len < buffer_capacity",
+          "state_change": "queue_len := queue_len + 1; reply_to := 2"
+        },
+        {
+          "from": "busy",
+          "input_port": "in_B",
+          "to": "busy",
+          "condition": "queue_len >= buffer_capacity",
+          "state_change": "held_B := 1"
+        }
+      ],
+      "output_function": [
+        {
+          "state": "reply",
+          "output_port": "ack_A",
+          "value": "job",
+          "condition": "reply_to == 1"
+        },
+        {
+          "state": "reply",
+          "output_port": "ack_B",
+          "value": "job",
+          "condition": "reply_to == 2"
+        },
+        {
+          "state": "busy",
+          "output_port": "out",
+          "value": "job"
+        },
+        {
+          "state": "freeing",
+          "output_port": "slot_A",
+          "value": "job",
+          "condition": "held_A == 1"
+        },
+        {
+          "state": "freeing",
+          "output_port": "slot_B",
+          "value": "job",
+          "condition": "held_A == 0 and held_B == 1"
+        }
+      ]
+    },
+    {
+      "name": "Sink",
+      "description": "Departure sink",
+      "inputs": [
+        "in"
+      ],
+      "outputs": [],
+      "states": [
+        {
+          "name": "idle",
+          "time_advance": "infinity"
+        }
+      ],
+      "initial_state": "idle",
+      "state_variables": {
+        "departure_count": {
+          "type": "Nat",
+          "initial": 0
+        }
+      },
+      "internal_transitions": [],
+      "external_transitions": [
+        {
+          "from": "idle",
+          "input_port": "in",
+          "to": "idle",
+          "state_change": "departure_count := departure_count + 1"
+        }
+      ],
+      "output_function": []
+    }
+  ],
+  "coupled_model": {
+    "name": "MergeLine",
+    "components": [
+      "Generator",
+      "S1",
+      "A",
+      "B",
+      "S3",
+      "Sink"
+    ],
+    "internal_couplings": [
+      {
+        "from_model": "Generator",
+        "from_port": "out",
+        "to_model": "S1",
+        "to_port": "in"
+      },
+      {
+        "from_model": "S1",
+        "from_port": "to_A",
+        "to_model": "A",
+        "to_port": "in"
+      },
+      {
+        "from_model": "S1",
+        "from_port": "to_B",
+        "to_model": "B",
+        "to_port": "in"
+      },
+      {
+        "from_model": "A",
+        "from_port": "out",
+        "to_model": "S3",
+        "to_port": "in_A"
+      },
+      {
+        "from_model": "B",
+        "from_port": "out",
+        "to_model": "S3",
+        "to_port": "in_B"
+      },
+      {
+        "from_model": "S3",
+        "from_port": "out",
+        "to_model": "Sink",
+        "to_port": "in"
+      },
+      {
+        "from_model": "S3",
+        "from_port": "ack_A",
+        "to_model": "A",
+        "to_port": "release"
+      },
+      {
+        "from_model": "S3",
+        "from_port": "ack_B",
+        "to_model": "B",
+        "to_port": "release"
+      },
+      {
+        "from_model": "S3",
+        "from_port": "slot_A",
+        "to_model": "A",
+        "to_port": "release"
+      },
+      {
+        "from_model": "S3",
+        "from_port": "slot_B",
+        "to_model": "B",
+        "to_port": "release"
+      }
+    ],
+    "external_input_couplings": [],
+    "external_output_couplings": [],
+    "select_priority": [
+      "Generator",
+      "S1",
+      "A",
+      "B",
+      "S3",
+      "Sink"
+    ]
+  },
+  "state_variables": {},
+  "observables": {
+    "queue_count_1": {
+      "name": "queue_count_1",
+      "expression": "S1.queue_len",
+      "description": "Number waiting in Q1"
+    },
+    "server_count_1": {
+      "name": "server_count_1",
+      "expression": "S1.busy_cnt",
+      "description": "S1 busy"
+    },
+    "queue_count_A": {
+      "name": "queue_count_A",
+      "expression": "A.queue_len",
+      "description": "Number waiting in QA"
+    },
+    "server_count_A": {
+      "name": "server_count_A",
+      "expression": "A.busy_cnt",
+      "description": "A busy (blocked counts as busy)"
+    },
+    "queue_count_B": {
+      "name": "queue_count_B",
+      "expression": "B.queue_len",
+      "description": "Number waiting in QB"
+    },
+    "server_count_B": {
+      "name": "server_count_B",
+      "expression": "B.busy_cnt",
+      "description": "B busy (blocked counts as busy)"
+    },
+    "queue_count_3": {
+      "name": "queue_count_3",
+      "expression": "S3.queue_len",
+      "description": "Number waiting in Q3"
+    },
+    "server_count_3": {
+      "name": "server_count_3",
+      "expression": "S3.serving",
+      "description": "S3 busy"
+    },
+    "blocked_A": {
+      "name": "blocked_A",
+      "expression": "A.blocked_flag",
+      "description": "A in its blocked phase"
+    },
+    "blocked_B": {
+      "name": "blocked_B",
+      "expression": "B.blocked_flag",
+      "description": "B in its blocked phase"
+    },
+    "departure_count": {
+      "name": "departure_count",
+      "expression": "Sink.departure_count",
+      "description": "Total departures"
+    }
+  },
+  "statistics": [
+    {
+      "name": "throughput",
+      "type": "count",
+      "expression": "Sink.departure_count",
+      "description": "Total departures"
+    }
+  ],
+  "stopping_condition": "sim_clocktime >= sim_end_time"
+}

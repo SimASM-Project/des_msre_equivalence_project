@@ -2,7 +2,7 @@
 // Event Graph Model: hybrid_2_3_eg
 // =============================================================================
 // Hybrid 2x3-Queue: 2 tandem stations, 3 fork-join branches, feedback p=0.5
-// Generated: 2026-02-24 13:34:48
+// Generated: 2026-10-02 18:44:05
 // Formalism: Event Graph (Schruben 1983)
 // Algorithm: Next-Event Time-Advance (Law 2013)
 
@@ -78,6 +78,7 @@ var feedback_decision: rnd.uniform(0.0, 1.0) as "feedback"
 // Event properties
 dynamic function event_rule(e: Event): Rule
 dynamic function event_scheduled_time(e: Event): Real
+dynamic function event_priority_rank(e: Event): Int
 dynamic function event_parameters(e: Event): List<Any>
 
 // =============================================================================
@@ -141,6 +142,7 @@ rule event_arrive() =
     let scheduled_arrive = new Event
     event_rule(scheduled_arrive) := "event_arrive"
     event_scheduled_time(scheduled_arrive) := sim_clocktime + interarrival_time
+    event_priority_rank(scheduled_arrive) := 0
     event_parameters(scheduled_arrive) := []
     lib.add(future_event_list, scheduled_arrive)
 
@@ -148,6 +150,7 @@ rule event_arrive() =
         let scheduled_start_1 = new Event
         event_rule(scheduled_start_1) := "event_start_1"
         event_scheduled_time(scheduled_start_1) := sim_clocktime
+        event_priority_rank(scheduled_start_1) := 0
         event_parameters(scheduled_start_1) := []
         lib.add(future_event_list, scheduled_start_1)
     endif
@@ -160,7 +163,7 @@ endrule
 // Service start at tandem station 1
 
 rule event_start_1() =
-    // Guard: only start if queue has entities and server available
+    // Guard: queue_count_1 > 0 and server_count_1 < service_capacity
     if queue_count_1 > 0 and server_count_1 < service_capacity then
         // State transition: queue_count_1 := queue_count_1 - 1; server_count_1 := server_count_1 + 1
         queue_count_1 := queue_count_1 - 1
@@ -170,6 +173,7 @@ rule event_start_1() =
         let scheduled_finish_1 = new Event
         event_rule(scheduled_finish_1) := "event_finish_1"
         event_scheduled_time(scheduled_finish_1) := sim_clocktime + service_time_1
+        event_priority_rank(scheduled_finish_1) := 0
         event_parameters(scheduled_finish_1) := []
         lib.add(future_event_list, scheduled_finish_1)
 
@@ -178,11 +182,12 @@ rule event_start_1() =
             let scheduled_start_1 = new Event
             event_rule(scheduled_start_1) := "event_start_1"
             event_scheduled_time(scheduled_start_1) := sim_clocktime
+            event_priority_rank(scheduled_start_1) := 0
             event_parameters(scheduled_start_1) := []
             lib.add(future_event_list, scheduled_start_1)
         endif
-    endif
 
+    endif
 endrule
 
 // -----------------------------------------------------------------------------
@@ -200,6 +205,7 @@ rule event_finish_1() =
         let scheduled_start_1 = new Event
         event_rule(scheduled_start_1) := "event_start_1"
         event_scheduled_time(scheduled_start_1) := sim_clocktime
+        event_priority_rank(scheduled_start_1) := 0
         event_parameters(scheduled_start_1) := []
         lib.add(future_event_list, scheduled_start_1)
     endif
@@ -208,6 +214,7 @@ rule event_finish_1() =
         let scheduled_start_2 = new Event
         event_rule(scheduled_start_2) := "event_start_2"
         event_scheduled_time(scheduled_start_2) := sim_clocktime
+        event_priority_rank(scheduled_start_2) := 0
         event_parameters(scheduled_start_2) := []
         lib.add(future_event_list, scheduled_start_2)
     endif
@@ -220,7 +227,7 @@ endrule
 // Service start at tandem station 2
 
 rule event_start_2() =
-    // Guard: only start if queue has entities and server available
+    // Guard: queue_count_2 > 0 and server_count_2 < service_capacity
     if queue_count_2 > 0 and server_count_2 < service_capacity then
         // State transition: queue_count_2 := queue_count_2 - 1; server_count_2 := server_count_2 + 1
         queue_count_2 := queue_count_2 - 1
@@ -230,6 +237,7 @@ rule event_start_2() =
         let scheduled_finish_2 = new Event
         event_rule(scheduled_finish_2) := "event_finish_2"
         event_scheduled_time(scheduled_finish_2) := sim_clocktime + service_time_2
+        event_priority_rank(scheduled_finish_2) := 0
         event_parameters(scheduled_finish_2) := []
         lib.add(future_event_list, scheduled_finish_2)
 
@@ -238,32 +246,38 @@ rule event_start_2() =
             let scheduled_start_2 = new Event
             event_rule(scheduled_start_2) := "event_start_2"
             event_scheduled_time(scheduled_start_2) := sim_clocktime
+            event_priority_rank(scheduled_start_2) := 0
             event_parameters(scheduled_start_2) := []
             lib.add(future_event_list, scheduled_start_2)
         endif
-    endif
 
+    endif
 endrule
 
+// -----------------------------------------------------------------------------
+// Finish_2 Event - f_Finish_2
 // -----------------------------------------------------------------------------
 // Service completion at tandem station 2 (last tandem station)
 
 rule event_finish_2() =
+    // State transition: server_count_2 := server_count_2 - 1
     server_count_2 := server_count_2 - 1
 
-    // Schedule start_2 BEFORE fork (ACD: Serve_2 starts between Fork begin/end)
+    // Process scheduling edges E_s(G)
     if queue_count_2 > 0 and server_count_2 < service_capacity then
         let scheduled_start_2 = new Event
         event_rule(scheduled_start_2) := "event_start_2"
         event_scheduled_time(scheduled_start_2) := sim_clocktime
+        event_priority_rank(scheduled_start_2) := 0
         event_parameters(scheduled_start_2) := []
         lib.add(future_event_list, scheduled_start_2)
     endif
 
-    // Schedule fork AFTER start_2 (ACD Fork at_end fires after Serve starts)
+    // Schedule fork AFTER start (ACD Fork at_end fires after Serve starts)
     let scheduled_fork = new Event
     event_rule(scheduled_fork) := "event_fork"
     event_scheduled_time(scheduled_fork) := sim_clocktime
+    event_priority_rank(scheduled_fork) := 0
     event_parameters(scheduled_fork) := []
     lib.add(future_event_list, scheduled_fork)
 
@@ -272,17 +286,20 @@ endrule
 // -----------------------------------------------------------------------------
 // Fork Event - f_Fork
 // -----------------------------------------------------------------------------
-// Distribute entity to all branches (0-delay, ACD Fork priority 2)
+// Fork: distribute load to all branches (0-delay, ACD Fork priority 2)
 
 rule event_fork() =
+    // State transition: branch_queue_1 := branch_queue_1 + 1; branch_queue_2 := branch_queue_2 + 1; branch_queue_3 := branch_queue_3 + 1
     branch_queue_1 := branch_queue_1 + 1
     branch_queue_2 := branch_queue_2 + 1
     branch_queue_3 := branch_queue_3 + 1
 
+    // Process scheduling edges E_s(G)
     if branch_queue_1 > 0 and branch_server_1 < service_capacity then
         let scheduled_branch__start_1 = new Event
         event_rule(scheduled_branch__start_1) := "event_branch__start_1"
         event_scheduled_time(scheduled_branch__start_1) := sim_clocktime
+        event_priority_rank(scheduled_branch__start_1) := 0
         event_parameters(scheduled_branch__start_1) := []
         lib.add(future_event_list, scheduled_branch__start_1)
     endif
@@ -291,6 +308,7 @@ rule event_fork() =
         let scheduled_branch__start_2 = new Event
         event_rule(scheduled_branch__start_2) := "event_branch__start_2"
         event_scheduled_time(scheduled_branch__start_2) := sim_clocktime
+        event_priority_rank(scheduled_branch__start_2) := 0
         event_parameters(scheduled_branch__start_2) := []
         lib.add(future_event_list, scheduled_branch__start_2)
     endif
@@ -299,12 +317,12 @@ rule event_fork() =
         let scheduled_branch__start_3 = new Event
         event_rule(scheduled_branch__start_3) := "event_branch__start_3"
         event_scheduled_time(scheduled_branch__start_3) := sim_clocktime
+        event_priority_rank(scheduled_branch__start_3) := 0
         event_parameters(scheduled_branch__start_3) := []
         lib.add(future_event_list, scheduled_branch__start_3)
     endif
 
 endrule
-
 
 // -----------------------------------------------------------------------------
 // Branch_Start_1 Event - f_Branch_Start_1
@@ -312,7 +330,7 @@ endrule
 // Service start at branch 1
 
 rule event_branch__start_1() =
-    // Guard: only start if queue has entities and server available
+    // Guard: branch_queue_1 > 0 and branch_server_1 < service_capacity
     if branch_queue_1 > 0 and branch_server_1 < service_capacity then
         // State transition: branch_queue_1 := branch_queue_1 - 1; branch_server_1 := branch_server_1 + 1
         branch_queue_1 := branch_queue_1 - 1
@@ -322,6 +340,7 @@ rule event_branch__start_1() =
         let scheduled_branch__finish_1 = new Event
         event_rule(scheduled_branch__finish_1) := "event_branch__finish_1"
         event_scheduled_time(scheduled_branch__finish_1) := sim_clocktime + branch_service_time_1
+        event_priority_rank(scheduled_branch__finish_1) := 0
         event_parameters(scheduled_branch__finish_1) := []
         lib.add(future_event_list, scheduled_branch__finish_1)
 
@@ -330,11 +349,12 @@ rule event_branch__start_1() =
             let scheduled_branch__start_1 = new Event
             event_rule(scheduled_branch__start_1) := "event_branch__start_1"
             event_scheduled_time(scheduled_branch__start_1) := sim_clocktime
+            event_priority_rank(scheduled_branch__start_1) := 0
             event_parameters(scheduled_branch__start_1) := []
             lib.add(future_event_list, scheduled_branch__start_1)
         endif
-    endif
 
+    endif
 endrule
 
 // -----------------------------------------------------------------------------
@@ -347,10 +367,12 @@ rule event_branch__finish_1() =
     branch_server_1 := branch_server_1 - 1
     part_1_num := part_1_num + 1
 
+    // Process scheduling edges E_s(G)
     // Schedule join ONLY (ACD Join priority 0); branch_start handled by join
     let scheduled_join = new Event
     event_rule(scheduled_join) := "event_join"
     event_scheduled_time(scheduled_join) := sim_clocktime
+    event_priority_rank(scheduled_join) := 0
     event_parameters(scheduled_join) := []
     lib.add(future_event_list, scheduled_join)
 
@@ -362,7 +384,7 @@ endrule
 // Service start at branch 2
 
 rule event_branch__start_2() =
-    // Guard: only start if queue has entities and server available
+    // Guard: branch_queue_2 > 0 and branch_server_2 < service_capacity
     if branch_queue_2 > 0 and branch_server_2 < service_capacity then
         // State transition: branch_queue_2 := branch_queue_2 - 1; branch_server_2 := branch_server_2 + 1
         branch_queue_2 := branch_queue_2 - 1
@@ -372,6 +394,7 @@ rule event_branch__start_2() =
         let scheduled_branch__finish_2 = new Event
         event_rule(scheduled_branch__finish_2) := "event_branch__finish_2"
         event_scheduled_time(scheduled_branch__finish_2) := sim_clocktime + branch_service_time_2
+        event_priority_rank(scheduled_branch__finish_2) := 0
         event_parameters(scheduled_branch__finish_2) := []
         lib.add(future_event_list, scheduled_branch__finish_2)
 
@@ -380,11 +403,12 @@ rule event_branch__start_2() =
             let scheduled_branch__start_2 = new Event
             event_rule(scheduled_branch__start_2) := "event_branch__start_2"
             event_scheduled_time(scheduled_branch__start_2) := sim_clocktime
+            event_priority_rank(scheduled_branch__start_2) := 0
             event_parameters(scheduled_branch__start_2) := []
             lib.add(future_event_list, scheduled_branch__start_2)
         endif
-    endif
 
+    endif
 endrule
 
 // -----------------------------------------------------------------------------
@@ -397,10 +421,12 @@ rule event_branch__finish_2() =
     branch_server_2 := branch_server_2 - 1
     part_2_num := part_2_num + 1
 
+    // Process scheduling edges E_s(G)
     // Schedule join ONLY (ACD Join priority 0); branch_start handled by join
     let scheduled_join = new Event
     event_rule(scheduled_join) := "event_join"
     event_scheduled_time(scheduled_join) := sim_clocktime
+    event_priority_rank(scheduled_join) := 0
     event_parameters(scheduled_join) := []
     lib.add(future_event_list, scheduled_join)
 
@@ -412,7 +438,7 @@ endrule
 // Service start at branch 3
 
 rule event_branch__start_3() =
-    // Guard: only start if queue has entities and server available
+    // Guard: branch_queue_3 > 0 and branch_server_3 < service_capacity
     if branch_queue_3 > 0 and branch_server_3 < service_capacity then
         // State transition: branch_queue_3 := branch_queue_3 - 1; branch_server_3 := branch_server_3 + 1
         branch_queue_3 := branch_queue_3 - 1
@@ -422,6 +448,7 @@ rule event_branch__start_3() =
         let scheduled_branch__finish_3 = new Event
         event_rule(scheduled_branch__finish_3) := "event_branch__finish_3"
         event_scheduled_time(scheduled_branch__finish_3) := sim_clocktime + branch_service_time_3
+        event_priority_rank(scheduled_branch__finish_3) := 0
         event_parameters(scheduled_branch__finish_3) := []
         lib.add(future_event_list, scheduled_branch__finish_3)
 
@@ -430,11 +457,12 @@ rule event_branch__start_3() =
             let scheduled_branch__start_3 = new Event
             event_rule(scheduled_branch__start_3) := "event_branch__start_3"
             event_scheduled_time(scheduled_branch__start_3) := sim_clocktime
+            event_priority_rank(scheduled_branch__start_3) := 0
             event_parameters(scheduled_branch__start_3) := []
             lib.add(future_event_list, scheduled_branch__start_3)
         endif
-    endif
 
+    endif
 endrule
 
 // -----------------------------------------------------------------------------
@@ -447,35 +475,39 @@ rule event_branch__finish_3() =
     branch_server_3 := branch_server_3 - 1
     part_3_num := part_3_num + 1
 
+    // Process scheduling edges E_s(G)
     // Schedule join ONLY (ACD Join priority 0); branch_start handled by join
     let scheduled_join = new Event
     event_rule(scheduled_join) := "event_join"
     event_scheduled_time(scheduled_join) := sim_clocktime
+    event_priority_rank(scheduled_join) := 0
     event_parameters(scheduled_join) := []
     lib.add(future_event_list, scheduled_join)
 
 endrule
 
 // -----------------------------------------------------------------------------
-// Join Event - f_Join (begin phase: consume parts, schedule intermediaries)
+// Join Event - f_Join
 // -----------------------------------------------------------------------------
-// ACD Join is 0-delay: between begin and end, Branch_Serve and Serve can start.
-// Split into join (begin) and join_end (route) to match ACD scanning.
+// Join begin (2-phase): consume one part from each branch, schedule intermediaries
 
 rule event_join() =
+    // Pre-state bindings
     let join_ok = part_1_num >= 1 and part_2_num >= 1 and part_3_num >= 1
 
+    // Conditional state transition: part_1_num := part_1_num - 1; part_2_num := part_2_num - 1; part_3_num := part_3_num - 1
     if join_ok then
         part_1_num := part_1_num - 1
         part_2_num := part_2_num - 1
         part_3_num := part_3_num - 1
     endif
 
-    // Schedule branch_starts (ACD Branch_Serve priority 1, fires between begin/end)
+    // Process scheduling edges E_s(G)
     if branch_queue_1 > 0 and branch_server_1 < service_capacity then
         let scheduled_branch__start_1 = new Event
         event_rule(scheduled_branch__start_1) := "event_branch__start_1"
         event_scheduled_time(scheduled_branch__start_1) := sim_clocktime
+        event_priority_rank(scheduled_branch__start_1) := 0
         event_parameters(scheduled_branch__start_1) := []
         lib.add(future_event_list, scheduled_branch__start_1)
     endif
@@ -484,6 +516,7 @@ rule event_join() =
         let scheduled_branch__start_2 = new Event
         event_rule(scheduled_branch__start_2) := "event_branch__start_2"
         event_scheduled_time(scheduled_branch__start_2) := sim_clocktime
+        event_priority_rank(scheduled_branch__start_2) := 0
         event_parameters(scheduled_branch__start_2) := []
         lib.add(future_event_list, scheduled_branch__start_2)
     endif
@@ -492,15 +525,16 @@ rule event_join() =
         let scheduled_branch__start_3 = new Event
         event_rule(scheduled_branch__start_3) := "event_branch__start_3"
         event_scheduled_time(scheduled_branch__start_3) := sim_clocktime
+        event_priority_rank(scheduled_branch__start_3) := 0
         event_parameters(scheduled_branch__start_3) := []
         lib.add(future_event_list, scheduled_branch__start_3)
     endif
 
-    // Schedule serve_starts (ACD Serve priority 3, fires between begin/end)
     if queue_count_1 > 0 and server_count_1 < service_capacity then
         let scheduled_start_1 = new Event
         event_rule(scheduled_start_1) := "event_start_1"
         event_scheduled_time(scheduled_start_1) := sim_clocktime
+        event_priority_rank(scheduled_start_1) := 0
         event_parameters(scheduled_start_1) := []
         lib.add(future_event_list, scheduled_start_1)
     endif
@@ -509,6 +543,7 @@ rule event_join() =
         let scheduled_start_2 = new Event
         event_rule(scheduled_start_2) := "event_start_2"
         event_scheduled_time(scheduled_start_2) := sim_clocktime
+        event_priority_rank(scheduled_start_2) := 0
         event_parameters(scheduled_start_2) := []
         lib.add(future_event_list, scheduled_start_2)
     endif
@@ -518,6 +553,7 @@ rule event_join() =
         let scheduled_join_end = new Event
         event_rule(scheduled_join_end) := "event_join_end"
         event_scheduled_time(scheduled_join_end) := sim_clocktime
+        event_priority_rank(scheduled_join_end) := 0
         event_parameters(scheduled_join_end) := []
         lib.add(future_event_list, scheduled_join_end)
     endif
@@ -525,23 +561,30 @@ rule event_join() =
 endrule
 
 // -----------------------------------------------------------------------------
-// Join End Event - f_Join_End (route entity: feedback or depart)
+// JoinEnd Event - f_JoinEnd
 // -----------------------------------------------------------------------------
+// Join end (2-phase): route joined entity (feedback or depart), cascade next join
 
 rule event_join_end() =
+    // Pre-state bindings
     let fb_rand = feedback_decision
+
+    // Conditional state transition: queue_count_1 := queue_count_1 + 1
     if fb_rand < feedback_prob then
         queue_count_1 := queue_count_1 + 1
     endif
+    // Conditional state transition: departure_count := departure_count + 1
     if fb_rand >= feedback_prob then
         departure_count := departure_count + 1
     endif
 
+    // Process scheduling edges E_s(G)
     // Cascade: schedule another join if more parts available
     if part_1_num >= 1 and part_2_num >= 1 and part_3_num >= 1 then
         let scheduled_join = new Event
         event_rule(scheduled_join) := "event_join"
         event_scheduled_time(scheduled_join) := sim_clocktime
+        event_priority_rank(scheduled_join) := 0
         event_parameters(scheduled_join) := []
         lib.add(future_event_list, scheduled_join)
     endif
@@ -551,6 +594,7 @@ rule event_join_end() =
         let scheduled_start_1 = new Event
         event_rule(scheduled_start_1) := "event_start_1"
         event_scheduled_time(scheduled_start_1) := sim_clocktime
+        event_priority_rank(scheduled_start_1) := 0
         event_parameters(scheduled_start_1) := []
         lib.add(future_event_list, scheduled_start_1)
     endif
@@ -571,6 +615,7 @@ rule initialisation_routine() =
     let init_event_0 = new Event
     event_rule(init_event_0) := "event_arrive"
     event_scheduled_time(init_event_0) := sim_clocktime + interarrival_time
+    event_priority_rank(init_event_0) := 0
     event_parameters(init_event_0) := []
     lib.add(future_event_list, init_event_0)
 
@@ -582,8 +627,8 @@ endrule
 // Pop earliest event from FEL, advance clock to event time
 
 rule timing_routine() =
-    // Sort FEL by (scheduled_time, -priority)
-    lib.sort(future_event_list, "event_scheduled_time")
+    // Sort FEL by (scheduled_time, -priority): earliest first, then highest priority, ties by insertion order
+    lib.sort(future_event_list, "event_scheduled_time", "event_priority_rank")
 
     if lib.length(future_event_list) > 0 then
         // Remove next event from FEL

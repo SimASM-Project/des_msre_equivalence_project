@@ -2,7 +2,7 @@
 // Event Graph Model: feedback_1_eg
 // =============================================================================
 // Feedback 1-Queue using Event Graph formalism - 1 station in tandem with 50% feedback
-// Generated: 2026-02-02 16:23:56
+// Generated: 2026-10-02 18:44:05
 // Formalism: Event Graph (Schruben 1983)
 // Algorithm: Next-Event Time-Advance (Law 2013)
 
@@ -63,6 +63,7 @@ var feedback_decision: rnd.uniform(0.0, 1.0) as "feedback"
 // Event properties
 dynamic function event_rule(e: Event): Rule
 dynamic function event_scheduled_time(e: Event): Real
+dynamic function event_priority_rank(e: Event): Int
 dynamic function event_parameters(e: Event): List<Any>
 
 // =============================================================================
@@ -102,6 +103,7 @@ rule event_arrive() =
     let scheduled_arrive = new Event
     event_rule(scheduled_arrive) := "event_arrive"
     event_scheduled_time(scheduled_arrive) := sim_clocktime + interarrival_time
+    event_priority_rank(scheduled_arrive) := 0
     event_parameters(scheduled_arrive) := []
     lib.add(future_event_list, scheduled_arrive)
 
@@ -109,6 +111,7 @@ rule event_arrive() =
         let scheduled_start_1 = new Event
         event_rule(scheduled_start_1) := "event_start_1"
         event_scheduled_time(scheduled_start_1) := sim_clocktime
+        event_priority_rank(scheduled_start_1) := 0
         event_parameters(scheduled_start_1) := []
         lib.add(future_event_list, scheduled_start_1)
     endif
@@ -129,6 +132,7 @@ rule event_start_1() =
     let scheduled_finish_1 = new Event
     event_rule(scheduled_finish_1) := "event_finish_1"
     event_scheduled_time(scheduled_finish_1) := sim_clocktime + service_time_1
+    event_priority_rank(scheduled_finish_1) := 0
     event_parameters(scheduled_finish_1) := []
     lib.add(future_event_list, scheduled_finish_1)
 
@@ -137,6 +141,7 @@ rule event_start_1() =
         let scheduled_start_1 = new Event
         event_rule(scheduled_start_1) := "event_start_1"
         event_scheduled_time(scheduled_start_1) := sim_clocktime
+        event_priority_rank(scheduled_start_1) := 0
         event_parameters(scheduled_start_1) := []
         lib.add(future_event_list, scheduled_start_1)
     endif
@@ -146,26 +151,31 @@ endrule
 // -----------------------------------------------------------------------------
 // Finish_1 Event - f_Finish_1
 // -----------------------------------------------------------------------------
-// Service completion at station 1
+// Service completion at station 1 with routing decision (feedback or depart)
 
 rule event_finish_1() =
     // State transition: server_count_1 := server_count_1 - 1
     server_count_1 := server_count_1 - 1
 
-    // Routing decision (merged from attempt_to_depart/depart)
+    // Pre-state bindings
     let fb_rand = feedback_decision
+
+    // Conditional state transition: queue_count_1 := queue_count_1 + 1
     if fb_rand < feedback_prob then
         queue_count_1 := queue_count_1 + 1
     endif
+    // Conditional state transition: departure_count := departure_count + 1
     if fb_rand >= feedback_prob then
         departure_count := departure_count + 1
     endif
 
-    // Schedule start if queue has entities and server available
+    // Process scheduling edges E_s(G)
+    // Schedule start at station 1 for existing queue entities
     if queue_count_1 > 0 and server_count_1 < service_capacity then
         let scheduled_start_1 = new Event
         event_rule(scheduled_start_1) := "event_start_1"
         event_scheduled_time(scheduled_start_1) := sim_clocktime
+        event_priority_rank(scheduled_start_1) := 0
         event_parameters(scheduled_start_1) := []
         lib.add(future_event_list, scheduled_start_1)
     endif
@@ -186,6 +196,7 @@ rule initialisation_routine() =
     let init_event_0 = new Event
     event_rule(init_event_0) := "event_arrive"
     event_scheduled_time(init_event_0) := sim_clocktime + interarrival_time
+    event_priority_rank(init_event_0) := 0
     event_parameters(init_event_0) := []
     lib.add(future_event_list, init_event_0)
 
@@ -197,8 +208,8 @@ endrule
 // Pop earliest event from FEL, advance clock to event time
 
 rule timing_routine() =
-    // Sort FEL by (scheduled_time, -priority)
-    lib.sort(future_event_list, "event_scheduled_time")
+    // Sort FEL by (scheduled_time, -priority): earliest first, then highest priority, ties by insertion order
+    lib.sort(future_event_list, "event_scheduled_time", "event_priority_rank")
 
     if lib.length(future_event_list) > 0 then
         // Remove next event from FEL

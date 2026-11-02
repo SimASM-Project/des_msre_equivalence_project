@@ -226,8 +226,8 @@
         }
       ],
       "description": "Service start at tandem station 1",
-      "state_change": "queue_count_1 := queue_count_1 - 1; server_count_1 := server_count_1 + 1",
-      "guard": "queue_count_1 > 0 and server_count_1 < service_capacity"
+      "guard": "queue_count_1 > 0 and server_count_1 < service_capacity",
+      "state_change": "queue_count_1 := queue_count_1 - 1; server_count_1 := server_count_1 + 1"
     },
     {
       "name": "Finish_1",
@@ -247,8 +247,8 @@
         }
       ],
       "description": "Service start at tandem station 2",
-      "state_change": "queue_count_2 := queue_count_2 - 1; server_count_2 := server_count_2 + 1",
-      "guard": "queue_count_2 > 0 and server_count_2 < service_capacity"
+      "guard": "queue_count_2 > 0 and server_count_2 < service_capacity",
+      "state_change": "queue_count_2 := queue_count_2 - 1; server_count_2 := server_count_2 + 1"
     },
     {
       "name": "Finish_2",
@@ -268,8 +268,8 @@
         }
       ],
       "description": "Service start at tandem station 3",
-      "state_change": "queue_count_3 := queue_count_3 - 1; server_count_3 := server_count_3 + 1",
-      "guard": "queue_count_3 > 0 and server_count_3 < service_capacity"
+      "guard": "queue_count_3 > 0 and server_count_3 < service_capacity",
+      "state_change": "queue_count_3 := queue_count_3 - 1; server_count_3 := server_count_3 + 1"
     },
     {
       "name": "Finish_3",
@@ -278,12 +278,12 @@
           "load": "Load"
         }
       ],
-      "description": "Service completion at tandem station 3",
+      "description": "Service completion at tandem station 3 (last tandem station)",
       "state_change": "server_count_3 := server_count_3 - 1"
     },
     {
       "name": "Fork",
-      "description": "Fork: distribute load to all branches",
+      "description": "Fork: distribute load to all branches (0-delay, ACD Fork priority 2)",
       "state_change": "branch_queue_1 := branch_queue_1 + 1; branch_queue_2 := branch_queue_2 + 1; branch_queue_3 := branch_queue_3 + 1; branch_queue_4 := branch_queue_4 + 1"
     },
     {
@@ -294,8 +294,8 @@
         }
       ],
       "description": "Service start at branch 1",
-      "state_change": "branch_queue_1 := branch_queue_1 - 1; branch_server_1 := branch_server_1 + 1",
-      "guard": "branch_queue_1 > 0 and branch_server_1 < service_capacity"
+      "guard": "branch_queue_1 > 0 and branch_server_1 < service_capacity",
+      "state_change": "branch_queue_1 := branch_queue_1 - 1; branch_server_1 := branch_server_1 + 1"
     },
     {
       "name": "Branch_Finish_1",
@@ -315,8 +315,8 @@
         }
       ],
       "description": "Service start at branch 2",
-      "state_change": "branch_queue_2 := branch_queue_2 - 1; branch_server_2 := branch_server_2 + 1",
-      "guard": "branch_queue_2 > 0 and branch_server_2 < service_capacity"
+      "guard": "branch_queue_2 > 0 and branch_server_2 < service_capacity",
+      "state_change": "branch_queue_2 := branch_queue_2 - 1; branch_server_2 := branch_server_2 + 1"
     },
     {
       "name": "Branch_Finish_2",
@@ -336,8 +336,8 @@
         }
       ],
       "description": "Service start at branch 3",
-      "state_change": "branch_queue_3 := branch_queue_3 - 1; branch_server_3 := branch_server_3 + 1",
-      "guard": "branch_queue_3 > 0 and branch_server_3 < service_capacity"
+      "guard": "branch_queue_3 > 0 and branch_server_3 < service_capacity",
+      "state_change": "branch_queue_3 := branch_queue_3 - 1; branch_server_3 := branch_server_3 + 1"
     },
     {
       "name": "Branch_Finish_3",
@@ -357,8 +357,8 @@
         }
       ],
       "description": "Service start at branch 4",
-      "state_change": "branch_queue_4 := branch_queue_4 - 1; branch_server_4 := branch_server_4 + 1",
-      "guard": "branch_queue_4 > 0 and branch_server_4 < service_capacity"
+      "guard": "branch_queue_4 > 0 and branch_server_4 < service_capacity",
+      "state_change": "branch_queue_4 := branch_queue_4 - 1; branch_server_4 := branch_server_4 + 1"
     },
     {
       "name": "Branch_Finish_4",
@@ -372,19 +372,35 @@
     },
     {
       "name": "Join",
-      "description": "Join begin (2-phase): consume one part from each branch",
-      "state_change": "part_1_num := part_1_num - 1; part_2_num := part_2_num - 1; part_3_num := part_3_num - 1; part_4_num := part_4_num - 1",
-      "guard": "part_1_num >= 1 and part_2_num >= 1 and part_3_num >= 1 and part_4_num >= 1"
+      "description": "Join begin (2-phase): consume one part from each branch, schedule intermediaries",
+      "state_change": "",
+      "let": [
+        "join_ok = part_1_num >= 1 and part_2_num >= 1 and part_3_num >= 1 and part_4_num >= 1"
+      ],
+      "conditional_changes": [
+        {
+          "condition": "join_ok",
+          "state_change": "part_1_num := part_1_num - 1; part_2_num := part_2_num - 1; part_3_num := part_3_num - 1; part_4_num := part_4_num - 1"
+        }
+      ]
     },
     {
-      "name": "Join_End",
+      "name": "JoinEnd",
       "description": "Join end (2-phase): route joined entity (feedback or depart), cascade next join",
-      "state_change": ""
-    },
-    {
-      "name": "Depart",
-      "description": "Customer departs the system",
-      "state_change": "departure_count := departure_count + 1"
+      "state_change": "",
+      "let": [
+        "fb_rand = feedback_decision"
+      ],
+      "conditional_changes": [
+        {
+          "condition": "fb_rand < feedback_prob",
+          "state_change": "queue_count_1 := queue_count_1 + 1"
+        },
+        {
+          "condition": "fb_rand >= feedback_prob",
+          "state_change": "departure_count := departure_count + 1"
+        }
+      ]
     }
   ],
   "scheduling_edges": [
@@ -414,6 +430,17 @@
       "parameters": [
         "load"
       ]
+    },
+    {
+      "from": "Start_1",
+      "to": "Start_1",
+      "delay": 0,
+      "condition": "queue_count_1 > 0 and server_count_1 < service_capacity",
+      "priority": 0,
+      "parameters": [
+        "next_load"
+      ],
+      "description": "Cascade: start next queued entity if server available"
     },
     {
       "from": "Finish_1",
@@ -446,6 +473,17 @@
       ]
     },
     {
+      "from": "Start_2",
+      "to": "Start_2",
+      "delay": 0,
+      "condition": "queue_count_2 > 0 and server_count_2 < service_capacity",
+      "priority": 0,
+      "parameters": [
+        "next_load"
+      ],
+      "description": "Cascade: start next queued entity if server available"
+    },
+    {
       "from": "Finish_2",
       "to": "Start_2",
       "delay": 0,
@@ -476,6 +514,17 @@
       ]
     },
     {
+      "from": "Start_3",
+      "to": "Start_3",
+      "delay": 0,
+      "condition": "queue_count_3 > 0 and server_count_3 < service_capacity",
+      "priority": 0,
+      "parameters": [
+        "next_load"
+      ],
+      "description": "Cascade: start next queued entity if server available"
+    },
+    {
       "from": "Finish_3",
       "to": "Start_3",
       "delay": 0,
@@ -490,7 +539,8 @@
       "to": "Fork",
       "delay": 0,
       "condition": "true",
-      "priority": 0
+      "priority": 0,
+      "description": "Schedule fork AFTER start (ACD Fork at_end fires after Serve starts)"
     },
     {
       "from": "Fork",
@@ -543,21 +593,23 @@
       ]
     },
     {
-      "from": "Branch_Finish_1",
+      "from": "Branch_Start_1",
       "to": "Branch_Start_1",
       "delay": 0,
       "condition": "branch_queue_1 > 0 and branch_server_1 < service_capacity",
       "priority": 0,
       "parameters": [
         "next_load"
-      ]
+      ],
+      "description": "Cascade: start next queued entity if server available"
     },
     {
       "from": "Branch_Finish_1",
       "to": "Join",
       "delay": 0,
       "condition": "true",
-      "priority": 0
+      "priority": 0,
+      "description": "Schedule join ONLY (ACD Join priority 0); branch_start handled by join"
     },
     {
       "from": "Branch_Start_2",
@@ -570,21 +622,23 @@
       ]
     },
     {
-      "from": "Branch_Finish_2",
+      "from": "Branch_Start_2",
       "to": "Branch_Start_2",
       "delay": 0,
       "condition": "branch_queue_2 > 0 and branch_server_2 < service_capacity",
       "priority": 0,
       "parameters": [
         "next_load"
-      ]
+      ],
+      "description": "Cascade: start next queued entity if server available"
     },
     {
       "from": "Branch_Finish_2",
       "to": "Join",
       "delay": 0,
       "condition": "true",
-      "priority": 0
+      "priority": 0,
+      "description": "Schedule join ONLY (ACD Join priority 0); branch_start handled by join"
     },
     {
       "from": "Branch_Start_3",
@@ -597,21 +651,23 @@
       ]
     },
     {
-      "from": "Branch_Finish_3",
+      "from": "Branch_Start_3",
       "to": "Branch_Start_3",
       "delay": 0,
       "condition": "branch_queue_3 > 0 and branch_server_3 < service_capacity",
       "priority": 0,
       "parameters": [
         "next_load"
-      ]
+      ],
+      "description": "Cascade: start next queued entity if server available"
     },
     {
       "from": "Branch_Finish_3",
       "to": "Join",
       "delay": 0,
       "condition": "true",
-      "priority": 0
+      "priority": 0,
+      "description": "Schedule join ONLY (ACD Join priority 0); branch_start handled by join"
     },
     {
       "from": "Branch_Start_4",
@@ -624,7 +680,56 @@
       ]
     },
     {
+      "from": "Branch_Start_4",
+      "to": "Branch_Start_4",
+      "delay": 0,
+      "condition": "branch_queue_4 > 0 and branch_server_4 < service_capacity",
+      "priority": 0,
+      "parameters": [
+        "next_load"
+      ],
+      "description": "Cascade: start next queued entity if server available"
+    },
+    {
       "from": "Branch_Finish_4",
+      "to": "Join",
+      "delay": 0,
+      "condition": "true",
+      "priority": 0,
+      "description": "Schedule join ONLY (ACD Join priority 0); branch_start handled by join"
+    },
+    {
+      "from": "Join",
+      "to": "Branch_Start_1",
+      "delay": 0,
+      "condition": "branch_queue_1 > 0 and branch_server_1 < service_capacity",
+      "priority": 0,
+      "parameters": [
+        "next_load"
+      ]
+    },
+    {
+      "from": "Join",
+      "to": "Branch_Start_2",
+      "delay": 0,
+      "condition": "branch_queue_2 > 0 and branch_server_2 < service_capacity",
+      "priority": 0,
+      "parameters": [
+        "next_load"
+      ]
+    },
+    {
+      "from": "Join",
+      "to": "Branch_Start_3",
+      "delay": 0,
+      "condition": "branch_queue_3 > 0 and branch_server_3 < service_capacity",
+      "priority": 0,
+      "parameters": [
+        "next_load"
+      ]
+    },
+    {
+      "from": "Join",
       "to": "Branch_Start_4",
       "delay": 0,
       "condition": "branch_queue_4 > 0 and branch_server_4 < service_capacity",
@@ -634,110 +739,61 @@
       ]
     },
     {
-      "from": "Branch_Finish_4",
+      "from": "Join",
+      "to": "Start_1",
+      "delay": 0,
+      "condition": "queue_count_1 > 0 and server_count_1 < service_capacity",
+      "priority": 0,
+      "parameters": [
+        "next_load"
+      ]
+    },
+    {
+      "from": "Join",
+      "to": "Start_2",
+      "delay": 0,
+      "condition": "queue_count_2 > 0 and server_count_2 < service_capacity",
+      "priority": 0,
+      "parameters": [
+        "next_load"
+      ]
+    },
+    {
+      "from": "Join",
+      "to": "Start_3",
+      "delay": 0,
+      "condition": "queue_count_3 > 0 and server_count_3 < service_capacity",
+      "priority": 0,
+      "parameters": [
+        "next_load"
+      ]
+    },
+    {
+      "from": "Join",
+      "to": "JoinEnd",
+      "delay": 0,
+      "condition": "join_ok",
+      "priority": 0,
+      "description": "Schedule join_end LAST (ACD Join at_end fires after scanning completes)"
+    },
+    {
+      "from": "JoinEnd",
       "to": "Join",
       "delay": 0,
-      "condition": "true",
-      "priority": 0
-    },
-    {
-      "from": "Branch_Start_1",
-      "to": "Branch_Start_1",
-      "delay": 0,
-      "condition": "branch_queue_1 > 0 and branch_server_1 < service_capacity",
+      "condition": "part_1_num >= 1 and part_2_num >= 1 and part_3_num >= 1 and part_4_num >= 1",
       "priority": 0,
-      "parameters": [
-        "load"
-      ]
+      "description": "Cascade: schedule another join if more parts available"
     },
     {
-      "from": "Branch_Start_2",
-      "to": "Branch_Start_2",
-      "delay": 0,
-      "condition": "branch_queue_2 > 0 and branch_server_2 < service_capacity",
-      "priority": 0,
-      "parameters": [
-        "load"
-      ]
-    },
-    {
-      "from": "Branch_Start_3",
-      "to": "Branch_Start_3",
-      "delay": 0,
-      "condition": "branch_queue_3 > 0 and branch_server_3 < service_capacity",
-      "priority": 0,
-      "parameters": [
-        "load"
-      ]
-    },
-    {
-      "from": "Branch_Start_4",
-      "to": "Branch_Start_4",
-      "delay": 0,
-      "condition": "branch_queue_4 > 0 and branch_server_4 < service_capacity",
-      "priority": 0,
-      "parameters": [
-        "load"
-      ]
-    },
-    {
-      "from": "Start_1",
+      "from": "JoinEnd",
       "to": "Start_1",
       "delay": 0,
       "condition": "queue_count_1 > 0 and server_count_1 < service_capacity",
       "priority": 0,
       "parameters": [
         "load"
-      ]
-    },
-    {
-      "from": "Start_2",
-      "to": "Start_2",
-      "delay": 0,
-      "condition": "queue_count_2 > 0 and server_count_2 < service_capacity",
-      "priority": 0,
-      "parameters": [
-        "load"
-      ]
-    },
-    {
-      "from": "Start_3",
-      "to": "Start_3",
-      "delay": 0,
-      "condition": "queue_count_3 > 0 and server_count_3 < service_capacity",
-      "priority": 0,
-      "parameters": [
-        "load"
-      ]
-    },
-    {
-      "from": "Join",
-      "to": "Join_End",
-      "delay": 0,
-      "condition": "true",
-      "priority": 0
-    },
-    {
-      "from": "Join_End",
-      "to": "Start_1",
-      "delay": 0,
-      "condition": "feedback",
-      "priority": 0,
-      "feedback_action": "queue_count_1 := queue_count_1 + 1"
-    },
-    {
-      "from": "Join_End",
-      "to": "Depart",
-      "delay": 0,
-      "condition": "not_feedback",
-      "priority": 0
-    },
-    {
-      "from": "Join_End",
-      "to": "Join",
-      "delay": 0,
-      "condition": "part_1_num >= 1 and part_2_num >= 1 and part_3_num >= 1 and part_4_num >= 1",
-      "priority": 0
+      ],
+      "description": "Schedule start_1 for feedback entity (ACD Serve_1 priority 3)"
     }
   ],
   "cancelling_edges": [],
