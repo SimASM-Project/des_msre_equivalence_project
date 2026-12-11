@@ -304,7 +304,7 @@ def predict_seed(seed):
         if prv["blocked_A"] == 1 and prv["blocked_B"] == 1 and first_rule.get(at[k]) == "event_finish_3":
             k14 = k
             break
-    # cross-check and exercise count: Start_3 executions whose pre-state has both blocked (b2_ml_exercise_counts.py)
+    # cross-check and exercise count: Start_3 executions whose pre-state has both blocked (results/extended/ml_exercise_counts.json)
     both_times = [t for t, rule, pre, post in steps if rule == "event_start_3" and pre["blocked_A"] == 1 and pre["blocked_B"] == 1]
     k_start3 = sum(1 for x in at if x < both_times[0] - 1e-12) if both_times else None
     assert k14 == k_start3, (seed, k14, k_start3)
@@ -327,14 +327,14 @@ def predict(seeds):
               f"alignment states={p['alignment_states']}  prev Q3={p['prev_state']['queue_count_3']} bA={p['prev_state']['blocked_A']} "
               f"bB={p['prev_state']['blocked_B']} -> Q3={p['state']['queue_count_3']} bA={p['state']['blocked_A']} bB={p['state']['blocked_B']}",
               flush=True)
-    # cross-check against b2_ml_exercise_counts.py where available
+    # cross-check against results/extended/ml_exercise_counts.json where available
     xc = ROOT / "results" / "extended" / "ml_exercise_counts.json"
     if xc.exists():
         for row in json.loads(xc.read_text()):
             if row["B"] == B and row["seed"] in pred:
                 p = pred[row["seed"]]
                 ok = row["both_blocked_starts"] == p["both_blocked_starts"] and abs(row["first_both_blocked_time"] - p["t"]) < 1e-9
-                print(f"cross-check seed {row['seed']} vs b2_ml_exercise_counts.json: both_blocked_starts {row['both_blocked_starts']} "
+                print(f"cross-check seed {row['seed']} vs ml_exercise_counts.json: both_blocked_starts {row['both_blocked_starts']} "
                       f"first time {row['first_both_blocked_time']:.4f}: {'OK' if ok else 'MISMATCH'}")
                 assert ok
     OUT.mkdir(parents=True, exist_ok=True)

@@ -267,7 +267,7 @@ def show_status(configs, seeds=None, out_dir=None):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Incremental MSRE verification runner")
+    parser = argparse.ArgumentParser(description="Incremental MSRE test runner")
     parser.add_argument("--pair", choices=["eg_acd", "eg_devs", "acd_devs"],
                         help="Filter by formalism pair")
     parser.add_argument("--topology", help="Filter by topology (tandem, feedback, fork_join, hybrid, warehouse)")

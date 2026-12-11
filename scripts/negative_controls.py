@@ -317,6 +317,8 @@ def predict(seeds):
 def run(seeds, only=None):
     OUT.mkdir(parents=True, exist_ok=True)
     for cfg in sorted(CFG.glob("control_*.simasm")):
+        if cfg.stem.split("_")[1] not in CONTROLS:
+            continue  # merge-line controls belong to priority_control.py
         if only and cfg.stem not in only:
             continue
         out = OUT / f"{cfg.stem}.json"
@@ -346,7 +348,8 @@ def report():
         res = json.loads(cfg.read_text())
         ctrl = cfg.stem.split("_")[1]
         pair = "_".join(cfg.stem.split("_")[2:])
-        assert ctrl in CONTROLS, cfg.stem
+        if ctrl not in CONTROLS:
+            continue  # merge-line controls belong to priority_control.py
         ps = res["per_seed"]
         n = len(ps)
         neq = [e for e in ps if not e["is_equivalent"]]

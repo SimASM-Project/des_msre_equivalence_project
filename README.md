@@ -1,174 +1,184 @@
-# DES Macro-Step Refinement Equivalence (MSRE) Verification
+# DES Macro-Step Refinement Equivalence (MSRE) Testing
 
-Replication package for the empirical verification of **macro-step refinement equivalence** across three discrete-event simulation (DES) formalisms: Event Graphs (EG), Activity Cycle Diagrams (ACD), and DEVS.
+Replication package for the paper "Cross-Formalism Behavioral Equivalence Testing of Discrete-Event Simulation Models via Abstract State Machines". It tests **macro-step refinement equivalence** across three discrete-event simulation (DES) formalisms, namely Event Graph (EG), Activity Cycle Diagram (ACD), and DEVS.
 
-Each formalism encodes the same queueing network as a SimASM (Abstract State Machine for Simulation) program. MSRE verification confirms that all three formalism translations produce **identical observable labels at every simulation tick boundary**, establishing behavioural equivalence at the macro-step level.
+Each formalism encodes the same queueing network as a SimASM program, which is an Abstract State Machine. The MSRE tester runs two such programs under the same random seed and compares their observable labels at every alignment state, that is, each time all processing at one simulation time is complete. A test over a finite horizon and a finite set of seeds is evidence of equivalence. It is not a proof.
 
-## File Structure
+## Contents
 
 ```
 des_msre_equivalence_project/
-├── README.md
-├── requirements.txt
+├── requirements.txt            simasm==0.9.1
 │
-├── models/                     111 SimASM model files
-│   ├── eg/                     Event Graph models
-│   │   ├── tandem/             tandem_{1..20}_eg.simasm
-│   │   ├── feedback/           feedback_{1..20}_eg.simasm
-│   │   ├── fork_join/          fork_join_{1..20}_eg.simasm
-│   │   ├── hybrid/             hybrid_{m_b}_eg.simasm
-│   │   └── warehouse/          warehouse_eg.simasm
-│   ├── acd/                    Activity Cycle Diagram models (same structure)
-│   └── devs/                   DEVS models (same structure)
+├── input/                      JSON model specifications, one per model and formalism
+│   ├── tandem/ feedback/ fork_join/ hybrid/     the 36 benchmark configurations of the paper
+│   ├── extended/               merge-line (ml) and queue-threshold feedback (qf) benchmarks
+│   ├── controls/               perturbed merge-line specifications of the priority control
+│   └── warehouse/              a further example, not used in the paper
 │
-├── configs/                    Verification configs (seed=42, T=100 for quick runs)
-│   ├── eg_acd/                 EG vs ACD pair
-│   ├── eg_devs/                EG vs DEVS pair
-│   └── acd_devs/               ACD vs DEVS pair
+├── models/                     SimASM models generated from input/ by the converters
+│   ├── eg/  acd/  devs/        one folder per formalism, same subfolders as input/
 │
-├── input/                      JSON model specifications (sources for the SimASM models)
+├── configs/                    MSRE test configurations (one seed, horizon 100, for quick runs)
+│   ├── eg_acd/  eg_devs/  acd_devs/             the three formalism pairs
+│   ├── extended/               extended benchmarks
+│   └── controls/               negative controls
 │
-├── results/                    Pre-computed results (from paper: 30 seeds, T=500)
-│   ├── eg_acd/
-│   ├── eg_devs/
-│   ├── acd_devs/
-│   └── runtime/                Execution times per model (paper Table 5, Time column)
-│       ├── eg/  acd/  devs/    One JSON per model (per-seed steps and wall-clock times)
-│       └── table5_data.csv     Merged summary (K, Total, Avg, Time)
+├── results/                    Results reported in the paper (30 seeds, horizon 500)
+│   ├── eg_acd/  eg_devs/  acd_devs/             benchmark results
+│   ├── extended/               extended benchmarks and their exercise counts
+│   ├── controls/               negative controls on tandem and feedback models
+│   └── controls_ml_priority/   priority control on the merge line
 │
-├── notebooks/                  Jupyter notebooks (seed=42, T=500)
-│   ├── tandem_msre.ipynb
-│   ├── feedback_msre.ipynb
-│   ├── fork_join_msre.ipynb
-│   ├── hybrid_msre.ipynb
-│   └── warehouse_msre.ipynb
+├── notebooks/                  Jupyter notebooks (seed 42, horizon 500)
 │
 └── scripts/
-    ├── run_msre.py             CLI verification runner with resume support
-    ├── extract_results.py      Print summary tables from pre-computed results
-    ├── collect_runtime.py      Collect execution times (paper Table 5) with step verification
-    ├── summarize_runtime.py    Print Table-5-style timing summaries and comparisons
-    └── generate_notebooks.py   Regenerate notebooks from configs
+    ├── run_msre.py             runs the benchmark configurations
+    ├── compare_results.py      compares two result folders seed by seed
+    ├── extract_results.py      prints summary tables from results/
+    ├── negative_controls.py    builds, predicts, runs, and reports the negative controls
+    ├── priority_control.py     the same for the merge-line priority control
+    ├── priority_extra.py       three further variants of the merge-line control
+    ├── extended_benchmarks.py  runs the extended benchmarks
+    ├── ml_make_jsons.py        writes the merge-line specifications
+    ├── ml_make_configs.py      writes the merge-line configurations
+    ├── c4_trace_excerpt_n2.py  prints the trace excerpt of the worked example
+    ├── c4_rule_profile.py      counts rule applications per formalism
+    ├── collect_runtime.py      collects execution times
+    ├── summarize_runtime.py    prints timing summaries
+    ├── c5_plot_profiles.py     draws the profile figure
+    ├── c5_timing_dispersion.py prints the dispersion statistics of the timings
+    ├── validate_json_inputs.py checks that input/ regenerates models/
+    └── generate_notebooks.py   regenerates the notebooks from configs/
 ```
 
-## Quick Start
+The warehouse model is a further worked example. It does not appear in the paper.
 
-### 1. Create and activate a virtual environment:
-     python -m venv venv
-     venv\Scripts\activate
-
-### 2. Install dependencies
+## Installation
 
 ```bash
+python -m venv venv
+source venv/bin/activate        # on Windows use venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-### 3. Run a notebook
+This installs `simasm==0.9.1`, the release the paper describes. The scripts use the installed package. Jupyter is needed only for the notebooks.
 
-```bash
-jupyter notebook notebooks/warehouse_msre.ipynb
-```
+## Quick start
 
-Run all cells. Each `%%simasm verify` cell checks one (topology, size, formalism pair) and prints **EQUIVALENT** on success.
-
-### 4. View pre-computed results
+Print the summary tables of the shipped results.
 
 ```bash
 python scripts/extract_results.py
 ```
 
-This prints summary tables (step counts, segment lengths, refinement ratios) from the paper-scale results in `results/`.
-
-## Topologies
-
-| Topology | Description | Sizes |
-|----------|-------------|-------|
-| **Tandem** | $n$ stations in series | $n \in \{1,2,3,4,5,7,10,15,20\}$ |
-| **Feedback** | $n$ stations with recirculation to station 1 | $n \in \{1,2,3,4,5,7,10,15,20\}$ |
-| **Fork-Join** | $n$ parallel branches, fork then join | $n \in \{1,2,3,4,5,7,10,15,20\}$ |
-| **Hybrid** | $m$ tandem + $b$ fork-join branches | $(m,b) \in \{2,3,4\} \times \{2,3,4\}$ |
-| **Warehouse** | 6-station outbound process (industry case study) | 1 configuration |
-
-All models use `service_capacity=5`, `iat_mean=1.25`, `ist_mean=1.0`.
-
-## Three Formalisms
-
-| Formalism | Algorithm | Reference |
-|-----------|-----------|-----------|
-| Event Graph (EG) | Next-Event Time-Advance | Schruben (1983) |
-| Activity Cycle Diagram (ACD) | Activity Scanning | Tocher (1963) |
-| DEVS | Abstract Simulator | Zeigler et al. (2000) |
-
-Each model is written in SimASM, a formal specification language based on Abstract State Machines that provides a common semantic framework for all three DES formalisms.
-
-## Verification Method
-
-**Macro-Step Refinement Equivalence (MSRE)** checks that two SimASM programs, compiled from different formalisms for the same queueing network, produce identical observable behaviour:
-
-1. Both programs are run with the same random seed and simulation end time.
-2. At every **tick boundary** (each simulation time advance), the observable labels are compared.
-3. Observable labels are boolean predicates on the state, per station: exact queue length (`queue_i_eq_0` .. `queue_i_eq_10`, `queue_i_ge_11`), exact busy-server count (`busy_i_eq_0` .. `busy_i_eq_5`), and the legacy predicates `QueueNonEmpty` and `ServerBusy` (20 propositions per station).
-4. If all labels match at every boundary for all seeds, the programs are declared **equivalent**.
-
-## Running Full Verification (CLI)
-
-The `scripts/run_msre.py` runner executes verification configs from the command line with incremental save/resume:
+Run the tandem models in all three pairs with the quick settings of the configurations.
 
 ```bash
-# Run all 111 configs
-python scripts/run_msre.py
-
-# Run only EG vs ACD tandem models
-python scripts/run_msre.py --pair eg_acd --topology tandem
-
-# Check progress without running
-python scripts/run_msre.py --status
+python scripts/run_msre.py --topology tandem --out results_quick
 ```
 
-## Pre-computed Results
-
-The `results/` directory contains verification outputs from the paper's full-scale runs:
-- **30 seeds** (42 to 71)
-- **run_length = 500** simulation time units
-
-The configs in this package default to `seed=42` and `run_length=100.0` for fast interactive verification; the notebooks run at `run_length=500.0`. To reproduce the shipped 30-seed results with the CLI runner, pass the paper horizon explicitly:
+Or open a notebook and run all cells. Each `%%simasm verify` cell tests one topology, size, and formalism pair.
 
 ```bash
-python scripts/run_msre.py --run-length 500
+jupyter notebook notebooks/tandem_msre.ipynb
 ```
 
-## Reproducing the Execution Times (Table 5)
+## Reproducing the results of the paper
 
-The `results/runtime/` directory ships the paper's per-model execution times: mean wall-clock seconds of a single simulation replication, 30 seeds (42 to 71), `run_length = 500`, collected sequentially on an otherwise idle machine.
+All commands run from the repository root.
 
-**Quick check (about a minute):**
+### Benchmark results
+
+The configurations default to seed 42 and a horizon of 100 so that they run quickly. The paper uses seeds 42 to 71 and a horizon of 500, which the runner takes as options.
 
 ```bash
-python scripts/collect_runtime.py --models tandem_1_eg tandem_1_acd tandem_1_devs --reps 3 --out-dir results/runtime_local
+python scripts/run_msre.py --run-length 500 --seeds 42-71 --timeout 0 --out results_check
+python scripts/compare_results.py results results_check
 ```
 
-The success signal is the per-seed step verification `PASS`: step counts are deterministic per seed and must match the shipped reference exactly. A step `WARNING` means wrong models, wrong parameters, or a different simasm version, and timing comparisons are then meaningless.
+The first command writes fresh results to `results_check` and leaves `results/` untouched. If it is interrupted, the same command resumes where it stopped. `--pair` and `--topology` restrict the run. The second command compares the two folders seed by seed on the verdict, the number of alignment states checked, and the number of main-rule applications of each model. It exits with an error if any seed differs. These quantities are deterministic for a given seed, so they reproduce exactly on any machine.
 
-**Full collection:**
+The full run covers 108 configurations and 3,240 seeds. It takes several hours, most of it in the largest models.
+
+### Negative controls
 
 ```bash
-python scripts/collect_runtime.py --out-dir results/runtime_local
+python scripts/negative_controls.py predict --out results_check/controls
+python scripts/negative_controls.py run --out results_check/controls
+python scripts/negative_controls.py report --out results_check/controls
+
+python scripts/priority_control.py predict --out results_check/controls_ml_priority
+python scripts/priority_control.py run --out results_check/controls_ml_priority
+python scripts/priority_control.py report --out results_check/controls_ml_priority
+
+python scripts/priority_extra.py run --out results_check/controls_ml_priority
+python scripts/priority_extra.py report --out results_check/controls_ml_priority
 ```
 
-On the paper machine this takes about 28 hours sequentially (EG about 4 h, ACD about 8 h, DEVS about 15.5 h). Running the three formalisms as three parallel processes cuts wall time to about 16 h, but parallel runs are suitable for step verification only: timing numbers intended for comparison should be collected sequentially on an idle machine (mains power, no other load). For sub-second models, add `--warmup 8` so CPU frequency boost does not distort the first replications.
+Each control perturbs one translation and tests it against an unperturbed one. For each control and seed, `predict` computes the expected outcome independently of the tester, either the index of the first failing alignment state or no failure at all. The report lists how many seeds were rejected, the reason, the index of the first failure, and whether the observed outcome equals the predicted one. The seeds take the form of a range such as `--seeds 42-71`, which is the default.
 
-**Compare your machine against the paper machine:**
+### Extended benchmarks
 
 ```bash
+python scripts/extended_benchmarks.py --out results_check/extended
+```
+
+### Trace excerpt and rule profile
+
+```bash
+python scripts/c4_trace_excerpt_n2.py
+python scripts/c4_rule_profile.py --sizes 1,5,20 --seed 42 --T 500
+```
+
+The first prints the trace excerpt of the worked example in the paper. The second counts rule applications and measures their share of the execution time. The counts reproduce exactly. The time shares depend on the machine.
+
+### Execution times
+
+```bash
+python scripts/collect_runtime.py --reps 30 --warmup 2 --out-dir results/runtime_local
 python scripts/summarize_runtime.py --compare results/runtime_local
 ```
 
-**What should replicate**: per-seed step counts (exactly), the formalism ordering EG < ACD < DEVS (in every configuration except tandem n=1, where DEVS marginally undercuts ACD), monotone growth with model size, and the approximate ratios (ACD/EG about 1.6 to 3.0, DEVS/EG about 2.0 to 5.5). **What will not replicate**: absolute times, which are specific to the machine and the SimASM version.
+Execution times are the mean wall-clock seconds of one simulation run over 30 seeds at a horizon of 500, after two warm-up runs. The times in the paper were collected sequentially on an otherwise idle machine with an Intel Core i9-13900HX under Python 3.12. Absolute times depend on the machine and will not reproduce. The ordering of the formalisms and the approximate ratios should.
 
-Paper hardware and software of record: Intel Core i7-12700K (3.6 GHz), 32 GB RAM, Windows 11, Python 3.11.
+## Reading the results
+
+**Index convention.** The result files number alignment states from 1 in the field `boundary_k`. The paper numbers them from 0. A failure at `boundary_k` in a result file is therefore a failure at index `boundary_k - 1` in the paper. The control results store both, as `boundary_k` and `paper_k`.
+
+**Horizon.** The configurations in `configs/` use a horizon of 100. The results in `results/` use 500. Pass `--run-length 500` to match them.
+
+**Observation level.** The labels are propositions on the state of each station. They give the exact queue length up to 10 (`queue_i_eq_0` to `queue_i_eq_10`, and `queue_i_ge_11` beyond), the exact number of busy servers (`busy_i_eq_0` to `busy_i_eq_5`), and the two propositions `QueueNonEmpty` and `ServerBusy`. This is 20 propositions per station.
+
+## Benchmark topologies
+
+| Topology | Description | Sizes |
+|----------|-------------|-------|
+| Tandem | $n$ stations in series | $n \in \{1,2,3,4,5,7,10,15,20\}$ |
+| Feedback | $n$ stations with recirculation to station 1 | $n \in \{1,2,3,4,5,7,10,15,20\}$ |
+| Fork-join | $n$ parallel branches between a fork and a join | $n \in \{1,2,3,4,5,7,10,15,20\}$ |
+| Hybrid | $m$ tandem stations and $b$ fork-join branches | $(m,b) \in \{2,3,4\} \times \{2,3,4\}$ |
+
+All benchmark models use a service capacity of 5, a mean inter-arrival time of 1.25, and a mean service time of 1.0.
+
+## Formalisms
+
+| Formalism | Execution algorithm | Reference |
+|-----------|---------------------|-----------|
+| Event Graph (EG) | Next-event time advance | Schruben (1983) |
+| Activity Cycle Diagram (ACD) | Activity scanning | Tocher (1963) |
+| DEVS | Abstract simulator | Zeigler et al. (2000) |
+
+## Model specifications
+
+Every SimASM model in `models/` is generated from a JSON specification in `input/` by the converter of its formalism. The following command regenerates the 108 benchmark models and checks that each equals the committed file.
+
+```bash
+python scripts/validate_json_inputs.py
+```
 
 ## Requirements
 
-- Python 3.10+
-- `simasm == 0.8.4` (pinned; execution times and per-seed step counts are validated against this version)
-- Jupyter (for notebooks)
+- Python 3.10 or later
+- `simasm == 0.9.1`
+- Jupyter, for the notebooks only
