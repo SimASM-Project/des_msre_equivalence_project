@@ -1,2 +1,2 @@
-simasm==0.8.4
+simasm==0.9.1
 nbformat

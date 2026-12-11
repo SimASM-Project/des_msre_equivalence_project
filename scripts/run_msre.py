@@ -5,6 +5,16 @@ Incremental MSRE runner with resume support.
 Saves results after each seed so progress survives interruptions.
 Checks for existing results and skips completed configs.
 
+The shipped configs name one seed (42) and a horizon of 100. The results of the paper use
+seeds 42 to 71 and a horizon of 500, which are given on the command line. To reproduce them
+into a fresh directory and compare with the shipped results:
+
+    python scripts/run_msre.py --run-length 500 --seeds 42-71 --timeout 0 --out results_check
+    python scripts/compare_results.py results results_check
+
+Without --out the results are written where the config says (results/<pair>/), and a config
+whose result file already holds every requested seed is skipped.
+
 Usage:
     python scripts/run_msre.py                          # run all 111 configs
     python scripts/run_msre.py --pair eg_acd             # run only EG-ACD pair
@@ -13,6 +23,10 @@ Usage:
     python scripts/run_msre.py --pair eg_acd --topology tandem  # filter further
     python scripts/run_msre.py --pair eg_acd --name tandem_2    # name substring
     python scripts/run_msre.py --status                  # show progress only
+    python scripts/run_msre.py --seeds 42-71             # seeds 42..71 instead of the config's seed
+    python scripts/run_msre.py --seeds 42,43,50          # an explicit list of seeds
+    python scripts/run_msre.py --out results_check       # write under results_check/<pair>/
+    python scripts/run_msre.py --timeout 0               # no per-seed time limit
 """
 
 import sys
@@ -22,8 +36,8 @@ import argparse
 from pathlib import Path
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(PROJECT_DIR.parent.parent))
 
+import simasm
 from simasm.verification.run_verification_msre import run_single_seed_msre
 from simasm.verification.run_verification import load_verification_spec
 
@@ -50,10 +64,24 @@ def find_configs(pair_filter=None, topology_filter=None, name_filter=None):
     return configs
 
 
-def get_result_path(spec, base_path):
-    if spec.output.file_path:
-        return base_path / spec.output.file_path
-    return None
+def parse_seeds(text):
+    """'42-71' -> [42, ..., 71]; '42,43,50' -> [42, 43, 50]; '42' -> [42]."""
+    text = text.strip()
+    if "-" in text and "," not in text:
+        lo, hi = (int(x) for x in text.split("-"))
+        if hi < lo:
+            raise ValueError(f"empty seed range: {text}")
+        return list(range(lo, hi + 1))
+    return [int(x) for x in text.split(",") if x.strip()]
+
+
+def get_result_path(spec, base_path, out_dir=None, pair=None):
+    """Where the result file goes: the config's own path, or <out_dir>/<pair>/<same file name>."""
+    if not spec.output.file_path:
+        return None
+    if out_dir is not None:
+        return Path(out_dir) / (pair or "") / Path(spec.output.file_path).name
+    return base_path / spec.output.file_path
 
 
 def load_existing_results(result_path):
@@ -66,7 +94,8 @@ def load_existing_results(result_path):
     return None
 
 
-def save_results(result_path, spec, seed_results, failed_seeds, run_length=None):
+def save_results(result_path, spec, seed_results, failed_seeds, run_length=None, seeds=None):
+    seeds = seeds if seeds is not None else spec.seeds
     all_equivalent = len(failed_seeds) == 0
     equivalent_count = len(seed_results) - len(failed_seeds)
     rl = run_length or spec.check.run_length or 100.0
@@ -74,14 +103,15 @@ def save_results(result_path, spec, seed_results, failed_seeds, run_length=None)
     output = {
         "verification": spec.name,
         "check_type": "macro_step_refinement",
+        "simasm_version": simasm.__version__,
         "seeds": [r["seed"] for r in seed_results],
         "num_seeds": len(seed_results),
-        "target_seeds": len(spec.seeds),
+        "target_seeds": len(seeds),
         "run_length": rl,
         "equivalent_count": equivalent_count,
         "failed_seeds": failed_seeds,
         "is_equivalent": all_equivalent,
-        "complete": len(seed_results) == len(spec.seeds),
+        "complete": len(seed_results) == len(seeds),
         "status": "EQUIVALENT" if all_equivalent else "NOT_EQUIVALENT",
         "per_seed_results": seed_results,
     }
@@ -91,31 +121,34 @@ def save_results(result_path, spec, seed_results, failed_seeds, run_length=None)
         json.dump(output, f, indent=2)
 
 
-def check_progress(config_path):
+def check_progress(config_path, seeds=None, out_dir=None):
     try:
         spec = load_verification_spec(str(config_path))
     except Exception:
         return 0, 0, "ERROR"
 
-    result_path = get_result_path(spec, config_path.parent)
+    seeds = seeds if seeds is not None else spec.seeds
+    result_path = get_result_path(spec, config_path.parent, out_dir, config_path.parent.parent.name)
     existing = load_existing_results(result_path)
 
-    total = len(spec.seeds)
+    total = len(seeds)
     if not existing:
         return 0, total, "PENDING"
 
-    completed = len(existing.get("per_seed_results", []))
+    completed = len([r for r in existing.get("per_seed_results", []) if r.get("seed") in set(seeds)])
     if completed >= total:
         status = existing.get("status", "EQUIVALENT")
         return completed, total, status
     return completed, total, "IN_PROGRESS"
 
 
-def run_config_incremental(config_path, run_length_override=None, verbose=True):
+def run_config_incremental(config_path, run_length_override=None, verbose=True,
+                           seeds=None, out_dir=None, timeout=None):
     base_path = config_path.parent
     spec = load_verification_spec(str(config_path))
+    seeds = seeds if seeds is not None else list(spec.seeds)
     run_length = run_length_override or spec.check.run_length or 100.0
-    result_path = get_result_path(spec, base_path)
+    result_path = get_result_path(spec, base_path, out_dir, config_path.parent.parent.name)
 
     if not result_path:
         if verbose:
@@ -139,37 +172,39 @@ def run_config_incremental(config_path, run_length_override=None, verbose=True):
                 if not sr.get("is_equivalent", False):
                     failed_seeds.append(sr["seed"])
 
-    remaining = [s for s in spec.seeds if s not in completed_seeds]
+    remaining = [s for s in seeds if s not in completed_seeds]
 
     if not remaining:
         if verbose:
             status = existing.get("status", "DONE")
-            print(f"  SKIP {config_path.stem} ({len(completed_seeds)}/{len(spec.seeds)} done, {status})")
+            print(f"  SKIP {config_path.stem} ({len(completed_seeds)}/{len(seeds)} done, {status})")
         return existing.get("status", "EQUIVALENT")
 
     if verbose:
-        print(f"  {config_path.stem}: {len(completed_seeds)}/{len(spec.seeds)} done, "
+        print(f"  {config_path.stem}: {len(completed_seeds)}/{len(seeds)} done, "
               f"{len(remaining)} remaining (T={run_length})", flush=True)
 
     for i, seed in enumerate(remaining):
         if verbose:
-            print(f"    [{len(completed_seeds)+i+1}/{len(spec.seeds)}] seed {seed}...",
+            print(f"    [{len(completed_seeds)+i+1}/{len(seeds)}] seed {seed}...",
                   end="", flush=True)
         t0 = time.time()
 
-        seed_timeout = spec.check.timeout or 60
+        # A seed that takes longer than the limit is recorded as an error. The limit is checked
+        # after the seed has run, so it flags a slow run and does not interrupt it. 0 = no limit.
+        seed_timeout = timeout if timeout is not None else (spec.check.timeout or 60)
         try:
             result = run_single_seed_msre(spec, base_path, seed, run_length)
             elapsed = time.time() - t0
 
-            if elapsed > seed_timeout:
+            if seed_timeout and elapsed > seed_timeout:
                 raise TimeoutError(f"seed took {elapsed:.0f}s (limit {seed_timeout}s)")
 
             seed_results.append(result)
             if not result["is_equivalent"]:
                 failed_seeds.append(seed)
 
-            save_results(result_path, spec, seed_results, failed_seeds, run_length)
+            save_results(result_path, spec, seed_results, failed_seeds, run_length, seeds)
 
             if verbose:
                 summary = result.get("step_profile_summary", {})
@@ -188,7 +223,7 @@ def run_config_incremental(config_path, run_length_override=None, verbose=True):
             }
             seed_results.append(error_result)
             failed_seeds.append(seed)
-            save_results(result_path, spec, seed_results, failed_seeds, run_length)
+            save_results(result_path, spec, seed_results, failed_seeds, run_length, seeds)
             if verbose:
                 print(f" ERROR ({elapsed:.1f}s): {e}")
 
@@ -199,12 +234,12 @@ def run_config_incremental(config_path, run_length_override=None, verbose=True):
     return "EQUIVALENT" if not failed_seeds else "NOT_EQUIVALENT"
 
 
-def show_status(configs):
+def show_status(configs, seeds=None, out_dir=None):
     by_pair = {}
     for config_path in configs:
         pair = config_path.parent.parent.name
         topo = config_path.parent.name
-        completed, total, status = check_progress(config_path)
+        completed, total, status = check_progress(config_path, seeds, out_dir)
         by_pair.setdefault(pair, []).append((topo, config_path.stem, completed, total, status))
 
     total_configs = 0
@@ -240,7 +275,14 @@ def main():
     parser.add_argument("--run-length", type=float, default=None,
                         help="Override simulation run length (default: from config, usually 100)")
     parser.add_argument("--status", action="store_true", help="Show progress only, don't run")
+    parser.add_argument("--seeds", default=None,
+                        help="Seeds to run, as a range '42-71' or a list '42,43,50' (default: the config's seed)")
+    parser.add_argument("--out", default=None,
+                        help="Write results under this directory (<out>/<pair>/<file>) instead of the config's path")
+    parser.add_argument("--timeout", type=float, default=None,
+                        help="Per-seed time limit in seconds; 0 for none (default: from config, usually 60)")
     args = parser.parse_args()
+    seeds = parse_seeds(args.seeds) if args.seeds else None
 
     configs = find_configs(args.pair, args.topology, args.name)
     if not configs:
@@ -248,8 +290,10 @@ def main():
         sys.exit(1)
 
     if args.status:
-        show_status(configs)
+        show_status(configs, seeds, args.out)
         return
+
+    print(f"simasm {simasm.__version__} from {Path(simasm.__file__).parent}")
 
     rl_msg = f", T={args.run_length}" if args.run_length else ""
     print(f"Found {len(configs)} config(s) to process{rl_msg}")
@@ -258,7 +302,8 @@ def main():
 
     for i, config_path in enumerate(configs):
         print(f"\n[{i+1}/{len(configs)}] {config_path.parent.parent.name}/{config_path.parent.name}/{config_path.stem}")
-        status = run_config_incremental(config_path, run_length_override=args.run_length)
+        status = run_config_incremental(config_path, run_length_override=args.run_length,
+                                        seeds=seeds, out_dir=args.out, timeout=args.timeout)
         results[status] = results.get(status, 0) + 1
 
     elapsed = time.time() - t_start

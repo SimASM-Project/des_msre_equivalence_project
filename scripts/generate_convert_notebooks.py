@@ -285,8 +285,9 @@ def generate_notebook(topology: str) -> nbformat.NotebookNode:
 
     nb.cells.append(nbformat.v4.new_code_cell(
         'import simasm\n'
-        'assert simasm.__version__ >= "0.8.4", '
-        'f"Requires simasm >= 0.8.4, got {simasm.__version__}"'
+        '_v = tuple(int(x) for x in simasm.__version__.split(".")[:3])\n'
+        'assert _v >= (0, 9, 1), '
+        'f"Requires simasm >= 0.9.1, got {simasm.__version__}"'
     ))
 
     if topology == "hybrid":
