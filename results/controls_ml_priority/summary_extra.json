@@ -1,0 +1,56 @@
+[
+ {
+  "variant": "literalguard",
+  "formalism": "acd",
+  "vs": "eg",
+  "expected": "not_equivalent",
+  "seeds": 30,
+  "equivalent": 0,
+  "not_equivalent": 30,
+  "k_min_mean_max": [
+   17,
+   79.4,
+   187
+  ],
+  "reasons": [
+   "label_mismatch"
+  ],
+  "predicted_eq_observed": 30,
+  "matches": 30,
+  "deviations": []
+ },
+ {
+  "variant": "priovsinsert",
+  "formalism": "eg",
+  "vs": "acd",
+  "expected": "equivalent",
+  "seeds": 30,
+  "equivalent": 30,
+  "not_equivalent": 0,
+  "k_min_mean_max": null,
+  "reasons": [],
+  "predicted_eq_observed": 0,
+  "matches": 30,
+  "deviations": []
+ },
+ {
+  "variant": "prioonly",
+  "formalism": "eg",
+  "vs": "acd",
+  "expected": "not_equivalent",
+  "seeds": 30,
+  "equivalent": 0,
+  "not_equivalent": 30,
+  "k_min_mean_max": [
+   17,
+   79.4,
+   187
+  ],
+  "reasons": [
+   "label_mismatch"
+  ],
+  "predicted_eq_observed": 30,
+  "matches": 30,
+  "deviations": []
+ }
+]
