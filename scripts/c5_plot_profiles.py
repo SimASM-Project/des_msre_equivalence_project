@@ -7,8 +7,8 @@ One figure, three rows by four topology columns:
          closed-form reference lines where they exist (tandem, feedback,
          fork-join);
   row 3  Time (mean wall-clock seconds of one replication, log scale) per
-         formalism, bars = +/- 1 standard deviation over 30 replications, and
-         the range of the coefficient of variation annotated in each panel.
+         formalism, bars = +/- 1 standard deviation over 30 replications
+         (c5_timing_dispersion.py reports the coefficient of variation).
 
 Inputs : results/<pair>/*_msre_results.json                               (K, totals)
          results/runtime/<formalism>/<model>.json                          (replication times)
@@ -167,14 +167,11 @@ def main():
                         mfc=mfc, mec=mec, mew=0.9, elinewidth=0.8, capsize=1.5, label=lab,
                         zorder=4 if f == "devs" else 3)
         ax.set_yscale("log")
-        ax.yaxis.set_major_locator(matplotlib.ticker.FixedLocator([1, 2, 5, 10, 20, 50, 100, 200]))
+        ax.yaxis.set_major_locator(matplotlib.ticker.FixedLocator([0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200]))
         ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:g}"))
         ax.yaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
         if col == 0:
             ax.set_ylabel("Time (s, log scale)")
-        if cvs:
-            ax.text(0.97, 0.05, f"CV {100*min(cvs):.0f} to {100*max(cvs):.0f}%", transform=ax.transAxes,
-                    ha="right", va="bottom", fontsize=8, color=INK2)
         ax.set_xlabel("n" if topo != "hybrid" else "(m, b)")
 
         for row in range(3):

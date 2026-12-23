@@ -1,0 +1,1422 @@
+[
+  {
+    "formalism": "eg",
+    "n": 1,
+    "seed": 42,
+    "T": 500.0,
+    "steps": 1204,
+    "wall_s": 0.20511539978906512,
+    "named_rules_exclusive_s": 0.16018670750781894,
+    "mechanism_rules": {
+      "timing_routine": {
+        "calls": 1204,
+        "exclusive_s": 0.05202799802646041,
+        "share_of_wall": 0.2536523248862081
+      },
+      "event_routine": {
+        "calls": 1204,
+        "exclusive_s": 0.030975897796452045,
+        "share_of_wall": 0.15101692914479742
+      }
+    },
+    "mechanism_share_of_wall": 0.40466925403100557,
+    "per_step_ms": 0.17036162773178165,
+    "all_rules": {
+      "initialisation_routine": {
+        "calls": 1,
+        "inclusive_s": 0.00032110000029206276,
+        "exclusive_s": 0.00032110000029206276
+      },
+      "timing_routine": {
+        "calls": 1204,
+        "inclusive_s": 0.05202799802646041,
+        "exclusive_s": 0.05202799802646041
+      },
+      "event_arrive": {
+        "calls": 402,
+        "inclusive_s": 0.04439680511131883,
+        "exclusive_s": 0.04439680511131883
+      },
+      "event_routine": {
+        "calls": 1204,
+        "inclusive_s": 0.10783760948106647,
+        "exclusive_s": 0.030975897796452045
+      },
+      "event_start_1": {
+        "calls": 401,
+        "inclusive_s": 0.024220301769673824,
+        "exclusive_s": 0.024220301769673824
+      },
+      "event_finish_1": {
+        "calls": 401,
+        "inclusive_s": 0.008244604803621769,
+        "exclusive_s": 0.008244604803621769
+      }
+    }
+  },
+  {
+    "formalism": "acd",
+    "n": 1,
+    "seed": 42,
+    "T": 500.0,
+    "steps": 2409,
+    "wall_s": 0.3613396999426186,
+    "named_rules_exclusive_s": 0.2636241987347603,
+    "mechanism_rules": {
+      "scanning_phase_single": {
+        "calls": 1606,
+        "exclusive_s": 0.07896918477490544,
+        "share_of_wall": 0.2185455536367742
+      },
+      "timing_phase": {
+        "calls": 803,
+        "exclusive_s": 0.02901070239022374,
+        "share_of_wall": 0.08028650711458135
+      },
+      "executing_phase": {
+        "calls": 803,
+        "exclusive_s": 0.025967205874621868,
+        "share_of_wall": 0.0718636946860406
+      }
+    },
+    "mechanism_share_of_wall": 0.37069575543739613,
+    "per_step_ms": 0.14999572434313765,
+    "all_rules": {
+      "initialisation_routine": {
+        "calls": 1,
+        "inclusive_s": 0.00015689991414546967,
+        "exclusive_s": 0.00015689991414546967
+      },
+      "at_begin_action_create": {
+        "calls": 402,
+        "inclusive_s": 0.027760005090385675,
+        "exclusive_s": 0.027760005090385675
+      },
+      "scanning_phase_single": {
+        "calls": 1606,
+        "inclusive_s": 0.1473583928309381,
+        "exclusive_s": 0.07896918477490544
+      },
+      "at_end_action_create": {
+        "calls": 402,
+        "inclusive_s": 0.025459299329668283,
+        "exclusive_s": 0.025459299329668283
+      },
+      "executing_phase": {
+        "calls": 803,
+        "inclusive_s": 0.08709820359945297,
+        "exclusive_s": 0.025967205874621868
+      },
+      "timing_phase": {
+        "calls": 803,
+        "inclusive_s": 0.11610890598967671,
+        "exclusive_s": 0.02901070239022374
+      },
+      "at_begin_action_serve_1": {
+        "calls": 401,
+        "inclusive_s": 0.04062920296564698,
+        "exclusive_s": 0.04062920296564698
+      },
+      "at_end_action_serve_1": {
+        "calls": 401,
+        "inclusive_s": 0.03567169839516282,
+        "exclusive_s": 0.03567169839516282
+      }
+    }
+  },
+  {
+    "formalism": "devs",
+    "n": 1,
+    "seed": 42,
+    "T": 500.0,
+    "steps": 1204,
+    "wall_s": 0.37173879984766245,
+    "named_rules_exclusive_s": 0.34600299317389727,
+    "mechanism_rules": {
+      "select_imminent": {
+        "calls": 1204,
+        "exclusive_s": 0.04241500049829483,
+        "share_of_wall": 0.11409893321783032
+      },
+      "route_output": {
+        "calls": 803,
+        "exclusive_s": 0.013557097408920527,
+        "share_of_wall": 0.036469417274915046
+      },
+      "update_event_list": {
+        "calls": 1204,
+        "exclusive_s": 0.10056941211223602,
+        "share_of_wall": 0.27053784042303114
+      }
+    },
+    "mechanism_share_of_wall": 0.4211061909157765,
+    "per_step_ms": 0.3087531560196532,
+    "all_rules": {
+      "select_imminent": {
+        "calls": 1204,
+        "inclusive_s": 0.04241500049829483,
+        "exclusive_s": 0.04241500049829483
+      },
+      "output_function_Generator": {
+        "calls": 402,
+        "inclusive_s": 0.00285109831020236,
+        "exclusive_s": 0.00285109831020236
+      },
+      "internal_transition_Generator": {
+        "calls": 402,
+        "inclusive_s": 0.01396870194002986,
+        "exclusive_s": 0.01396870194002986
+      },
+      "external_transition_Server_1": {
+        "calls": 402,
+        "inclusive_s": 0.015269402414560318,
+        "exclusive_s": 0.015269402414560318
+      },
+      "route_output": {
+        "calls": 803,
+        "inclusive_s": 0.03485250240191817,
+        "exclusive_s": 0.013557097408920527
+      },
+      "update_event_list": {
+        "calls": 1204,
+        "inclusive_s": 0.10056941211223602,
+        "exclusive_s": 0.10056941211223602
+      },
+      "simulator_step": {
+        "calls": 1204,
+        "inclusive_s": 0.34600299317389727,
+        "exclusive_s": 0.07874548202380538
+      },
+      "output_function_Server_1": {
+        "calls": 802,
+        "inclusive_s": 0.004794000182300806,
+        "exclusive_s": 0.004794000182300806
+      },
+      "internal_transition_Server_1": {
+        "calls": 802,
+        "inclusive_s": 0.06780679570510983,
+        "exclusive_s": 0.06780679570510983
+      },
+      "external_transition_Sink": {
+        "calls": 401,
+        "inclusive_s": 0.006026002578437328,
+        "exclusive_s": 0.006026002578437328
+      }
+    }
+  },
+  {
+    "formalism": "eg",
+    "n": 5,
+    "seed": 42,
+    "T": 500.0,
+    "steps": 4404,
+    "wall_s": 0.7730069998651743,
+    "named_rules_exclusive_s": 0.608544624876231,
+    "mechanism_rules": {
+      "timing_routine": {
+        "calls": 4404,
+        "exclusive_s": 0.20424332236871123,
+        "share_of_wall": 0.2642192404523307
+      },
+      "event_routine": {
+        "calls": 4404,
+        "exclusive_s": 0.11071972781792283,
+        "share_of_wall": 0.14323250350544595
+      }
+    },
+    "mechanism_share_of_wall": 0.4074517439577766,
+    "per_step_ms": 0.1755238419312385,
+    "all_rules": {
+      "initialisation_routine": {
+        "calls": 1,
+        "inclusive_s": 7.999967783689499e-05,
+        "exclusive_s": 7.999967783689499e-05
+      },
+      "timing_routine": {
+        "calls": 4404,
+        "inclusive_s": 0.20424332236871123,
+        "exclusive_s": 0.20424332236871123
+      },
+      "event_arrive": {
+        "calls": 401,
+        "inclusive_s": 0.05546970572322607,
+        "exclusive_s": 0.05546970572322607
+      },
+      "event_routine": {
+        "calls": 4404,
+        "inclusive_s": 0.4042213028296828,
+        "exclusive_s": 0.11071972781792283
+      },
+      "event_start_1": {
+        "calls": 401,
+        "inclusive_s": 0.023663591127842665,
+        "exclusive_s": 0.023663591127842665
+      },
+      "event_finish_1": {
+        "calls": 401,
+        "inclusive_s": 0.02791969943791628,
+        "exclusive_s": 0.02791969943791628
+      },
+      "event_start_2": {
+        "calls": 401,
+        "inclusive_s": 0.023718096781522036,
+        "exclusive_s": 0.023718096781522036
+      },
+      "event_finish_2": {
+        "calls": 401,
+        "inclusive_s": 0.028038195800036192,
+        "exclusive_s": 0.028038195800036192
+      },
+      "event_start_3": {
+        "calls": 401,
+        "inclusive_s": 0.02361479727551341,
+        "exclusive_s": 0.02361479727551341
+      },
+      "event_finish_3": {
+        "calls": 401,
+        "inclusive_s": 0.027842203620821238,
+        "exclusive_s": 0.027842203620821238
+      },
+      "event_start_4": {
+        "calls": 400,
+        "inclusive_s": 0.023630694951862097,
+        "exclusive_s": 0.023630694951862097
+      },
+      "event_finish_4": {
+        "calls": 399,
+        "inclusive_s": 0.027879002038389444,
+        "exclusive_s": 0.027879002038389444
+      },
+      "event_start_5": {
+        "calls": 399,
+        "inclusive_s": 0.023585902526974678,
+        "exclusive_s": 0.023585902526974678
+      },
+      "event_finish_5": {
+        "calls": 399,
+        "inclusive_s": 0.008139685727655888,
+        "exclusive_s": 0.008139685727655888
+      }
+    }
+  },
+  {
+    "formalism": "acd",
+    "n": 5,
+    "seed": 42,
+    "T": 500.0,
+    "steps": 7208,
+    "wall_s": 1.3798902998678386,
+    "named_rules_exclusive_s": 1.0883375238627195,
+    "mechanism_rules": {
+      "scanning_phase_single": {
+        "calls": 4806,
+        "exclusive_s": 0.4981050342321396,
+        "share_of_wall": 0.36097437186118814
+      },
+      "timing_phase": {
+        "calls": 2402,
+        "exclusive_s": 0.0913771721534431,
+        "share_of_wall": 0.06622060620485187
+      },
+      "executing_phase": {
+        "calls": 2402,
+        "exclusive_s": 0.1144881253130734,
+        "share_of_wall": 0.08296900508978047
+      }
+    },
+    "mechanism_share_of_wall": 0.5101639831558205,
+    "per_step_ms": 0.1914387208473694,
+    "all_rules": {
+      "initialisation_routine": {
+        "calls": 1,
+        "inclusive_s": 0.0005274997092783451,
+        "exclusive_s": 0.0005274997092783451
+      },
+      "at_begin_action_create": {
+        "calls": 402,
+        "inclusive_s": 0.027493503410369158,
+        "exclusive_s": 0.027493503410369158
+      },
+      "scanning_phase_single": {
+        "calls": 4806,
+        "inclusive_s": 0.7259876322932541,
+        "exclusive_s": 0.4981050342321396
+      },
+      "at_end_action_create": {
+        "calls": 401,
+        "inclusive_s": 0.025304200127720833,
+        "exclusive_s": 0.025304200127720833
+      },
+      "executing_phase": {
+        "calls": 2402,
+        "inclusive_s": 0.27044521970674396,
+        "exclusive_s": 0.1144881253130734
+      },
+      "timing_phase": {
+        "calls": 2402,
+        "inclusive_s": 0.36182239186018705,
+        "exclusive_s": 0.0913771721534431
+      },
+      "at_begin_action_serve_1": {
+        "calls": 401,
+        "inclusive_s": 0.04027260188013315,
+        "exclusive_s": 0.04027260188013315
+      },
+      "at_end_action_serve_1": {
+        "calls": 401,
+        "inclusive_s": 0.02358619961887598,
+        "exclusive_s": 0.02358619961887598
+      },
+      "at_begin_action_serve_2": {
+        "calls": 401,
+        "inclusive_s": 0.04078889265656471,
+        "exclusive_s": 0.04078889265656471
+      },
+      "at_end_action_serve_2": {
+        "calls": 401,
+        "inclusive_s": 0.024017699528485537,
+        "exclusive_s": 0.024017699528485537
+      },
+      "at_begin_action_serve_3": {
+        "calls": 401,
+        "inclusive_s": 0.03990780282765627,
+        "exclusive_s": 0.03990780282765627
+      },
+      "at_end_action_serve_3": {
+        "calls": 401,
+        "inclusive_s": 0.02337689744308591,
+        "exclusive_s": 0.02337689744308591
+      },
+      "at_begin_action_serve_4": {
+        "calls": 400,
+        "inclusive_s": 0.03971139853820205,
+        "exclusive_s": 0.03971139853820205
+      },
+      "at_end_action_serve_4": {
+        "calls": 399,
+        "inclusive_s": 0.023342298343777657,
+        "exclusive_s": 0.023342298343777657
+      },
+      "at_begin_action_serve_5": {
+        "calls": 399,
+        "inclusive_s": 0.03970839874818921,
+        "exclusive_s": 0.03970839874818921
+      },
+      "at_end_action_serve_5": {
+        "calls": 399,
+        "inclusive_s": 0.036329799331724644,
+        "exclusive_s": 0.036329799331724644
+      }
+    }
+  },
+  {
+    "formalism": "devs",
+    "n": 5,
+    "seed": 42,
+    "T": 500.0,
+    "steps": 4404,
+    "wall_s": 1.9886058000847697,
+    "named_rules_exclusive_s": 1.8574110930785537,
+    "mechanism_rules": {
+      "select_imminent": {
+        "calls": 4404,
+        "exclusive_s": 0.17079460993409157,
+        "share_of_wall": 0.08588660956676833
+      },
+      "route_output": {
+        "calls": 2402,
+        "exclusive_s": 0.05299892136827111,
+        "share_of_wall": 0.026651295780195296
+      },
+      "update_event_list": {
+        "calls": 4404,
+        "exclusive_s": 0.814527505543083,
+        "share_of_wall": 0.409597269357437
+      }
+    },
+    "mechanism_share_of_wall": 0.5221351747044006,
+    "per_step_ms": 0.4515453678666598,
+    "all_rules": {
+      "select_imminent": {
+        "calls": 4404,
+        "inclusive_s": 0.17079460993409157,
+        "exclusive_s": 0.17079460993409157
+      },
+      "output_function_Generator": {
+        "calls": 401,
+        "inclusive_s": 0.0028346930630505085,
+        "exclusive_s": 0.0028346930630505085
+      },
+      "internal_transition_Generator": {
+        "calls": 401,
+        "inclusive_s": 0.0141029073856771,
+        "exclusive_s": 0.0141029073856771
+      },
+      "external_transition_Server_1": {
+        "calls": 401,
+        "inclusive_s": 0.01495889900252223,
+        "exclusive_s": 0.01495889900252223
+      },
+      "route_output": {
+        "calls": 2402,
+        "inclusive_s": 0.133167811203748,
+        "exclusive_s": 0.05299892136827111
+      },
+      "update_event_list": {
+        "calls": 4404,
+        "inclusive_s": 0.814527505543083,
+        "exclusive_s": 0.814527505543083
+      },
+      "simulator_step": {
+        "calls": 4404,
+        "inclusive_s": 1.8574110930785537,
+        "exclusive_s": 0.3649627957493067
+      },
+      "output_function_Server_1": {
+        "calls": 802,
+        "inclusive_s": 0.004792993888258934,
+        "exclusive_s": 0.004792993888258934
+      },
+      "internal_transition_Server_1": {
+        "calls": 802,
+        "inclusive_s": 0.0667733927257359,
+        "exclusive_s": 0.0667733927257359
+      },
+      "external_transition_Server_2": {
+        "calls": 401,
+        "inclusive_s": 0.014797497540712357,
+        "exclusive_s": 0.014797497540712357
+      },
+      "output_function_Server_2": {
+        "calls": 802,
+        "inclusive_s": 0.004815396852791309,
+        "exclusive_s": 0.004815396852791309
+      },
+      "internal_transition_Server_2": {
+        "calls": 802,
+        "inclusive_s": 0.06673220498487353,
+        "exclusive_s": 0.06673220498487353
+      },
+      "external_transition_Server_3": {
+        "calls": 401,
+        "inclusive_s": 0.014792002737522125,
+        "exclusive_s": 0.014792002737522125
+      },
+      "output_function_Server_3": {
+        "calls": 802,
+        "inclusive_s": 0.004819497931748629,
+        "exclusive_s": 0.004819497931748629
+      },
+      "internal_transition_Server_3": {
+        "calls": 802,
+        "inclusive_s": 0.06645260378718376,
+        "exclusive_s": 0.06645260378718376
+      },
+      "external_transition_Server_4": {
+        "calls": 401,
+        "inclusive_s": 0.014846994075924158,
+        "exclusive_s": 0.014846994075924158
+      },
+      "output_function_Server_4": {
+        "calls": 799,
+        "inclusive_s": 0.004756289999932051,
+        "exclusive_s": 0.004756289999932051
+      },
+      "internal_transition_Server_4": {
+        "calls": 799,
+        "inclusive_s": 0.06689879484474659,
+        "exclusive_s": 0.06689879484474659
+      },
+      "external_transition_Server_5": {
+        "calls": 399,
+        "inclusive_s": 0.014766095206141472,
+        "exclusive_s": 0.014766095206141472
+      },
+      "output_function_Server_5": {
+        "calls": 798,
+        "inclusive_s": 0.004788090009242296,
+        "exclusive_s": 0.004788090009242296
+      },
+      "internal_transition_Server_5": {
+        "calls": 798,
+        "inclusive_s": 0.06619150517508388,
+        "exclusive_s": 0.06619150517508388
+      },
+      "external_transition_Sink": {
+        "calls": 399,
+        "inclusive_s": 0.006007401272654533,
+        "exclusive_s": 0.006007401272654533
+      }
+    }
+  },
+  {
+    "formalism": "eg",
+    "n": 20,
+    "seed": 42,
+    "T": 500.0,
+    "steps": 16190,
+    "wall_s": 3.1971751996316016,
+    "named_rules_exclusive_s": 2.5526262247003615,
+    "mechanism_rules": {
+      "timing_routine": {
+        "calls": 16190,
+        "exclusive_s": 1.0019921963103116,
+        "share_of_wall": 0.3133992145396872
+      },
+      "event_routine": {
+        "calls": 16190,
+        "exclusive_s": 0.422256913036108,
+        "share_of_wall": 0.1320718717838056
+      }
+    },
+    "mechanism_share_of_wall": 0.4454710863234928,
+    "per_step_ms": 0.19747839404765916,
+    "all_rules": {
+      "initialisation_routine": {
+        "calls": 1,
+        "inclusive_s": 9.300000965595245e-05,
+        "exclusive_s": 9.300000965595245e-05
+      },
+      "timing_routine": {
+        "calls": 16190,
+        "inclusive_s": 1.0019921963103116,
+        "exclusive_s": 1.0019921963103116
+      },
+      "event_arrive": {
+        "calls": 401,
+        "inclusive_s": 0.04621409950777888,
+        "exclusive_s": 0.04621409950777888
+      },
+      "event_routine": {
+        "calls": 16190,
+        "inclusive_s": 1.550541028380394,
+        "exclusive_s": 0.422256913036108
+      },
+      "event_start_1": {
+        "calls": 401,
+        "inclusive_s": 0.025137301068753004,
+        "exclusive_s": 0.025137301068753004
+      },
+      "event_finish_1": {
+        "calls": 401,
+        "inclusive_s": 0.029686700087040663,
+        "exclusive_s": 0.029686700087040663
+      },
+      "event_start_2": {
+        "calls": 401,
+        "inclusive_s": 0.025264601688832045,
+        "exclusive_s": 0.025264601688832045
+      },
+      "event_finish_2": {
+        "calls": 401,
+        "inclusive_s": 0.02987650502473116,
+        "exclusive_s": 0.02987650502473116
+      },
+      "event_start_3": {
+        "calls": 401,
+        "inclusive_s": 0.025268201250582933,
+        "exclusive_s": 0.025268201250582933
+      },
+      "event_finish_3": {
+        "calls": 400,
+        "inclusive_s": 0.02949349908158183,
+        "exclusive_s": 0.02949349908158183
+      },
+      "event_start_4": {
+        "calls": 400,
+        "inclusive_s": 0.02525299321860075,
+        "exclusive_s": 0.02525299321860075
+      },
+      "event_finish_4": {
+        "calls": 399,
+        "inclusive_s": 0.029849800281226635,
+        "exclusive_s": 0.029849800281226635
+      },
+      "event_start_5": {
+        "calls": 399,
+        "inclusive_s": 0.025129393208771944,
+        "exclusive_s": 0.025129393208771944
+      },
+      "event_finish_5": {
+        "calls": 399,
+        "inclusive_s": 0.02949290070682764,
+        "exclusive_s": 0.02949290070682764
+      },
+      "event_start_6": {
+        "calls": 399,
+        "inclusive_s": 0.025066200643777847,
+        "exclusive_s": 0.025066200643777847
+      },
+      "event_finish_6": {
+        "calls": 399,
+        "inclusive_s": 0.029458598233759403,
+        "exclusive_s": 0.029458598233759403
+      },
+      "event_start_7": {
+        "calls": 399,
+        "inclusive_s": 0.025139401201158762,
+        "exclusive_s": 0.025139401201158762
+      },
+      "event_finish_7": {
+        "calls": 397,
+        "inclusive_s": 0.04722149949520826,
+        "exclusive_s": 0.04722149949520826
+      },
+      "event_start_8": {
+        "calls": 397,
+        "inclusive_s": 0.025140097364783287,
+        "exclusive_s": 0.025140097364783287
+      },
+      "event_finish_8": {
+        "calls": 397,
+        "inclusive_s": 0.029374502133578062,
+        "exclusive_s": 0.029374502133578062
+      },
+      "event_start_9": {
+        "calls": 397,
+        "inclusive_s": 0.025047296192497015,
+        "exclusive_s": 0.025047296192497015
+      },
+      "event_finish_9": {
+        "calls": 397,
+        "inclusive_s": 0.029368503019213676,
+        "exclusive_s": 0.029368503019213676
+      },
+      "event_start_10": {
+        "calls": 397,
+        "inclusive_s": 0.02513419557362795,
+        "exclusive_s": 0.02513419557362795
+      },
+      "event_finish_10": {
+        "calls": 396,
+        "inclusive_s": 0.02939280169084668,
+        "exclusive_s": 0.02939280169084668
+      },
+      "event_start_11": {
+        "calls": 395,
+        "inclusive_s": 0.025312702637165785,
+        "exclusive_s": 0.025312702637165785
+      },
+      "event_finish_11": {
+        "calls": 394,
+        "inclusive_s": 0.0292847971431911,
+        "exclusive_s": 0.0292847971431911
+      },
+      "event_start_12": {
+        "calls": 394,
+        "inclusive_s": 0.024896004237234592,
+        "exclusive_s": 0.024896004237234592
+      },
+      "event_finish_12": {
+        "calls": 393,
+        "inclusive_s": 0.02919929986819625,
+        "exclusive_s": 0.02919929986819625
+      },
+      "event_start_13": {
+        "calls": 393,
+        "inclusive_s": 0.0249578976072371,
+        "exclusive_s": 0.0249578976072371
+      },
+      "event_finish_13": {
+        "calls": 392,
+        "inclusive_s": 0.028977499343454838,
+        "exclusive_s": 0.028977499343454838
+      },
+      "event_start_14": {
+        "calls": 392,
+        "inclusive_s": 0.024927303660660982,
+        "exclusive_s": 0.024927303660660982
+      },
+      "event_finish_14": {
+        "calls": 391,
+        "inclusive_s": 0.028989601880311966,
+        "exclusive_s": 0.028989601880311966
+      },
+      "event_start_15": {
+        "calls": 391,
+        "inclusive_s": 0.024694607593119144,
+        "exclusive_s": 0.024694607593119144
+      },
+      "event_finish_15": {
+        "calls": 391,
+        "inclusive_s": 0.028858797624707222,
+        "exclusive_s": 0.028858797624707222
+      },
+      "event_start_16": {
+        "calls": 391,
+        "inclusive_s": 0.02470109984278679,
+        "exclusive_s": 0.02470109984278679
+      },
+      "event_finish_16": {
+        "calls": 389,
+        "inclusive_s": 0.029364902060478926,
+        "exclusive_s": 0.029364902060478926
+      },
+      "event_start_17": {
+        "calls": 389,
+        "inclusive_s": 0.024653198663145304,
+        "exclusive_s": 0.024653198663145304
+      },
+      "event_finish_17": {
+        "calls": 389,
+        "inclusive_s": 0.02858960349112749,
+        "exclusive_s": 0.02858960349112749
+      },
+      "event_start_18": {
+        "calls": 389,
+        "inclusive_s": 0.024688201490789652,
+        "exclusive_s": 0.024688201490789652
+      },
+      "event_finish_18": {
+        "calls": 388,
+        "inclusive_s": 0.028811600990593433,
+        "exclusive_s": 0.028811600990593433
+      },
+      "event_start_19": {
+        "calls": 388,
+        "inclusive_s": 0.024775700643658638,
+        "exclusive_s": 0.024775700643658638
+      },
+      "event_finish_19": {
+        "calls": 388,
+        "inclusive_s": 0.028749706223607063,
+        "exclusive_s": 0.028749706223607063
+      },
+      "event_start_20": {
+        "calls": 388,
+        "inclusive_s": 0.02462380426004529,
+        "exclusive_s": 0.02462380426004529
+      },
+      "event_finish_20": {
+        "calls": 387,
+        "inclusive_s": 0.008218695409595966,
+        "exclusive_s": 0.008218695409595966
+      }
+    }
+  },
+  {
+    "formalism": "acd",
+    "n": 20,
+    "seed": 42,
+    "T": 500.0,
+    "steps": 24881,
+    "wall_s": 8.899795500095934,
+    "named_rules_exclusive_s": 7.819201415404677,
+    "mechanism_rules": {
+      "scanning_phase_single": {
+        "calls": 16592,
+        "exclusive_s": 5.121583363041282,
+        "share_of_wall": 0.5754720277545787
+      },
+      "timing_phase": {
+        "calls": 8289,
+        "exclusive_s": 0.4205483696423471,
+        "share_of_wall": 0.047253711575486634
+      },
+      "executing_phase": {
+        "calls": 8289,
+        "exclusive_s": 0.8909813929349184,
+        "share_of_wall": 0.10011256920738396
+      }
+    },
+    "mechanism_share_of_wall": 0.7228383085374492,
+    "per_step_ms": 0.35769444556472546,
+    "all_rules": {
+      "initialisation_routine": {
+        "calls": 1,
+        "inclusive_s": 0.002122600097209215,
+        "exclusive_s": 0.002122600097209215
+      },
+      "at_begin_action_create": {
+        "calls": 402,
+        "inclusive_s": 0.029694197699427605,
+        "exclusive_s": 0.029694197699427605
+      },
+      "scanning_phase_single": {
+        "calls": 16592,
+        "inclusive_s": 5.98514338536188,
+        "exclusive_s": 5.121583363041282
+      },
+      "at_end_action_create": {
+        "calls": 401,
+        "inclusive_s": 0.02608449663966894,
+        "exclusive_s": 0.02608449663966894
+      },
+      "executing_phase": {
+        "calls": 8289,
+        "inclusive_s": 1.411387060303241,
+        "exclusive_s": 0.8909813929349184
+      },
+      "timing_phase": {
+        "calls": 8289,
+        "inclusive_s": 1.8319354299455881,
+        "exclusive_s": 0.4205483696423471
+      },
+      "at_begin_action_serve_1": {
+        "calls": 401,
+        "inclusive_s": 0.04246360436081886,
+        "exclusive_s": 0.04246360436081886
+      },
+      "at_end_action_serve_1": {
+        "calls": 401,
+        "inclusive_s": 0.02418380230665207,
+        "exclusive_s": 0.02418380230665207
+      },
+      "at_begin_action_serve_2": {
+        "calls": 401,
+        "inclusive_s": 0.04193030158057809,
+        "exclusive_s": 0.04193030158057809
+      },
+      "at_end_action_serve_2": {
+        "calls": 401,
+        "inclusive_s": 0.024017089046537876,
+        "exclusive_s": 0.024017089046537876
+      },
+      "at_begin_action_serve_3": {
+        "calls": 401,
+        "inclusive_s": 0.04199600173160434,
+        "exclusive_s": 0.04199600173160434
+      },
+      "at_end_action_serve_3": {
+        "calls": 400,
+        "inclusive_s": 0.024064900819212198,
+        "exclusive_s": 0.024064900819212198
+      },
+      "at_begin_action_serve_4": {
+        "calls": 400,
+        "inclusive_s": 0.04197299713268876,
+        "exclusive_s": 0.04197299713268876
+      },
+      "at_end_action_serve_4": {
+        "calls": 399,
+        "inclusive_s": 0.023949999827891588,
+        "exclusive_s": 0.023949999827891588
+      },
+      "at_begin_action_serve_5": {
+        "calls": 399,
+        "inclusive_s": 0.04178459523245692,
+        "exclusive_s": 0.04178459523245692
+      },
+      "at_end_action_serve_5": {
+        "calls": 399,
+        "inclusive_s": 0.024078293703496456,
+        "exclusive_s": 0.024078293703496456
+      },
+      "at_begin_action_serve_6": {
+        "calls": 399,
+        "inclusive_s": 0.0421706004999578,
+        "exclusive_s": 0.0421706004999578
+      },
+      "at_end_action_serve_6": {
+        "calls": 399,
+        "inclusive_s": 0.024149398785084486,
+        "exclusive_s": 0.024149398785084486
+      },
+      "at_begin_action_serve_7": {
+        "calls": 399,
+        "inclusive_s": 0.04205220239236951,
+        "exclusive_s": 0.04205220239236951
+      },
+      "at_end_action_serve_7": {
+        "calls": 397,
+        "inclusive_s": 0.024050999898463488,
+        "exclusive_s": 0.024050999898463488
+      },
+      "at_begin_action_serve_8": {
+        "calls": 397,
+        "inclusive_s": 0.0417346004396677,
+        "exclusive_s": 0.0417346004396677
+      },
+      "at_end_action_serve_8": {
+        "calls": 397,
+        "inclusive_s": 0.023910703603178263,
+        "exclusive_s": 0.023910703603178263
+      },
+      "at_begin_action_serve_9": {
+        "calls": 397,
+        "inclusive_s": 0.04176469752565026,
+        "exclusive_s": 0.04176469752565026
+      },
+      "at_end_action_serve_9": {
+        "calls": 397,
+        "inclusive_s": 0.024027193430811167,
+        "exclusive_s": 0.024027193430811167
+      },
+      "at_begin_action_serve_10": {
+        "calls": 397,
+        "inclusive_s": 0.042001400142908096,
+        "exclusive_s": 0.042001400142908096
+      },
+      "at_end_action_serve_10": {
+        "calls": 396,
+        "inclusive_s": 0.024090101942420006,
+        "exclusive_s": 0.024090101942420006
+      },
+      "at_begin_action_serve_11": {
+        "calls": 395,
+        "inclusive_s": 0.04173710383474827,
+        "exclusive_s": 0.04173710383474827
+      },
+      "at_end_action_serve_11": {
+        "calls": 394,
+        "inclusive_s": 0.023792601190507412,
+        "exclusive_s": 0.023792601190507412
+      },
+      "at_begin_action_serve_12": {
+        "calls": 394,
+        "inclusive_s": 0.041582700330764055,
+        "exclusive_s": 0.041582700330764055
+      },
+      "at_end_action_serve_12": {
+        "calls": 393,
+        "inclusive_s": 0.02381649985909462,
+        "exclusive_s": 0.02381649985909462
+      },
+      "at_begin_action_serve_13": {
+        "calls": 393,
+        "inclusive_s": 0.041417200583964586,
+        "exclusive_s": 0.041417200583964586
+      },
+      "at_end_action_serve_13": {
+        "calls": 392,
+        "inclusive_s": 0.023684794548898935,
+        "exclusive_s": 0.023684794548898935
+      },
+      "at_begin_action_serve_14": {
+        "calls": 392,
+        "inclusive_s": 0.04150300333276391,
+        "exclusive_s": 0.04150300333276391
+      },
+      "at_end_action_serve_14": {
+        "calls": 391,
+        "inclusive_s": 0.023732793517410755,
+        "exclusive_s": 0.023732793517410755
+      },
+      "at_begin_action_serve_15": {
+        "calls": 391,
+        "inclusive_s": 0.04140750365331769,
+        "exclusive_s": 0.04140750365331769
+      },
+      "at_end_action_serve_15": {
+        "calls": 391,
+        "inclusive_s": 0.02388740051537752,
+        "exclusive_s": 0.02388740051537752
+      },
+      "at_begin_action_serve_16": {
+        "calls": 391,
+        "inclusive_s": 0.04145390260964632,
+        "exclusive_s": 0.04145390260964632
+      },
+      "at_end_action_serve_16": {
+        "calls": 389,
+        "inclusive_s": 0.02355329878628254,
+        "exclusive_s": 0.02355329878628254
+      },
+      "at_begin_action_serve_17": {
+        "calls": 389,
+        "inclusive_s": 0.04125699959695339,
+        "exclusive_s": 0.04125699959695339
+      },
+      "at_end_action_serve_17": {
+        "calls": 389,
+        "inclusive_s": 0.023628000169992447,
+        "exclusive_s": 0.023628000169992447
+      },
+      "at_begin_action_serve_18": {
+        "calls": 389,
+        "inclusive_s": 0.041390503756701946,
+        "exclusive_s": 0.041390503756701946
+      },
+      "at_end_action_serve_18": {
+        "calls": 388,
+        "inclusive_s": 0.023836201522499323,
+        "exclusive_s": 0.023836201522499323
+      },
+      "at_begin_action_serve_19": {
+        "calls": 388,
+        "inclusive_s": 0.040835101157426834,
+        "exclusive_s": 0.040835101157426834
+      },
+      "at_end_action_serve_19": {
+        "calls": 388,
+        "inclusive_s": 0.023446295876055956,
+        "exclusive_s": 0.023446295876055956
+      },
+      "at_begin_action_serve_20": {
+        "calls": 388,
+        "inclusive_s": 0.041410804726183414,
+        "exclusive_s": 0.041410804726183414
+      },
+      "at_end_action_serve_20": {
+        "calls": 387,
+        "inclusive_s": 0.040420801378786564,
+        "exclusive_s": 0.040420801378786564
+      }
+    }
+  },
+  {
+    "formalism": "devs",
+    "n": 20,
+    "seed": 42,
+    "T": 500.0,
+    "steps": 16190,
+    "wall_s": 15.793543600011617,
+    "named_rules_exclusive_s": 14.804876426234841,
+    "mechanism_rules": {
+      "select_imminent": {
+        "calls": 16190,
+        "exclusive_s": 0.8585799452848732,
+        "share_of_wall": 0.05436271726151702
+      },
+      "route_output": {
+        "calls": 8289,
+        "exclusive_s": 0.3308330625295639,
+        "share_of_wall": 0.020947361207102413
+      },
+      "update_event_list": {
+        "calls": 16190,
+        "exclusive_s": 9.422668100800365,
+        "share_of_wall": 0.5966151953886673
+      }
+    },
+    "mechanism_share_of_wall": 0.6719252738572866,
+    "per_step_ms": 0.9755122668320949,
+    "all_rules": {
+      "select_imminent": {
+        "calls": 16190,
+        "inclusive_s": 0.8585799452848732,
+        "exclusive_s": 0.8585799452848732
+      },
+      "output_function_Generator": {
+        "calls": 401,
+        "inclusive_s": 0.0032401992939412594,
+        "exclusive_s": 0.0032401992939412594
+      },
+      "internal_transition_Generator": {
+        "calls": 401,
+        "inclusive_s": 0.015725702047348022,
+        "exclusive_s": 0.015725702047348022
+      },
+      "external_transition_Server_1": {
+        "calls": 401,
+        "inclusive_s": 0.016454000025987625,
+        "exclusive_s": 0.016454000025987625
+      },
+      "route_output": {
+        "calls": 8289,
+        "inclusive_s": 0.6483834856189787,
+        "exclusive_s": 0.3308330625295639
+      },
+      "update_event_list": {
+        "calls": 16190,
+        "inclusive_s": 9.422668100800365,
+        "exclusive_s": 9.422668100800365
+      },
+      "simulator_step": {
+        "calls": 16190,
+        "inclusive_s": 14.804876426234841,
+        "exclusive_s": 2.36304054223001
+      },
+      "output_function_Server_1": {
+        "calls": 802,
+        "inclusive_s": 0.005320403259247541,
+        "exclusive_s": 0.005320403259247541
+      },
+      "internal_transition_Server_1": {
+        "calls": 802,
+        "inclusive_s": 0.07075520139187574,
+        "exclusive_s": 0.07075520139187574
+      },
+      "external_transition_Server_2": {
+        "calls": 401,
+        "inclusive_s": 0.015578402671962976,
+        "exclusive_s": 0.015578402671962976
+      },
+      "output_function_Server_2": {
+        "calls": 802,
+        "inclusive_s": 0.005235496908426285,
+        "exclusive_s": 0.005235496908426285
+      },
+      "internal_transition_Server_2": {
+        "calls": 802,
+        "inclusive_s": 0.070428601000458,
+        "exclusive_s": 0.070428601000458
+      },
+      "external_transition_Server_3": {
+        "calls": 401,
+        "inclusive_s": 0.015889898408204317,
+        "exclusive_s": 0.015889898408204317
+      },
+      "output_function_Server_3": {
+        "calls": 801,
+        "inclusive_s": 0.005278099328279495,
+        "exclusive_s": 0.005278099328279495
+      },
+      "internal_transition_Server_3": {
+        "calls": 801,
+        "inclusive_s": 0.07028999552130699,
+        "exclusive_s": 0.07028999552130699
+      },
+      "external_transition_Server_4": {
+        "calls": 400,
+        "inclusive_s": 0.01564160641282797,
+        "exclusive_s": 0.01564160641282797
+      },
+      "output_function_Server_4": {
+        "calls": 799,
+        "inclusive_s": 0.005156384315341711,
+        "exclusive_s": 0.005156384315341711
+      },
+      "internal_transition_Server_4": {
+        "calls": 799,
+        "inclusive_s": 0.07033769646659493,
+        "exclusive_s": 0.07033769646659493
+      },
+      "external_transition_Server_5": {
+        "calls": 399,
+        "inclusive_s": 0.015562695451080799,
+        "exclusive_s": 0.015562695451080799
+      },
+      "output_function_Server_5": {
+        "calls": 798,
+        "inclusive_s": 0.00519950408488512,
+        "exclusive_s": 0.00519950408488512
+      },
+      "internal_transition_Server_5": {
+        "calls": 798,
+        "inclusive_s": 0.06996549852192402,
+        "exclusive_s": 0.06996549852192402
+      },
+      "external_transition_Server_6": {
+        "calls": 399,
+        "inclusive_s": 0.015601805876940489,
+        "exclusive_s": 0.015601805876940489
+      },
+      "output_function_Server_6": {
+        "calls": 798,
+        "inclusive_s": 0.005258795339614153,
+        "exclusive_s": 0.005258795339614153
+      },
+      "internal_transition_Server_6": {
+        "calls": 798,
+        "inclusive_s": 0.07010769098997116,
+        "exclusive_s": 0.07010769098997116
+      },
+      "external_transition_Server_7": {
+        "calls": 399,
+        "inclusive_s": 0.015634911600500345,
+        "exclusive_s": 0.015634911600500345
+      },
+      "output_function_Server_7": {
+        "calls": 796,
+        "inclusive_s": 0.0052251932211220264,
+        "exclusive_s": 0.0052251932211220264
+      },
+      "internal_transition_Server_7": {
+        "calls": 796,
+        "inclusive_s": 0.07034179707989097,
+        "exclusive_s": 0.07034179707989097
+      },
+      "external_transition_Server_8": {
+        "calls": 397,
+        "inclusive_s": 0.015749795362353325,
+        "exclusive_s": 0.015749795362353325
+      },
+      "output_function_Server_8": {
+        "calls": 794,
+        "inclusive_s": 0.005227494984865189,
+        "exclusive_s": 0.005227494984865189
+      },
+      "internal_transition_Server_8": {
+        "calls": 794,
+        "inclusive_s": 0.06972609460353851,
+        "exclusive_s": 0.06972609460353851
+      },
+      "external_transition_Server_9": {
+        "calls": 397,
+        "inclusive_s": 0.0155672961845994,
+        "exclusive_s": 0.0155672961845994
+      },
+      "output_function_Server_9": {
+        "calls": 794,
+        "inclusive_s": 0.005229494068771601,
+        "exclusive_s": 0.005229494068771601
+      },
+      "internal_transition_Server_9": {
+        "calls": 794,
+        "inclusive_s": 0.06994171068072319,
+        "exclusive_s": 0.06994171068072319
+      },
+      "external_transition_Server_10": {
+        "calls": 397,
+        "inclusive_s": 0.015672400128096342,
+        "exclusive_s": 0.015672400128096342
+      },
+      "output_function_Server_10": {
+        "calls": 793,
+        "inclusive_s": 0.005222711246460676,
+        "exclusive_s": 0.005222711246460676
+      },
+      "internal_transition_Server_10": {
+        "calls": 793,
+        "inclusive_s": 0.0702345035970211,
+        "exclusive_s": 0.0702345035970211
+      },
+      "external_transition_Server_11": {
+        "calls": 396,
+        "inclusive_s": 0.015513400081545115,
+        "exclusive_s": 0.015513400081545115
+      },
+      "output_function_Server_11": {
+        "calls": 789,
+        "inclusive_s": 0.00520400470122695,
+        "exclusive_s": 0.00520400470122695
+      },
+      "internal_transition_Server_11": {
+        "calls": 789,
+        "inclusive_s": 0.06928750220686197,
+        "exclusive_s": 0.06928750220686197
+      },
+      "external_transition_Server_12": {
+        "calls": 394,
+        "inclusive_s": 0.015382906887680292,
+        "exclusive_s": 0.015382906887680292
+      },
+      "output_function_Server_12": {
+        "calls": 787,
+        "inclusive_s": 0.005223298445343971,
+        "exclusive_s": 0.005223298445343971
+      },
+      "internal_transition_Server_12": {
+        "calls": 787,
+        "inclusive_s": 0.06946150492876768,
+        "exclusive_s": 0.06946150492876768
+      },
+      "external_transition_Server_13": {
+        "calls": 393,
+        "inclusive_s": 0.015665801241993904,
+        "exclusive_s": 0.015665801241993904
+      },
+      "output_function_Server_13": {
+        "calls": 785,
+        "inclusive_s": 0.005224192515015602,
+        "exclusive_s": 0.005224192515015602
+      },
+      "internal_transition_Server_13": {
+        "calls": 785,
+        "inclusive_s": 0.06955400574952364,
+        "exclusive_s": 0.06955400574952364
+      },
+      "external_transition_Server_14": {
+        "calls": 392,
+        "inclusive_s": 0.015554807148873806,
+        "exclusive_s": 0.015554807148873806
+      },
+      "output_function_Server_14": {
+        "calls": 783,
+        "inclusive_s": 0.0051558916456997395,
+        "exclusive_s": 0.0051558916456997395
+      },
+      "internal_transition_Server_14": {
+        "calls": 783,
+        "inclusive_s": 0.06908899685367942,
+        "exclusive_s": 0.06908899685367942
+      },
+      "external_transition_Server_15": {
+        "calls": 391,
+        "inclusive_s": 0.015363099053502083,
+        "exclusive_s": 0.015363099053502083
+      },
+      "output_function_Server_15": {
+        "calls": 782,
+        "inclusive_s": 0.005111198406666517,
+        "exclusive_s": 0.005111198406666517
+      },
+      "internal_transition_Server_15": {
+        "calls": 782,
+        "inclusive_s": 0.06858669966459274,
+        "exclusive_s": 0.06858669966459274
+      },
+      "external_transition_Server_16": {
+        "calls": 391,
+        "inclusive_s": 0.015246299561113119,
+        "exclusive_s": 0.015246299561113119
+      },
+      "output_function_Server_16": {
+        "calls": 780,
+        "inclusive_s": 0.005105993710458279,
+        "exclusive_s": 0.005105993710458279
+      },
+      "internal_transition_Server_16": {
+        "calls": 780,
+        "inclusive_s": 0.0684904046356678,
+        "exclusive_s": 0.0684904046356678
+      },
+      "external_transition_Server_17": {
+        "calls": 389,
+        "inclusive_s": 0.01511039538308978,
+        "exclusive_s": 0.01511039538308978
+      },
+      "output_function_Server_17": {
+        "calls": 778,
+        "inclusive_s": 0.005115201231092215,
+        "exclusive_s": 0.005115201231092215
+      },
+      "internal_transition_Server_17": {
+        "calls": 778,
+        "inclusive_s": 0.06798319611698389,
+        "exclusive_s": 0.06798319611698389
+      },
+      "external_transition_Server_18": {
+        "calls": 389,
+        "inclusive_s": 0.015326699707657099,
+        "exclusive_s": 0.015326699707657099
+      },
+      "output_function_Server_18": {
+        "calls": 777,
+        "inclusive_s": 0.005097292363643646,
+        "exclusive_s": 0.005097292363643646
+      },
+      "internal_transition_Server_18": {
+        "calls": 777,
+        "inclusive_s": 0.06821889756247401,
+        "exclusive_s": 0.06821889756247401
+      },
+      "external_transition_Server_19": {
+        "calls": 388,
+        "inclusive_s": 0.015522799920290709,
+        "exclusive_s": 0.015522799920290709
+      },
+      "output_function_Server_19": {
+        "calls": 776,
+        "inclusive_s": 0.0050705960020422935,
+        "exclusive_s": 0.0050705960020422935
+      },
+      "internal_transition_Server_19": {
+        "calls": 776,
+        "inclusive_s": 0.06864479510113597,
+        "exclusive_s": 0.06864479510113597
+      },
+      "external_transition_Server_20": {
+        "calls": 388,
+        "inclusive_s": 0.015232800971716642,
+        "exclusive_s": 0.015232800971716642
+      },
+      "output_function_Server_20": {
+        "calls": 775,
+        "inclusive_s": 0.005049006547778845,
+        "exclusive_s": 0.005049006547778845
+      },
+      "internal_transition_Server_20": {
+        "calls": 775,
+        "inclusive_s": 0.06808340596035123,
+        "exclusive_s": 0.06808340596035123
+      },
+      "external_transition_Sink": {
+        "calls": 387,
+        "inclusive_s": 0.006278601009398699,
+        "exclusive_s": 0.006278601009398699
+      }
+    }
+  }
+]

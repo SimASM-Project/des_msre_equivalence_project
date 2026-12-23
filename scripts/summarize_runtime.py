@@ -84,7 +84,9 @@ def load_times(base: Path) -> dict:
                 data = json.loads(f.read_text())
             except Exception:
                 continue
-            times[(data["topology"], str(data["size"]), form)] = data["mean_runtime_sec"]
+            # the size is the middle of the model name: tandem_5_eg -> "5", hybrid_2_3_eg -> "2_3"
+            size = data["model"][len(data["topology"]) + 1:-(len(form) + 1)]
+            times[(data["topology"], size, form)] = data["mean_runtime_sec"]
     return times
 
 
