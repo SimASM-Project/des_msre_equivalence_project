@@ -2,16 +2,19 @@
 
 Runs the ACD model of each configuration on its own, from seed SEED to the
 horizon 500, and cuts the run at its alignment states as in Definition 1. An
-alignment state is a state in which the model is about to advance the clock.
-A macro-step is the run between two consecutive alignment states, and its
-length is the number of main-rule applications it takes. The applications
-before the first alignment state (the three at time 0) and the applications
-after the last one are not part of any macro-step and are not counted.
+alignment state is a state in which the next application advances the clock,
+or the last state of the run. A macro-step is the run between two consecutive
+alignment states, and its length is the number of main-rule applications it
+takes. The two applications at time 0, before the first alignment state, are
+not part of any macro-step. Each run ends with a macro-step of one application,
+the BTO execution that passes the horizon, after which the run stops.
 
-For each model the script prints the number of macro-steps K, the number that
-take two, three, and four applications, and the average. With the default
-arguments it prints the six rows of Table 12. Tandem n = 1 gives 401 of four
-and 401 of two, tandem n = 5 gives 401 of four, 1,601 of three, and 399 of two.
+For each model the script prints the number of macro-steps K, which equals the
+tester's count, the number of macro-steps that take two, three, and four
+applications, any others (the final one), and the average. With the default
+arguments it prints the six rows of Table 12. Tandem n = 1 gives 401 of four,
+401 of two, and the final one, K = 803; tandem n = 5 gives 401 of four, 1,601
+of three, 399 of two, and the final one, K = 2,402.
 
 Usage: python scripts/c5_macro_step_histogram.py [seed] [model ...]
        model is <topology>_<n>, e.g. tandem_5; default seed 42 and
@@ -50,6 +53,8 @@ def macro_step_lengths(path, seed):
             if current is not None:
                 lengths.append(current)
             current = 0
+    if current:                          # the last state of the run is an alignment state too
+        lengths.append(current)
     return lengths
 
 
@@ -62,5 +67,5 @@ for name in NAMES:
     mix = Counter(lengths)
     K = len(lengths)
     other = {k: v for k, v in mix.items() if k not in (2, 3, 4)}
-    print(f"{name:<14}{mix[2]:>8,}{mix[3]:>8,}{mix[4]:>8,}{K:>8,}{sum(lengths) / K:>8.3f}"
+    print(f"{name:<14}{mix[2]:>8,}{mix[3]:>8,}{mix[4]:>8,}{K:>8,}{sum(lengths) / K:>8.2f}"
           + (f"  other {dict(sorted(other.items()))}" if other else ""))
