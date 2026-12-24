@@ -47,7 +47,7 @@ des_msre_equivalence_project/
     ├── ml_make_configs.py      writes the merge-line configurations
     ├── c4_trace_excerpt_n2.py  traces one job through the three translations
     ├── c4_rule_profile.py      counts rule applications per formalism
-    ├── c5_macro_step_histogram.py  counts ACD macro-steps of two, three, and four applications
+    ├── c5_macro_step_histogram.py  counts macro-steps by length in the three translations
     ├── fig_controls.py         draws the negative-control figure
     ├── collect_runtime.py      collects execution times of the benchmark models
     ├── collect_runtime_extended.py collects execution times of the extended models
@@ -144,7 +144,7 @@ python scripts/c5_macro_step_histogram.py
 python scripts/c4_rule_profile.py --sizes 1,5,20 --seed 42 --T 500 --out results_check/c4_rule_profile.json
 ```
 
-The first follows one job through the EG, DEVS, and ACD models of the two-station tandem (seed 42). It cuts each run at its alignment states, checks that the three translations agree in time and labels at all of them, and prints every main-rule application of the job grouped by macro-step, with the alignment states that close them. `--raw` prints the state after each application instead. The second prints how many ACD macro-steps take two, three, and four main-rule applications in the tandem and feedback models with n = 1, 5, and 20 (seed 42, horizon 500). It counts the applications between consecutive alignment states. The two applications at time 0, before the first alignment state, are not counted, and each run ends with a macro-step of one application, the BTO execution that passes the horizon, so K equals the count of the MSRE tester. The third counts rule applications and measures the time spent in each group of rules. The counts reproduce exactly. The times depend on the machine.
+The first follows one job through the EG, DEVS, and ACD models of the two-station tandem (seed 42). It cuts each run at its alignment states, checks that the three translations agree in time and labels at all of them, and prints every main-rule application of the job grouped by macro-step, with the alignment states that close them. `--raw` prints the state after each application instead. The second prints how many macro-steps take one, two, three, and four main-rule applications in the EG, DEVS, and ACD models of the tandem and feedback topologies with n = 1, 5, and 20 (seed 42, horizon 500). It counts the applications between consecutive alignment states. The applications at time 0, before the first alignment state, are not counted, and each run ends with a macro-step of one application, the one that passes the horizon, so K equals the count of the MSRE tester and is the same in the three translations. The third counts rule applications and measures the time spent in each group of rules. The counts reproduce exactly. The times depend on the machine.
 
 ### Execution times
 
