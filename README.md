@@ -54,6 +54,7 @@ des_msre_equivalence_project/
     ├── summarize_runtime.py    prints timing summaries
     ├── c5_plot_profiles.py     draws the profile figure
     ├── c5_timing_dispersion.py prints the dispersion statistics of the timings
+    ├── c6_distinguishing_props.py  counts the distinguishing propositions
     ├── validate_json_inputs.py checks that input/ regenerates models/
     └── generate_notebooks.py   regenerates the notebooks from configs/
 ```
@@ -168,6 +169,14 @@ python scripts/c5_plot_profiles.py --out results_check
 ```
 
 The first prints the times next to the step counts of the paper. The second prints the coefficient of variation of each model over its 30 runs and checks, for each configuration, whether every EG run is faster than every ACD run and every ACD run faster than every DEVS run. This holds in 32 of the 36 configurations. In the four others the runs of two formalisms overlap. The coefficient of variation is 3.7% to 9.2% in 107 of the 108 models. In the EG model of the feedback network with n = 10, a group of runs took about twice as long as the others, which gives 32%. The runs are kept as measured. The third command draws the profile figure.
+
+### Distinguishing propositions
+
+```bash
+python scripts/c6_distinguishing_props.py --seeds 42-71 --out results_check/c6_distinguishing_props.json
+```
+
+This counts, for each of the 36 configurations, how many of the 20n atomic propositions hold at some alignment states and fail at others over the 30 runs (Section V-B of the paper, 3,297 of 5,100 in total). It runs the EG model of each configuration. The shipped result is `results/c6_distinguishing_props_30seeds.json`.
 
 ## Reading the results
 
