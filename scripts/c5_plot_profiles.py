@@ -7,7 +7,7 @@ One figure, three rows by four topology columns:
          closed-form reference lines where they exist (tandem, feedback,
          fork-join);
   row 3  Time (mean wall-clock seconds of one replication, log scale) per
-         formalism, bars = +/- 1 standard deviation over 30 replications
+         formalism, bars from the fastest to the slowest of the 30 replications
          (c5_timing_dispersion.py reports the coefficient of variation).
 
 Inputs : results/<pair>/*_msre_results.json                               (K, totals)
@@ -69,7 +69,7 @@ def runtime(name, form):
     w = [r["runtime_sec"] for r in reps]
     m = st.mean(w)
     s = st.stdev(w)
-    return m, s, s / m
+    return m, (m - min(w), max(w) - m), s / m
 
 
 def ref_K(topo, x, A):
@@ -163,8 +163,9 @@ def main():
                 cvs.append(cv)
             mfc = "white" if f == "devs" else colr
             mec = colr if f == "devs" else "white"
-            ax.errorbar(xx, ms_, yerr=sd, color=colr, lw=2, marker=mk, ms=4.5 if f == "devs" else 4,
-                        mfc=mfc, mec=mec, mew=0.9, elinewidth=0.8, capsize=1.5, label=lab,
+            # bars: fastest to slowest replication (range), markers smaller than in rows 1 and 2 so the bars show
+            ax.errorbar(xx, ms_, yerr=[[lo for lo, hi in sd], [hi for lo, hi in sd]], color=colr, lw=1.4, marker=mk,
+                        ms=2.6 if f == "devs" else 2.2, mfc=mfc, mec=mec, mew=0.6, elinewidth=1.0, capsize=2.2, capthick=1.0, label=lab,
                         zorder=4 if f == "devs" else 3)
         ax.set_yscale("log")
         ax.yaxis.set_major_locator(matplotlib.ticker.FixedLocator([0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200]))
